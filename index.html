@@ -7,13 +7,13 @@
 <meta property="og:image" content="img/card_e2alerts.jpg">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
-  :root { --texto: #fff; --suave: rgba(255,255,255,.78); }
+  :root { --texto: #fff; --suave: rgba(255,255,255,.78); --titulo: Bangers, Impact, sans-serif; }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { min-height: 100vh; background: #07060b; color: var(--texto); font: 15px/1.5 Inter, "Segoe UI", system-ui, sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  body { min-height: 100vh; background: #07060b; color: var(--texto); font: 15px/1.5 Montserrat, "Segoe UI", system-ui, sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 
   /* ---- fundo: manchas de cor (roxo, azul, magenta) se mexendo devagar ---- */
   .fundo { position: fixed; inset: 0; overflow: hidden; z-index: 0; background: #07060b; }
@@ -31,7 +31,7 @@
   /* ---- topo: o nome gigante em faixas deslizando + a logo por cima ---- */
   .topo { position: relative; width: 100%; height: 360px; overflow: hidden; display: grid; place-items: center; }
   .faixas { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 0; transform: rotate(-6deg) scale(1.15); }
-  .faixa { display: flex; white-space: nowrap; font-weight: 900; font-size: 92px; line-height: .98; letter-spacing: -.02em; text-transform: uppercase; }
+  .faixa { display: flex; white-space: nowrap; font-family: var(--titulo); font-weight: 400; font-size: 100px; line-height: .95; letter-spacing: .02em; text-transform: uppercase; }
   .faixa span { padding-right: 28px; }
   .faixa:nth-child(odd) { color: rgba(255,255,255,.9); animation: vai 38s linear infinite; }
   .faixa:nth-child(even) { color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.55); animation: vem 44s linear infinite; }
@@ -47,7 +47,7 @@
   @keyframes pousa { from { opacity: 0; transform: rotate(-14deg) scale(.7) } }
 
   .conteudo { width: 100%; max-width: 520px; padding: 0 20px; display: flex; flex-direction: column; align-items: center; }
-  .bio { margin: 8px 0 22px; text-align: center; font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; line-height: 1.7; color: var(--suave); }
+  .bio { margin: 8px 0 22px; text-align: center; font-family: var(--titulo); font-size: 21px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.3; color: var(--suave); }
 
   /* ---- redes: ícones brancos de contorno ---- */
   .redes { display: flex; gap: 20px; justify-content: center; margin-bottom: 26px; }
@@ -66,22 +66,22 @@
     background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transition: left .7s ease; }
   .card:hover .img img { transform: scale(1.07); }
   .card:hover .img::after { left: 130%; }
-  .card b { display: block; margin-top: 9px; font-size: 13.5px; font-weight: 600; }
+  .card b { display: block; margin-top: 9px; font-family: var(--titulo); font-weight: 400; font-size: 19px; letter-spacing: .06em; }
 
   /* ---- botões em lista ---- */
   .lista { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
   .bt { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 18px; border-radius: 14px; color: #fff; text-decoration: none;
-    font-weight: 700; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(10px);
+    font-family: var(--titulo); font-weight: 400; font-size: 20px; letter-spacing: .06em; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(10px);
     opacity: 0; transform: translateY(14px); transition: opacity .5s ease-out, transform .5s ease-out, background .2s; }
   .bt.ve { opacity: 1; transform: none; }
   .bt:hover { background: rgba(255,255,255,.18); }
   .bt .ti { font-size: 20px; }
 
   .contato { margin-top: 34px; text-align: center; }
-  .contato p { margin: 0 0 8px; font-size: 21px; font-weight: 500; line-height: 1.4; }
+  .contato p { margin: 0 0 8px; font-family: var(--titulo); font-size: 30px; letter-spacing: .04em; line-height: 1.15; }
   .contato a { color: #fff; font-size: 15px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.45); }
   footer { margin-top: 38px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.45); }
-  @media (min-width: 700px) { .topo { height: 420px; } .faixa { font-size: 120px; } .selo { width: 220px; } }
+  @media (min-width: 700px) { .topo { height: 420px; } .faixa { font-size: 130px; } .selo { width: 220px; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .card, .bt { opacity: 1; transform: none; } }
 </style></head>
 <body>
