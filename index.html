@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eduardo · E2</title>
+<meta name="description" content="Criador de conteúdo, streamer e desenvolvedor do E2 ALERTS.">
+<meta property="og:title" content="Eduardo · E2"><meta property="og:description" content="Criador de conteúdo, streamer e desenvolvedor do E2 ALERTS.">
+<meta property="og:image" content="img/card_e2alerts.jpg">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  :root { --texto: #fff; --suave: rgba(255,255,255,.78); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { min-height: 100vh; background: #07060b; color: var(--texto); font: 15px/1.5 Inter, "Segoe UI", system-ui, sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+  /* ---- fundo: manchas de cor (roxo, azul, magenta) se mexendo devagar ---- */
+  .fundo { position: fixed; inset: 0; overflow: hidden; z-index: 0; background: #07060b; }
+  .fundo i { position: absolute; width: 75vmax; height: 75vmax; border-radius: 50%; filter: blur(90px); opacity: .75; }
+  .fundo i:nth-child(1) { background: #5b21d6; left: -25vmax; top: -20vmax; animation: m1 22s ease-in-out infinite alternate; }
+  .fundo i:nth-child(2) { background: #0ea5e9; right: -30vmax; top: 10vh; animation: m2 26s ease-in-out infinite alternate; }
+  .fundo i:nth-child(3) { background: #c026d3; left: -10vmax; bottom: -35vmax; animation: m3 30s ease-in-out infinite alternate; opacity: .55; }
+  @keyframes m1 { to { transform: translate(30vw, 25vh) scale(1.15) } }
+  @keyframes m2 { to { transform: translate(-35vw, 30vh) scale(.9) } }
+  @keyframes m3 { to { transform: translate(25vw, -35vh) scale(1.2) } }
+  .fundo::after { content: ""; position: absolute; inset: 0; background: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1.4px) 0 0 / 18px 18px; }
+
+  main { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding-bottom: 46px; }
+
+  /* ---- topo: o nome gigante em faixas deslizando + a logo por cima ---- */
+  .topo { position: relative; width: 100%; height: 360px; overflow: hidden; display: grid; place-items: center; }
+  .faixas { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 0; transform: rotate(-6deg) scale(1.15); }
+  .faixa { display: flex; white-space: nowrap; font-weight: 900; font-size: 92px; line-height: .98; letter-spacing: -.02em; text-transform: uppercase; }
+  .faixa span { padding-right: 28px; }
+  .faixa:nth-child(odd) { color: rgba(255,255,255,.9); animation: vai 38s linear infinite; }
+  .faixa:nth-child(even) { color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.55); animation: vem 44s linear infinite; }
+  @keyframes vai { to { transform: translateX(-50%) } }
+  @keyframes vem { from { transform: translateX(-50%) } to { transform: translateX(0) } }
+  .selo { position: relative; z-index: 2; width: 190px; padding: 26px 22px; background: #08070c; border-radius: 22px; transform: rotate(-4deg);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 24px 60px rgba(0,0,0,.6); animation: pousa 1s cubic-bezier(.2,.9,.25,1.15) both .2s; }
+  .selo img { width: 100%; display: block; }
+  .selo i { position: absolute; inset: 26px 22px; -webkit-mask: url(img/logo.png) center / contain no-repeat; mask: url(img/logo.png) center / contain no-repeat;
+    background: linear-gradient(110deg, transparent 42%, rgba(255,255,255,.75) 50%, transparent 58%) no-repeat; background-size: 320% 100%;
+    animation: brilho 7s cubic-bezier(.65,0,.35,1) infinite 1.6s; mix-blend-mode: screen; }
+  @keyframes brilho { 0% { background-position: 160% 0 } 22%, 100% { background-position: -60% 0 } }
+  @keyframes pousa { from { opacity: 0; transform: rotate(-14deg) scale(.7) } }
+
+  .conteudo { width: 100%; max-width: 520px; padding: 0 20px; display: flex; flex-direction: column; align-items: center; }
+  .bio { margin: 8px 0 22px; text-align: center; font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; line-height: 1.7; color: var(--suave); }
+
+  /* ---- redes: ícones brancos de contorno ---- */
+  .redes { display: flex; gap: 20px; justify-content: center; margin-bottom: 26px; }
+  .redes a { color: #fff; font-size: 30px; text-decoration: none; opacity: .92; transition: transform .2s, opacity .2s; }
+  .redes a:hover { transform: translateY(-3px) scale(1.08); opacity: 1; }
+
+  /* ---- cards quadrados lado a lado (rolam pro lado), aparecem ao chegar na tela ---- */
+  .cards { width: 100%; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 10px; scrollbar-width: none; }
+  .cards::-webkit-scrollbar { display: none; }
+  .card { flex: 0 0 calc((100% - 24px) / 3); min-width: 128px; scroll-snap-align: start; text-decoration: none; color: #fff; text-align: center;
+    opacity: 0; transform: translateY(18px) scale(.96); transition: opacity .55s ease-out, transform .55s cubic-bezier(.2,.9,.25,1.1); }
+  .card.ve { opacity: 1; transform: none; }
+  .card .img { position: relative; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 10px 26px rgba(0,0,0,.45); }
+  .card .img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .card .img::after { content: ""; position: absolute; top: 0; bottom: 0; width: 45%; left: -70%; transform: skewX(-18deg);
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transition: left .7s ease; }
+  .card:hover .img img { transform: scale(1.07); }
+  .card:hover .img::after { left: 130%; }
+  .card b { display: block; margin-top: 9px; font-size: 13.5px; font-weight: 600; }
+
+  /* ---- botões em lista ---- */
+  .lista { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .bt { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 18px; border-radius: 14px; color: #fff; text-decoration: none;
+    font-weight: 700; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(10px);
+    opacity: 0; transform: translateY(14px); transition: opacity .5s ease-out, transform .5s ease-out, background .2s; }
+  .bt.ve { opacity: 1; transform: none; }
+  .bt:hover { background: rgba(255,255,255,.18); }
+  .bt .ti { font-size: 20px; }
+
+  .contato { margin-top: 34px; text-align: center; }
+  .contato p { margin: 0 0 8px; font-size: 21px; font-weight: 500; line-height: 1.4; }
+  .contato a { color: #fff; font-size: 15px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.45); }
+  footer { margin-top: 38px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+  @media (min-width: 700px) { .topo { height: 420px; } .faixa { font-size: 120px; } .selo { width: 220px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .card, .bt { opacity: 1; transform: none; } }
+</style></head>
+<body>
+<div class="fundo"><i></i><i></i><i></i></div>
+<main id="m"></main>
+<script>
+  // ============================ EDITE AQUI ============================
+  const PERFIL = {
+    nome: "EDUARDO",           // o texto gigante que desliza no topo
+    marca: "E2",               // alterna com o nome nas faixas
+    bio: "Sou o Eduardo, criador de conteúdo, streamer e desenvolvedor do E2 ALERTS. Confira meu trabalho abaixo e venha fazer parte dessa jornada comigo.",
+    email: "edufll96@gmail.com",
+  };
+  // ícones brancos das redes: [ícone, link]  (ícones: instagram, tiktok, youtube, twitch, kick, discord)
+  const REDES = [
+    ["instagram", "https://www.instagram.com/edufll2/"],
+    ["tiktok", "https://www.tiktok.com/@edufll2"],
+    ["youtube", "https://www.youtube.com/@edufll2"],
+    ["twitch", "https://www.twitch.tv/edufll2"],
+    ["kick", "https://kick.com/edufll2"],
+    // ["discord", "https://discord.gg/SEU_CONVITE"],
+  ];
+  // cards quadrados com imagem: [imagem, título, link]
+  const CARDS = [
+    ["img/card_e2alerts.jpg", "E2 ALERTS", "https://pay.kiwify.com.br/oHZfc2y"],
+    ["img/card_suporte.jpg", "Suporte E2", "mailto:edufll96@gmail.com?subject=E2%20ALERTS"],
+  ];
+  // botões em lista (opcional): [ícone, título, link]
+  const BOTOES = [
+    // ["brand-discord", "Servidor do Discord", "https://discord.gg/SEU_CONVITE"],
+    // ["coin", "Apoie a live (Pix)", "https://SEU_LINK_DE_PIX"],
+  ];
+  // ===================================================================
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const IC = { instagram: "brand-instagram", tiktok: "brand-tiktok", youtube: "brand-youtube", twitch: "brand-twitch", kick: "brand-kick", discord: "brand-discord" };
+  const palavra = (i) => (i % 2 ? PERFIL.marca : PERFIL.nome);
+  const faixa = (n) => `<div class="faixa">${Array.from({ length: 12 }, (_, i) => `<span>${esc(palavra(i + n))}</span>`).join("")}</div>`;
+  let h = `<section class="topo"><div class="faixas">${[0, 1, 2, 3, 4].map(faixa).join("")}</div>
+    <div class="selo"><img src="img/logo.png" alt="E2"><i></i></div></section><div class="conteudo">`;
+  h += `<p class="bio">${esc(PERFIL.bio)}</p>`;
+  h += `<nav class="redes">${REDES.map(([r, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${r}"><i class="ti ti-${IC[r] || r}"></i></a>`).join("")}` +
+       `<a href="mailto:${esc(PERFIL.email)}" aria-label="e-mail"><i class="ti ti-mail"></i></a></nav>`;
+  h += `<div class="cards">${CARDS.map(([img, t, u]) => `<a class="card" href="${esc(u)}" target="_blank" rel="noopener"><div class="img"><img src="${esc(img)}" alt=""></div><b>${esc(t)}</b></a>`).join("")}</div>`;
+  if (BOTOES.length) h += `<div class="lista">${BOTOES.map(([i, t, u]) => `<a class="bt" href="${esc(u)}" target="_blank" rel="noopener"><i class="ti ti-${esc(i)}"></i>${esc(t)}</a>`).join("")}</div>`;
+  h += `<div class="contato"><p>Quer uma parceria ou tem alguma dúvida? Fala comigo!</p><a href="mailto:${esc(PERFIL.email)}">${esc(PERFIL.email)}</a></div>`;
+  h += `<footer>E2 · ${new Date().getFullYear()}</footer></div>`;
+  document.getElementById("m").innerHTML = h;
+  // cards e botões aparecem um por um quando chegam na tela
+  const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("ve"); obs.unobserve(e.target); } }), { threshold: .2 });
+  document.querySelectorAll(".card, .bt").forEach((el, i) => { el.style.transitionDelay = (i % 6) * 90 + "ms"; obs.observe(el); });
+</script></body></html>
