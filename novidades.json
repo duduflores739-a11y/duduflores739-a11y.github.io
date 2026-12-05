@@ -1,5 +1,14 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.6",
+  "data": "2026-12-05",
+  "itens": [
+   "Exportar: tamanho do arquivo em cada formato e o tempo que falta"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.6"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.7",
   "data": "2026-12-05",
