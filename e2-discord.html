@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>E2 · Cargo de cliente</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f0b1d; color: #fff;
+         font-family: "Segoe UI", Arial, sans-serif; text-align: center; padding: 16px; box-sizing: border-box; }
+  .cx { max-width: 440px; }
+  h2 { margin: 0 0 10px; font-size: 26px; }
+  p { color: #bbb; line-height: 1.5; margin: 0; }
+  .gira { width: 34px; height: 34px; margin: 0 auto 18px; border: 3px solid #5865f2; border-top-color: transparent;
+          border-radius: 50%; animation: g 0.8s linear infinite; }
+  @keyframes g { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="cx">
+  <div class="gira" id="gira"></div>
+  <h2 id="tit">Liberando seu cargo…</h2>
+  <p id="txt">Só um instante, estamos falando com o Discord.</p>
+</div>
+<script>
+// Volta do login do Discord (cargo "Cliente E2"): repassa code+state pro Apps Script do E2 e mostra o resultado.
+const RELAY = "https://script.google.com/macros/s/AKfycbyNb_JLSBy8NlmYQXzrMuzo9pu5lZF9DrXoX2LTQC117ux_IvsuTixh_aWyRvgEdrA2/exec";
+const q = new URLSearchParams(location.search);
+const mostra = (t, x) => {
+  document.getElementById("gira").remove();
+  document.getElementById("tit").textContent = t;
+  document.getElementById("txt").textContent = x;
+};
+try { history.replaceState(null, "", location.pathname); } catch (e) {}  // tira o código da barra de endereço
+if (q.get("error")) mostra("Cancelado", "Você não autorizou no Discord. Se quiser o cargo, tente de novo pelo app.");
+else if (!q.get("code") || !q.get("state")) mostra("Link incompleto", "Abra pelo app E2: menu Ajuda › Ganhar o cargo de cliente.");
+else fetch(RELAY, {
+    method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ acao: "cliente_volta", code: q.get("code"), state: q.get("state") })
+  }).then((r) => r.json())
+    .then((r) => mostra(r.titulo || (r.ok ? "Pronto! ✔" : "Não deu"), r.texto || r.erro || ""))
+    .catch(() => mostra("Sem conexão", "Não consegui falar com o servidor do E2. Tente de novo pelo app."));
+</script>
+</body>
+</html>
