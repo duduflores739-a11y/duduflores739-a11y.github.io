@@ -12,6 +12,7 @@
   .cx { max-width: 440px; }
   h2 { margin: 0 0 10px; font-size: 26px; }
   p { color: #bbb; line-height: 1.5; margin: 0; }
+  @media (max-width: 420px) { .cx a { display: block !important; } }
   .gira { width: 34px; height: 34px; margin: 0 auto 18px; border: 3px solid #5865f2; border-top-color: transparent;
           border-radius: 50%; animation: g 0.8s linear infinite; }
   @keyframes g { to { transform: rotate(360deg); } }
@@ -34,12 +35,21 @@ const mostra = (t, x) => {
 };
 try { history.replaceState(null, "", location.pathname); } catch (e) {}  // tira o código da barra de endereço
 if (q.get("error")) mostra("Cancelado", "Você não autorizou no Discord. Se quiser o cargo, tente de novo pelo app.");
-else if (!q.get("code") || !q.get("state")) mostra("Link incompleto", "Abra pelo app E2: menu Ajuda › Ganhar o cargo de cliente.");
+else if (!q.get("code") || !q.get("state")) mostra("Comece pelo app E2", "O cargo ⭐ Cliente E2 é liberado pela sua licença: abra o E2 STUDIO › Ajuda › 🔑 Ganhar o cargo Cliente E2 no Discord e clique em Autorizar. Depois é só pegar o cargo em Cargos vinculados.");
 else fetch(RELAY, {
     method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({ acao: "cliente_volta", code: q.get("code"), state: q.get("state") })
   }).then((r) => r.json())
-    .then((r) => mostra(r.titulo || (r.ok ? "Pronto! ✔" : "Não deu"), r.texto || r.erro || ""))
+    .then((r) => {
+      mostra(r.titulo || (r.ok ? "Pronto! ✔" : "Não deu"), r.texto || r.erro || "");
+      if (r.ok) {
+        const bt = (txt, url, cor) => Object.assign(document.createElement("a"), { textContent: txt, href: url,
+          style: `display:inline-block;margin:18px 6px 0;padding:12px 18px;border-radius:10px;background:${cor};color:#fff;text-decoration:none;font-weight:600` });
+        const cx = document.querySelector(".cx");
+        cx.append(bt("Abrir o servidor no Discord", "https://discord.com/channels/1510675212163748032", "#5865f2"));
+        if (/^https:\/\/discord\.(gg|com\/invite)\//.test(r.convite || "")) cx.append(bt("Entrar no servidor", r.convite, "#2d3448"));
+      }
+    })
     .catch(() => mostra("Sem conexão", "Não consegui falar com o servidor do E2. Tente de novo pelo app."));
 </script>
 </body>
