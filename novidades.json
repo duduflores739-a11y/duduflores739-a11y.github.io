@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.31",
+  "data": "2026-12-05",
+  "itens": [
+   "Mais leve durante o jogo: com o E2 STUDIO minimizado ou atrás do jogo, ele usa bem menos processador e memória, e a live continua igual",
+   "Conectar Kick, YouTube e Twitch ficou bem mais fácil: assistente tela por tela, com as fotos reais dos sites, onde clicar marcado e um guia animado",
+   "Botão Ver em vídeo nos assistentes do Kick e do YouTube"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.31"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.6",
   "data": "2026-12-05",
