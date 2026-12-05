@@ -1,6 +1,15 @@
 [
  {
   "app": "E2 STUDIO",
+  "versao": "0.34",
+  "data": "2026-12-05",
+  "itens": [
+   "Configurações › Vídeo com 4 perfis prontos: 🍃 Leve (720p 30), ⚖ Equilibrado (1080p 30), 🎯 Padrão (1080p 60) e 💎 2K (1440p 60)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.34"
+ },
+ {
+  "app": "E2 STUDIO",
   "versao": "0.33",
   "data": "2026-12-05",
   "itens": [
