@@ -1,0 +1,129 @@
+[
+ {
+  "app": "E2 ALERTS",
+  "versao": "3.5",
+  "data": "2026-12-05",
+  "itens": [
+   "📘 Tutoriais novos e bem mais claros em todas as conexões (Instagram, Discord, Twitch, Kick, YouTube, Restream, Gamerfy e Contas): passo a passo numerado, botão que abre o site certo, botão de copiar e 'Deu erro?' com as soluções",
+   "Instagram: passo a passo atualizado com as telas novas da Meta (inclui o convite de testador e o que pular)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v3.5"
+ },
+ {
+  "app": "E2 ALERTS",
+  "versao": "3.6",
+  "data": "2026-12-05",
+  "itens": [
+   "🎮 Twitch: agora é só clicar em 'Fazer login com a Twitch' (não precisa mais criar app)",
+   "🔗 As conexões da Twitch e do Kick valem também no E2 STUDIO: conectou num, o outro já usa",
+   "Passo a passo do Kick atualizado"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v3.6"
+ },
+ {
+  "app": "E2 ALERTS",
+  "versao": "3.7",
+  "data": "2026-12-05",
+  "itens": [
+   "🔌 Desconecta sozinho quando a live acaba (todas as plataformas fora do ar por 3 minutos) e salva o resumo; dá pra desligar em Configurações"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v3.7"
+ },
+ {
+  "app": "E2 ALERTS",
+  "versao": "3.8",
+  "data": "2026-12-05",
+  "itens": [
+   "🔗 Conecta só nas plataformas ligadas nos Destinos do E2 STUDIO (as outras não ficam tentando reconectar); dá pra desligar em Configurações",
+   "📡 TikTok pelo Restream aparece como 'Restream / TikTok'"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v3.8"
+ },
+ {
+  "app": "E2 ALERTS",
+  "versao": "3.9",
+  "data": "2026-12-05",
+  "itens": [
+   "🔗 Conecta e desconecta junto com a live do E2 STUDIO (e acompanha os destinos ligados)",
+   "▶ Conexão do YouTube compartilhada com o E2 STUDIO"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v3.9"
+ },
+ {
+  "app": "E2 ALERTS",
+  "versao": "4.0",
+  "data": "2026-12-05",
+  "itens": [
+   "O tour de boas-vindas agora aparece só na primeira vez que você abre o app"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.0"
+ },
+ {
+  "app": "E2 STUDIO",
+  "versao": "0.21",
+  "data": "2026-12-05",
+  "itens": [
+   "📡 Novo destino 'Restream / TikTok': servidor e chave do Restream, que manda pro TikTok (logo dividida Restream + TikTok)",
+   "Destino TikTok sem servidor vira Restream / TikTok sozinho, mantendo a chave"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.21"
+ },
+ {
+  "app": "E2 STUDIO",
+  "versao": "0.22",
+  "data": "2026-12-05",
+  "itens": [
+   "⚡ Cada encoder (live horizontal, vertical e gravação) codifica em paralelo: menos perda de quadros",
+   "🩺 Contador de quadros perdidos mostra o motivo (placa ocupada, encoder ou internet) e avisa o que fazer durante a live",
+   "🔗 Login do Kick/Twitch: clicar de novo reabre a página; aviso quando falta a permissão Read stream key"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.22"
+ },
+ {
+  "app": "E2 STUDIO",
+  "versao": "0.23",
+  "data": "2026-12-05",
+  "itens": [
+   "🔧 Kick: o botão 'Salvar e conectar' do app do Kick voltou a funcionar (salvava mas a tela não seguia)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.23"
+ },
+ {
+  "app": "E2 STUDIO",
+  "versao": "0.24",
+  "data": "2026-12-05",
+  "itens": [
+   "🔴 Ao iniciar a live: janela com título, jogo e palavras-chave pra conferir",
+   "✨ Palavras-chave pelo jogo (até 10)",
+   "🔗 O E2 ALERTS conecta e desconecta junto com a live",
+   "▶ Chave do YouTube pela conta",
+   "📄 Relatório de desempenho (Ajuda)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.24"
+ },
+ {
+  "app": "E2 STUDIO",
+  "versao": "0.25",
+  "data": "2026-12-05",
+  "itens": [
+   "Comunidade E2 dentro do STUDIO: o chat do Discord em painel ou em janela (botão no topo)",
+   "Ajuda › Pedir ajuda: manda sua dúvida pro suporte, com o relatório da live anexado",
+   "Ajuda › Sugerir melhoria: sua ideia chega direto pra gente",
+   "Coleção de cenas › Exportar/Importar pacote (.e2cenas) com imagens e vídeos junto",
+   "Ajuda › Ganhar o cargo Cliente E2 no Discord (libera os canais só pra clientes)",
+   "O tour de boas-vindas agora aparece só na primeira vez"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.25"
+ },
+ {
+  "app": "E2 STUDIO",
+  "versao": "0.26",
+  "data": "2026-12-05",
+  "itens": [
+   "Comunidade E2 bem mais leve: abre com «Mandar dúvida» e «Mandar sugestão», que chegam direto no Discord sem carregar nada",
+   "O chat completo do Discord só carrega quando você pede, pausa sozinho quando fica escondido e quando a live começa",
+   "Fechar a janela da Comunidade agora libera a memória na hora"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.26"
+ }
+]
