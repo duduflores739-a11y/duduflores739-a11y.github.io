@@ -1,6 +1,15 @@
 [
  {
   "app": "E2 ALERTS",
+  "versao": "4.5",
+  "data": "2026-12-05",
+  "itens": [
+   "Os assistentes de conectar o Instagram, Kick, YouTube e Twitch ganharam um guia animado: ele explica cada passo num balão, avisa quando tem algo importante e comemora com você quando conecta"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.5"
+ },
+ {
+  "app": "E2 ALERTS",
   "versao": "4.4",
   "data": "2026-12-05",
   "itens": [
