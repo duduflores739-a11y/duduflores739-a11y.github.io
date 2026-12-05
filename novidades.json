@@ -1,6 +1,15 @@
 [
  {
   "app": "E2 STUDIO",
+  "versao": "0.33",
+  "data": "2026-12-05",
+  "itens": [
+   "Notebook sem placa de vídeo (só Intel): corrigido o erro do encoder (h264_qsv) ao iniciar a live/gravação"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.33"
+ },
+ {
+  "app": "E2 STUDIO",
   "versao": "0.32",
   "data": "2026-12-05",
   "itens": [
