@@ -1,6 +1,15 @@
 [
  {
   "app": "E2 ALERTS",
+  "versao": "4.6",
+  "data": "2026-12-05",
+  "itens": [
+   "Os assistentes de conectar o Kick e o YouTube agora têm o botão Ver em vídeo, com o passo a passo completo narrado"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.6"
+ },
+ {
+  "app": "E2 ALERTS",
   "versao": "4.5",
   "data": "2026-12-05",
   "itens": [
