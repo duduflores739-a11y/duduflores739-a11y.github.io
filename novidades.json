@@ -1,5 +1,14 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.37",
+  "data": "2026-12-05",
+  "itens": [
+   "🔒 Atualização de segurança: o app só obedece às telas do próprio E2 e não navega para sites de fora"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.37"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.9",
   "data": "2026-12-05",
