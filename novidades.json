@@ -1,5 +1,15 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.28",
+  "data": "2026-12-05",
+  "itens": [
+   "💬 As perguntas do app (remover cena, renomear, tirar do mixer, parar a live ou a gravação…) agora aparecem numa janela no visual do E2 STUDIO, e não mais na do navegador",
+   "⌨️ Enter confirma e Esc cancela; as de apagar têm o botão vermelho"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.28"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.1",
   "data": "2026-12-05",
