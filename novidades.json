@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.1",
+  "data": "2026-12-05",
+  "itens": [
+   "🎯 Metas que sobem sozinhas: em cada meta escolha Ao bater a meta: Dobrar (100 → 200 → 400…) ou Subir de um valor (1000 → 2000 → 3000…)",
+   "🎉 Na tela da live aparece META BATIDA! e depois NOVA META!; cada live recomeça do alvo que você configurou",
+   "📈 Vale pra seguidores, curtidas, presentes e inscritos, de uma plataforma ou de todas somadas"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.1"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.27",
   "data": "2026-12-05",
