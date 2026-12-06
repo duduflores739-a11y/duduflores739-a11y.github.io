@@ -1,5 +1,14 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.40",
+  "data": "2026-12-06",
+  "itens": [
+   "📼 Som da placa de captura direto no mixer: ＋ › Placa de captura (o som do HDMI do console ou outro PC)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.40"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.10",
   "data": "2026-12-06",
@@ -382,15 +391,5 @@
    "🔌 Desconecta sozinho quando a live acaba (todas as plataformas fora do ar por 3 minutos) e salva o resumo; dá pra desligar em Configurações"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v3.7"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.21",
-  "data": "2026-12-05",
-  "itens": [
-   "📡 Novo destino 'Restream / TikTok': servidor e chave do Restream, que manda pro TikTok (logo dividida Restream + TikTok)",
-   "Destino TikTok sem servidor vira Restream / TikTok sozinho, mantendo a chave"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.21"
  }
 ]
