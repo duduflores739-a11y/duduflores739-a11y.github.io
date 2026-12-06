@@ -1,5 +1,20 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.44",
+  "data": "2026-12-06",
+  "itens": [
+   "🎬 Telas com personagem ANIMADAS: Terror neon e Cyberpunk neon com o personagem se mexendo de verdade (acena, come pipoca, boceja, cochila…)",
+   "🎃 Mais estilos: Quarto assombrado, Gamer, Espaço e outros, todos trocando entre normal e clima de terror com efeitos",
+   "📱 Horizontal e vertical (TikTok) com o mesmo personagem",
+   "✏️ Título, linha de cima e nome do canal personalizáveis (Cena pronta e propriedades da fonte)",
+   "✨ Prompts prontos pra gerar suas próprias artes no Flow ou em outra IA",
+   "🔊 Som repetido entre cenas reaproveitado sozinho: acabou o áudio do jogo estourando",
+   "🎥 Câmera usada em várias cenas abre uma vez só e com o mesmo modo em todas"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.44"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.15",
   "data": "2026-12-06",
@@ -374,14 +389,5 @@
    "O tour de boas-vindas agora aparece só na primeira vez"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.25"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.0",
-  "data": "2026-12-05",
-  "itens": [
-   "O tour de boas-vindas agora aparece só na primeira vez que você abre o app"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.0"
  }
 ]
