@@ -1,6 +1,15 @@
 [
  {
   "app": "E2 STUDIO",
+  "versao": "0.41",
+  "data": "2026-12-06",
+  "itens": [
+   "Muito mais leve na live: encoder, placa de captura, webcam e vídeos agora têm conexão própria com a placa de vídeo — chega de perder centenas de quadros quando o jogo pesa (nos testes: de ~500 perdidos para 0)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.41"
+ },
+ {
+  "app": "E2 STUDIO",
   "versao": "0.40",
   "data": "2026-12-06",
   "itens": [
@@ -382,14 +391,5 @@
    "🔗 Login do Kick/Twitch: clicar de novo reabre a página; aviso quando falta a permissão Read stream key"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.22"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "3.7",
-  "data": "2026-12-05",
-  "itens": [
-   "🔌 Desconecta sozinho quando a live acaba (todas as plataformas fora do ar por 3 minutos) e salva o resumo; dá pra desligar em Configurações"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v3.7"
  }
 ]
