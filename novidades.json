@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.11",
+  "data": "2026-12-06",
+  "itens": [
+   "Tela de ativação nova: botão 🛒 Comprar agora, que abre a compra na Kiwify",
+   "Comprou com o mesmo e-mail? Clique em ✅ Já comprei e a licença chega na hora, sozinha",
+   "Quer testar antes? Botão 🧪 Pedir versão de teste"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.11"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.16",
   "data": "2026-12-06",
@@ -377,16 +388,5 @@
    "⌨️ Enter confirma e Esc cancela; as de apagar têm o botão vermelho"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.28"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.1",
-  "data": "2026-12-05",
-  "itens": [
-   "🎯 Metas que sobem sozinhas: em cada meta escolha Ao bater a meta: Dobrar (100 → 200 → 400…) ou Subir de um valor (1000 → 2000 → 3000…)",
-   "🎉 Na tela da live aparece META BATIDA! e depois NOVA META!; cada live recomeça do alvo que você configurou",
-   "📈 Vale pra seguidores, curtidas, presentes e inscritos, de uma plataforma ou de todas somadas"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.1"
  }
 ]
