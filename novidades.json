@@ -1,5 +1,14 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.12",
+  "data": "2026-12-06",
+  "itens": [
+   "▶ Chat do YouTube com leitor próprio: não fica mais desconectando e conectando, e as mensagens chegam na hora"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.12"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.39",
   "data": "2026-12-06",
@@ -385,15 +394,5 @@
    "Passo a passo do Kick atualizado"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v3.6"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "3.5",
-  "data": "2026-12-05",
-  "itens": [
-   "📘 Tutoriais novos e bem mais claros em todas as conexões (Instagram, Discord, Twitch, Kick, YouTube, Restream, Gamerfy e Contas): passo a passo numerado, botão que abre o site certo, botão de copiar e 'Deu erro?' com as soluções",
-   "Instagram: passo a passo atualizado com as telas novas da Meta (inclui o convite de testador e o que pular)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v3.5"
  }
 ]
