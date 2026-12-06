@@ -1,5 +1,14 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.9",
+  "data": "2026-12-05",
+  "itens": [
+   "🤖 Relatório de erro automático: quando o app dá um erro de programa, o suporte fica sabendo sozinho, sem chaves, senhas nem e-mails (liga/desliga no menu › 🤖 Envio automático de erros)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.9"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.11",
   "data": "2026-12-05",
