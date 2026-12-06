@@ -1,5 +1,14 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.43",
+  "data": "2026-12-06",
+  "itens": [
+   "Novo filtro de áudio 🎮 Jogo: segura tiros e explosões pra não estourar na live e deixa o jogo um pouco abaixo da sua voz"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.43"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.14",
   "data": "2026-12-06",
@@ -378,15 +387,5 @@
    "📄 Relatório de desempenho (Ajuda)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.24"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "3.9",
-  "data": "2026-12-05",
-  "itens": [
-   "🔗 Conecta e desconecta junto com a live do E2 STUDIO (e acompanha os destinos ligados)",
-   "▶ Conexão do YouTube compartilhada com o E2 STUDIO"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v3.9"
  }
 ]
