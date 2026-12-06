@@ -1,5 +1,14 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.10",
+  "data": "2026-12-05",
+  "itens": [
+   "💸 LivePix: passo a passo com fotos, tela por tela"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.10"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.7",
   "data": "2026-12-05",
