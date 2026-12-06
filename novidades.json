@@ -1,5 +1,14 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.42",
+  "data": "2026-12-06",
+  "itens": [
+   "Live + gravação muito mais leves: a gravação não codifica mais à toa durante a live (comia ~40% do chip de vídeo)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.42"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.13",
   "data": "2026-12-06",
@@ -380,14 +389,5 @@
    "📡 TikTok pelo Restream aparece como 'Restream / TikTok'"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v3.8"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.23",
-  "data": "2026-12-05",
-  "itens": [
-   "🔧 Kick: o botão 'Salvar e conectar' do app do Kick voltou a funcionar (salvava mas a tela não seguia)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.23"
  }
 ]
