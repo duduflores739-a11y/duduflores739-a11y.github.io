@@ -1,5 +1,14 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.14",
+  "data": "2026-12-06",
+  "itens": [
+   "Bot do TikTok: as mensagens voltaram a sair (o navegador do bot se apresentava como robô e o TikTok descartava)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.14"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.42",
   "data": "2026-12-06",
@@ -379,15 +388,5 @@
    "▶ Conexão do YouTube compartilhada com o E2 STUDIO"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v3.9"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "3.8",
-  "data": "2026-12-05",
-  "itens": [
-   "🔗 Conecta só nas plataformas ligadas nos Destinos do E2 STUDIO (as outras não ficam tentando reconectar); dá pra desligar em Configurações",
-   "📡 TikTok pelo Restream aparece como 'Restream / TikTok'"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v3.8"
  }
 ]
