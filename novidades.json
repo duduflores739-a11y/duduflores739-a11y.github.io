@@ -1,6 +1,17 @@
 [
  {
   "app": "E2 STUDIO",
+  "versao": "0.46",
+  "data": "2026-12-06",
+  "itens": [
+   "Tela de ativação nova: botão 🛒 Comprar agora, que abre a compra na Kiwify",
+   "Comprou com o mesmo e-mail? Clique em ✅ Já comprei e a licença chega na hora, sozinha",
+   "Quer testar antes? Botão 🧪 Pedir versão de teste"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.46"
+ },
+ {
+  "app": "E2 STUDIO",
   "versao": "0.45",
   "data": "2026-12-06",
   "itens": [
@@ -378,16 +389,5 @@
    "🎧 Capa de suporte nova na Comunidade e uma bolinha no botão quando sai novidade"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.27"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.26",
-  "data": "2026-12-05",
-  "itens": [
-   "Comunidade E2 bem mais leve: abre com «Mandar dúvida» e «Mandar sugestão», que chegam direto no Discord sem carregar nada",
-   "O chat completo do Discord só carrega quando você pede, pausa sozinho quando fica escondido e quando a live começa",
-   "Fechar a janela da Comunidade agora libera a memória na hora"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.26"
  }
 ]
