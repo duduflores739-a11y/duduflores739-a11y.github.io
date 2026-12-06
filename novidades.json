@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.16",
+  "data": "2026-12-06",
+  "itens": [
+   "Tela de ativação nova: botão 🛒 Comprar agora, que abre a compra na Kiwify",
+   "Comprou com o mesmo e-mail? Clique em ✅ Já comprei e a licença chega na hora, sozinha",
+   "Quer testar antes? Botão 🧪 Pedir versão de teste"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.16"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.46",
   "data": "2026-12-06",
@@ -377,17 +388,5 @@
    "📈 Vale pra seguidores, curtidas, presentes e inscritos, de uma plataforma ou de todas somadas"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.1"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.27",
-  "data": "2026-12-05",
-  "itens": [
-   "🎨 Filtros: na janela de Filtros agora tem Pegar de outra cena, Copiar e Colar (ex.: os filtros da webcam do Jogando na webcam do Só câmera)",
-   "📋 Botão direito na fonte: Copiar filtros e Colar filtros",
-   "🪶 A Comunidade começa no modo leve (novidades + dúvida e sugestão); o Discord dentro do app fica opcional",
-   "🎧 Capa de suporte nova na Comunidade e uma bolinha no botão quando sai novidade"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.27"
  }
 ]
