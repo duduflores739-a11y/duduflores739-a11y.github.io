@@ -1,5 +1,15 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.12",
+  "data": "2026-12-06",
+  "itens": [
+   "Versão de teste com prazo: o app mostra 🧪 Teste · faltam X dias · Comprar",
+   "Quando o teste acaba, a tela de ativação explica e leva direto pra compra"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.12"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.17",
   "data": "2026-12-06",
@@ -378,16 +388,5 @@
    "A área de conectar o Instagram não fecha mais sozinha e avisa na hora se o token e o número foram colados"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.2"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.30",
-  "data": "2026-12-05",
-  "itens": [
-   "💡 Pedir ajuda agora abre com as dúvidas mais comuns: um clique e o passo a passo aparece",
-   "👉 Nos guias, os nomes em destaque são clicáveis: mostram na tela onde fica cada coisa (o quadro Fontes, o botão de iniciar a live…) ou já abrem Propriedades, Filtros e Configurações",
-   "↩ Botão Voltar ao passo a passo pra continuar de onde parou"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.30"
  }
 ]
