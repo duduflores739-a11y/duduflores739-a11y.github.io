@@ -1,6 +1,20 @@
 [
  {
   "app": "E2 STUDIO",
+  "versao": "0.45",
+  "data": "2026-12-06",
+  "itens": [
+   "🛍 Loja de temas: em Cena pronta › Mais temas, baixe só os temas que quiser (com prévia em vídeo). Temas novos aparecem lá sem precisar atualizar o STUDIO",
+   "⭐ Passe Premium: um pagamento só libera todos os temas premium, os de hoje e os que vierem. O primeiro é o 🌸 Neo-Tóquio Anime, com personagens animados",
+   "🎬 Telas com personagem se mexendo de verdade (Terror neon de série; Cyberpunk e outros na loja), na horizontal e na vertical",
+   "✏️ Título, linha de cima e nome do canal personalizáveis nas telas",
+   "✨ Prompts prontos pra gerar suas próprias artes",
+   "📦 Instalador mais leve"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.45"
+ },
+ {
+  "app": "E2 STUDIO",
   "versao": "0.44",
   "data": "2026-12-06",
   "itens": [
@@ -375,19 +389,5 @@
    "Fechar a janela da Comunidade agora libera a memória na hora"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.26"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.25",
-  "data": "2026-12-05",
-  "itens": [
-   "Comunidade E2 dentro do STUDIO: o chat do Discord em painel ou em janela (botão no topo)",
-   "Ajuda › Pedir ajuda: manda sua dúvida pro suporte, com o relatório da live anexado",
-   "Ajuda › Sugerir melhoria: sua ideia chega direto pra gente",
-   "Coleção de cenas › Exportar/Importar pacote (.e2cenas) com imagens e vídeos junto",
-   "Ajuda › Ganhar o cargo Cliente E2 no Discord (libera os canais só pra clientes)",
-   "O tour de boas-vindas agora aparece só na primeira vez"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.25"
  }
 ]
