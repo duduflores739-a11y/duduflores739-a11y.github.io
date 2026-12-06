@@ -1,5 +1,14 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.10",
+  "data": "2026-12-06",
+  "itens": [
+   "📡 Eventos da live na timeline: subs, doações, Pix, raids e quando o chat explodiu (do E2 ALERTS), viram melhores momentos ou marcadores"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.10"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.12",
   "data": "2026-12-06",
@@ -383,16 +392,5 @@
    "Destino TikTok sem servidor vira Restream / TikTok sozinho, mantendo a chave"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.21"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "3.6",
-  "data": "2026-12-05",
-  "itens": [
-   "🎮 Twitch: agora é só clicar em 'Fazer login com a Twitch' (não precisa mais criar app)",
-   "🔗 As conexões da Twitch e do Kick valem também no E2 STUDIO: conectou num, o outro já usa",
-   "Passo a passo do Kick atualizado"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v3.6"
  }
 ]
