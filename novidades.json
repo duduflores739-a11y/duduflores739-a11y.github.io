@@ -1,5 +1,19 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.21",
+  "data": "2026-12-07",
+  "itens": [
+   "Painel da live: agora dá pra arrastar o divisor entre o chat e os eventos e deixar cada lado do tamanho que quiser (lado a lado ou um embaixo do outro). Dois cliques volta ao normal",
+   "Os eventos aparecem inteiros: o nome em cima e o que a pessoa fez embaixo, sem cortar o texto",
+   "Contadores de seguidores, presentes, inscritos e diamantes numa linha só, mais compacta",
+   "A cor do nome no chat muda a cada mensagem",
+   "Novo: clique no nome de alguém e veja a ficha da pessoa: quantas lives já veio, mensagens, presentes, quando seguiu e o selo 🆕 de primeira vez na sua live",
+   "Atualiza sozinho: é só abrir o app"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.21"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.54",
   "data": "2026-12-07",
@@ -405,14 +419,5 @@
    "💸 LivePix nativo: cada Pix (com a mensagem) vira um alerta do E2, no seu visual, em até 2 segundos (Contas › LivePix)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.8"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.6",
-  "data": "2026-12-05",
-  "itens": [
-   "Exportar: tamanho do arquivo em cada formato e o tempo que falta"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.6"
  }
 ]
