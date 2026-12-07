@@ -1,5 +1,17 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.19",
+  "data": "2026-12-07",
+  "itens": [
+   "⏳ TikTok pelo Restream: nos primeiros 3 minutos da live o app espera o sinal subir sem mostrar erro (só avisa problema de verdade)",
+   "🔞 Live marcada 18+: o app tenta ler o chat mesmo assim e, se o TikTok bloquear, explica o motivo",
+   "🤖 Bot do TikTok passa sozinho pelo aviso de idade da live; se não der, diz o que fazer",
+   "🏷 Confere o título que o TikTok usou: se for diferente do que está no Restream, avisa na hora pra você trocar pelo celular"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.19"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.52",
   "data": "2026-12-07",
@@ -389,16 +401,5 @@
    "Notebook sem placa de vídeo (só Intel): corrigido o erro do encoder (h264_qsv) ao iniciar a live/gravação"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.33"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.32",
-  "data": "2026-12-05",
-  "itens": [
-   "Novo: Chat sobre o jogo! O chat aparece num cantinho por cima do jogo, só na sua tela: quem assiste não vê. O clique passa direto pro jogo, as mensagens somem sozinhas e inscrição, presente e raid aparecem em destaque",
-   "Dá pra mostrar e esconder com uma tecla de atalho, sem sair do jogo",
-   "Ligue em Configurações › Chat sobre o jogo (precisa do E2 ALERTS aberto; funciona com o jogo em janela sem borda)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.32"
  }
 ]
