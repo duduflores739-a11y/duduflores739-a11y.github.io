@@ -1,5 +1,18 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.48",
+  "data": "2026-12-06",
+  "itens": [
+   "Telas com personagem: agora mostram subtítulo, contagem e as suas redes",
+   "Escolha a fonte do título (12 opções), o tamanho e a posição do texto",
+   "Personagem sempre centralizado na tela vertical, com ajuste manual",
+   "Temas com personagem mostram só as 4 telas deles",
+   "Temas Cyberpunk e Neo-Tóquio da loja atualizados (se já baixou, apague e baixe de novo)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.48"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.12",
   "data": "2026-12-06",
@@ -377,16 +390,5 @@
    "O assistente do Instagram agora tem o botão Ver em vídeo, com o passo a passo completo narrado"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.3"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.2",
-  "data": "2026-12-05",
-  "itens": [
-   "Novo assistente tela por tela, com fotos, pra conectar o Instagram, já no jeito novo da Meta",
-   "Agora aceita o token novo da Meta (o que começa com EAA), junto com o número da sua conta",
-   "A área de conectar o Instagram não fecha mais sozinha e avisa na hora se o token e o número foram colados"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.2"
  }
 ]
