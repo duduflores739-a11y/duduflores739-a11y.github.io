@@ -1,5 +1,19 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.53",
+  "data": "2026-12-07",
+  "itens": [
+   "⚡ Live + gravação bem mais leve: o envio pra cada plataforma agora manda o quadro inteiro de uma vez (antes eram centenas de pedacinhos por quadro, em cada plataforma). No teste com 4 plataformas + gravação o processador do STUDIO caiu quase pela metade",
+   "💤 Telas e overlays de navegador que não estão na cena da tela agora ficam pausados (a tela \"Começando\" animada não gasta mais nada durante o jogo)",
+   "🖥 Interface mais leve durante a live: o painel só redesenha quando algo muda (antes redesenhava a cada atualização do monitor)",
+   "🎥 Câmera virtual (NVIDIA Broadcast) chega pronta pra placa de vídeo, sem conversão no processador",
+   "🎚 Nova opção \"Quadros da webcam\" (Configurações › Gravação): grava o arquivo separado da webcam sempre a 30 por segundo",
+   "🔧 Arquivo da webcam saía acelerado quando a gravação estava a 30 FPS: corrigido"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.53"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.19",
   "data": "2026-12-07",
@@ -392,14 +406,5 @@
    "Configurações › Vídeo com 4 perfis prontos: 🍃 Leve (720p 30), ⚖ Equilibrado (1080p 30), 🎯 Padrão (1080p 60) e 💎 2K (1440p 60)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.34"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.33",
-  "data": "2026-12-05",
-  "itens": [
-   "Notebook sem placa de vídeo (só Intel): corrigido o erro do encoder (h264_qsv) ao iniciar a live/gravação"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.33"
  }
 ]
