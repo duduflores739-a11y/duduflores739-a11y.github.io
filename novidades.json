@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.13",
+  "data": "2026-12-07",
+  "itens": [
+   "🔒 Mais proteção da sua licença: ela fica presa a este computador e licença compartilhada é bloqueada",
+   "📜 Termos de uso e aviso de licença no instalador (troca de PC: 1 por ano é grátis, pelo suporte no Discord)",
+   "🛡 As telas do programa agora vão protegidas dentro do app"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.13"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.20",
   "data": "2026-12-07",
@@ -401,14 +412,5 @@
    "Restream: o E2 STUDIO pega a chave do TikTok pela sua conta"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.7"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.35",
-  "data": "2026-12-05",
-  "itens": [
-   "TikTok: um destino só, Restream / TikTok, com o botão Pegar servidor e chave pela minha conta Restream"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.35"
  }
 ]
