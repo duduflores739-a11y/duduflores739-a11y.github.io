@@ -1,5 +1,17 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.55",
+  "data": "2026-12-07",
+  "itens": [
+   "Live só na vertical: deixe ligado só o TikTok / Restream nos Destinos e clique em Iniciar transmissão. A live sobe só na vertical (a tela vertical liga sozinha)",
+   "Com destinos horizontais e verticais ligados, as duas começam e terminam juntas, como antes",
+   "Guias de ajuda (Como fazer) atualizados",
+   "Atualiza sozinho: é só abrir o app"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.55"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.21",
   "data": "2026-12-07",
@@ -410,14 +422,5 @@
    "Painel do YouTube mais compacto e com o visual do app (cabe no notebook)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.36"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.8",
-  "data": "2026-12-05",
-  "itens": [
-   "💸 LivePix nativo: cada Pix (com a mensagem) vira um alerta do E2, no seu visual, em até 2 segundos (Contas › LivePix)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.8"
  }
 ]
