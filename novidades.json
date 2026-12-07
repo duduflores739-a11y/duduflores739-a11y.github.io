@@ -1,5 +1,17 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.52",
+  "data": "2026-12-07",
+  "itens": [
+   "⚡ Menos engasgo na live: câmera virtual (NVIDIA Broadcast) no automático agora pede 30 quadros e o tamanho que ela usa na tela, igual ao OBS (antes pedia 1080p a 60 e pesava a placa)",
+   "🎚 Saída a 30 FPS monta só 30 quadros por segundo (antes montava 60 e jogava metade fora)",
+   "📊 “Quadros perdidos” agora conta só o que some do vídeo de verdade (antes contava atrasos de 2 ms que o STUDIO recuperava)",
+   "🏷 Aviso quando o título do TikTok é trocado com a live no ar (o TikTok só aceita antes de começar)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.52"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.18",
   "data": "2026-12-07",
@@ -388,16 +400,5 @@
    "Ligue em Configurações › Chat sobre o jogo (precisa do E2 ALERTS aberto; funciona com o jogo em janela sem borda)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.32"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.31",
-  "data": "2026-12-05",
-  "itens": [
-   "Mais leve durante o jogo: com o E2 STUDIO minimizado ou atrás do jogo, ele usa bem menos processador e memória, e a live continua igual",
-   "Conectar Kick, YouTube e Twitch ficou bem mais fácil: assistente tela por tela, com as fotos reais dos sites, onde clicar marcado e um guia animado",
-   "Botão Ver em vídeo nos assistentes do Kick e do YouTube"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.31"
  }
 ]
