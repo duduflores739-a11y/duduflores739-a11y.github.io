@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.54",
+  "data": "2026-12-07",
+  "itens": [
+   "🔒 Mais proteção da sua licença: ela fica presa a este computador e licença compartilhada é bloqueada",
+   "📜 Termos de uso e aviso de licença no instalador (troca de PC: 1 por ano é grátis, pelo suporte no Discord)",
+   "🔐 Aviso de licença também na tela de ativação"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.54"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.13",
   "data": "2026-12-07",
@@ -403,14 +414,5 @@
    "Exportar: tamanho do arquivo em cada formato e o tempo que falta"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.6"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.7",
-  "data": "2026-12-05",
-  "itens": [
-   "Restream: o E2 STUDIO pega a chave do TikTok pela sua conta"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.7"
  }
 ]
