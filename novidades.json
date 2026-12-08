@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.14",
+  "data": "2026-12-08",
+  "itens": [
+   "🎵 Música com direito autoral: na aba 🎙 VOZ, o E2 CUT acha onde toca música no som do jogo (rádio do carro, trilha) e tira ou abaixa só ela — sua voz fica intacta",
+   "Os trechos com música aparecem marcados em roxo na timeline: tire todos de uma vez, um por um, ou ignore",
+   "Usa a placa de vídeo (cerca de 1 min por hora de gravação). Na primeira vez baixa a IA de sons — o app avisa o tamanho antes"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.14"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.57",
   "data": "2026-12-08",
@@ -423,14 +434,5 @@
    "💸 LivePix: passo a passo com fotos, tela por tela"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.10"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.7",
-  "data": "2026-12-05",
-  "itens": [
-   "🔒 Atualização de segurança: o E2 CUT e os Cortes só respondem a pedidos feitos neste PC"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.7"
  }
 ]
