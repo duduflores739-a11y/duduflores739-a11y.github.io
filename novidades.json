@@ -1,5 +1,15 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.58",
+  "data": "2026-12-08",
+  "itens": [
+   "🛡️ Frase nova do Passe Premium grátis pela bio: 🛡️ Clã E2 • @EduFll2 — coloque na bio da Twitch, YouTube ou Instagram e o Passe libera sozinho (TikTok: mande o print pelo app)",
+   "Quem já colocou a frase antiga (Live feita com o E2 STUDIO) continua com o Passe, não precisa trocar"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.58"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.14",
   "data": "2026-12-08",
@@ -425,14 +435,5 @@
    "🤖 Auto-edição por emoção: o app escuta seus gritos e descobre se foi raiva, risada ou susto, e dá zoom na webcam com a luz e a tremida de cada um"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.8"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.10",
-  "data": "2026-12-05",
-  "itens": [
-   "💸 LivePix: passo a passo com fotos, tela por tela"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.10"
  }
 ]
