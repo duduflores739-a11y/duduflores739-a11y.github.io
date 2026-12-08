@@ -1,5 +1,17 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.56",
+  "data": "2026-12-08",
+  "itens": [
+   "**Selos de consumo**: cada recurso mostra se é 🟢 Leve, 🟡 Médio ou 🔴 Pesado pro seu PC (passe o mouse pra ver o porquê)",
+   "Ao ligar algo que pesa mais (fundo da câmera com IA, supressão de ruído, gravar a vertical, resolução 2K), o STUDIO avisa antes e você escolhe",
+   "Novo resumo em Configurações › Avançado: o que está ligado e quanto cada coisa consome",
+   "Corrigido: o botão ✨ Sugerir título dava erro ao escolher o jogo"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.56"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.22",
   "data": "2026-12-08",
@@ -418,14 +430,5 @@
    "🔒 Atualização de segurança: o app só obedece às telas do próprio E2 e não navega para sites de fora"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.37"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.9",
-  "data": "2026-12-05",
-  "itens": [
-   "🔒 Atualização de segurança: sites abertos no navegador não conseguem mais se conectar no E2 ALERTS"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.9"
  }
 ]
