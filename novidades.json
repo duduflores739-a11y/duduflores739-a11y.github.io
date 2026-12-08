@@ -1,6 +1,15 @@
 [
  {
   "app": "E2 STUDIO",
+  "versao": "0.59",
+  "data": "2026-12-08",
+  "itens": [
+   "Corrigido: no tema claro, a frase do Passe grátis pela bio ficava invisível (letra escura no fundo escuro) — agora aparece certinho nos dois temas"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.59"
+ },
+ {
+  "app": "E2 STUDIO",
   "versao": "0.58",
   "data": "2026-12-08",
   "itens": [
@@ -426,14 +435,5 @@
    "🚀 Assistente da primeira live: um botão no canto mostra o que falta (plataforma, jogo, microfone, qualidade) e cada passo fica verde quando está pronto"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.38"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.8",
-  "data": "2026-12-05",
-  "itens": [
-   "🤖 Auto-edição por emoção: o app escuta seus gritos e descobre se foi raiva, risada ou susto, e dá zoom na webcam com a luz e a tremida de cada um"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.8"
  }
 ]
