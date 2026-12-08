@@ -1,6 +1,17 @@
 [
  {
   "app": "E2 STUDIO",
+  "versao": "0.60",
+  "data": "2026-12-08",
+  "itens": [
+   "🛍 Botão Loja de temas na barra de cima: abre a loja direto, sem precisar ir em ⭐ Cena pronta › Mais temas",
+   "O botão ganha uma bolinha rosa quando chega tema novo na loja",
+   "Abrindo por ele, a loja tem ⭐ Usar um tema (vai pra Cena pronta) e Fechar"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.60"
+ },
+ {
+  "app": "E2 STUDIO",
   "versao": "0.59",
   "data": "2026-12-08",
   "itens": [
@@ -426,14 +437,5 @@
    "🤖 Relatório de erro automático: quando o app dá um erro de programa, o suporte fica sabendo sozinho, sem chaves, senhas nem e-mails (desliga no cartão Suporte)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.11"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.38",
-  "data": "2026-12-05",
-  "itens": [
-   "🚀 Assistente da primeira live: um botão no canto mostra o que falta (plataforma, jogo, microfone, qualidade) e cada passo fica verde quando está pronto"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.38"
  }
 ]
