@@ -1,5 +1,15 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.23",
+  "data": "2026-12-08",
+  "itens": [
+   "TikTok: quando o sinal ainda está subindo pelo Restream (ou a live acabou de encerrar), o app espera a live aparecer sozinho, sem mostrar erro",
+   "Resumos: sumiram as entradas 'Live de Invalid Date'"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.23"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.62",
   "data": "2026-12-08",
@@ -431,14 +441,5 @@
    "▶ Chat do YouTube com leitor próprio: não fica mais desconectando e conectando, e as mensagens chegam na hora"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.12"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.39",
-  "data": "2026-12-06",
-  "itens": [
-   "⚡ Chat e alertas leves não congelam mais quando o jogo está na frente do STUDIO (o chat chegava atrasado)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.39"
  }
 ]
