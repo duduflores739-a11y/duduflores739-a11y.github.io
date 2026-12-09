@@ -1,6 +1,15 @@
 [
  {
   "app": "E2 ALERTS",
+  "versao": "4.25",
+  "data": "2026-12-09",
+  "itens": [
+   "TikTok pelo Restream: quando a página da live ainda diz offline mas você já está ao vivo, o app agora entra direto na live (antes podia ficar esperando a live inteira)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.25"
+ },
+ {
+  "app": "E2 ALERTS",
   "versao": "4.24",
   "data": "2026-12-09",
   "itens": [
@@ -433,14 +442,5 @@
    "📼 Som da placa de captura direto no mixer: ＋ › Placa de captura (o som do HDMI do console ou outro PC)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.40"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.10",
-  "data": "2026-12-06",
-  "itens": [
-   "📡 Eventos da live na timeline: subs, doações, Pix, raids e quando o chat explodiu (do E2 ALERTS), viram melhores momentos ou marcadores"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.10"
  }
 ]
