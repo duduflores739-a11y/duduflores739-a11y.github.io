@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.15",
+  "data": "2026-12-09",
+  "itens": [
+   "🎥 Webcam nítida: gravou no E2 STUDIO com a webcam separada? A câmera entra por cima sozinha, sincronizada, no mesmo lugar e ligada à gameplay (cortou ou moveu, ela vai junto)",
+   "🎥 Importar a webcam de outro programa: o E2 CUT acha a sincronia sozinho",
+   "⚡ Cortes: com a gravação do E2 STUDIO, a webcam sai nítida em todos os formatos e nem precisa marcar onde ela está"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.15"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.65",
   "data": "2026-12-09",
@@ -444,14 +455,5 @@
    "Novo filtro de áudio 🎮 Jogo: segura tiros e explosões pra não estourar na live e deixa o jogo um pouco abaixo da sua voz"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.43"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.14",
-  "data": "2026-12-06",
-  "itens": [
-   "Bot do TikTok: as mensagens voltaram a sair (o navegador do bot se apresentava como robô e o TikTok descartava)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.14"
  }
 ]
