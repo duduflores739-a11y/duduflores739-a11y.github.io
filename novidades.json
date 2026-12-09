@@ -1,5 +1,17 @@
 [
  {
+  "app": "E2 APPS",
+  "versao": "1.20",
+  "data": "2026-12-09",
+  "itens": [
+   "🎬 Logo nova em todos os apps: a E2 ganhou um visual de cinema, a Fenda de luz",
+   "Aparece no app, nos ícones, na abertura, nos overlays da live (enquete, sorteio, cronômetro, painel) e nos instaladores",
+   "Versões: E2 STUDIO 0.66 · E2 ALERTS 4.27 · E2 CUT 1.16 · COMBO 1.20",
+   "Quem já tem os apps recebe sozinho"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.20"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.15",
   "data": "2026-12-09",
@@ -446,14 +458,5 @@
    "❤ Curtidas da live do TikTok e do YouTube do lado do ícone no painel"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.15"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.43",
-  "data": "2026-12-06",
-  "itens": [
-   "Novo filtro de áudio 🎮 Jogo: segura tiros e explosões pra não estourar na live e deixa o jogo um pouco abaixo da sua voz"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.43"
  }
 ]
