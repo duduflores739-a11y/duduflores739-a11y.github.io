@@ -1,6 +1,16 @@
 [
  {
   "app": "E2 STUDIO",
+  "versao": "0.64",
+  "data": "2026-12-09",
+  "itens": [
+   "Onde cada fonte aparece (botão ▭▯ no quadro FONTES): agora mostra também as fontes de dentro dos grupos",
+   "Dá pra tirar o grupo inteiro de uma tela ou só uma fonte de dentro dele"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.64"
+ },
+ {
+  "app": "E2 STUDIO",
   "versao": "0.63",
   "data": "2026-12-09",
   "itens": [
@@ -435,14 +445,5 @@
    "TikTok: compartilhamentos e republicações da live aparecem de novo no overlay"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.13"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.41",
-  "data": "2026-12-06",
-  "itens": [
-   "Muito mais leve na live: encoder, placa de captura, webcam e vídeos agora têm conexão própria com a placa de vídeo — chega de perder centenas de quadros quando o jogo pesa (nos testes: de ~500 perdidos para 0)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.41"
  }
 ]
