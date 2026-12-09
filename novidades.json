@@ -1,6 +1,16 @@
 [
  {
   "app": "E2 ALERTS",
+  "versao": "4.24",
+  "data": "2026-12-09",
+  "itens": [
+   "Corrigido: o painel podia parar de atualizar no meio da live e precisava fechar e abrir o app",
+   "Com a janela minimizada durante a live, a tela não engasga mais quando você volta"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.24"
+ },
+ {
+  "app": "E2 ALERTS",
   "versao": "4.23",
   "data": "2026-12-08",
   "itens": [
@@ -432,14 +442,5 @@
    "📡 Eventos da live na timeline: subs, doações, Pix, raids e quando o chat explodiu (do E2 ALERTS), viram melhores momentos ou marcadores"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.10"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.12",
-  "data": "2026-12-06",
-  "itens": [
-   "▶ Chat do YouTube com leitor próprio: não fica mais desconectando e conectando, e as mensagens chegam na hora"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.12"
  }
 ]
