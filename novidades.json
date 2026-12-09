@@ -1,5 +1,21 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.65",
+  "data": "2026-12-09",
+  "itens": [
+   "🎛 Stream Deck e celular como Stream Deck pra controlar a live",
+   "🚫 Botão Censurar jogo no painel Controles, e censura por tempo (10 s, 30 s, 1 min, 5 min) que sai sozinha",
+   "🚫 Censurar só numa tela (só na vertical ou só na horizontal)",
+   "🔒 Privacidade automática: com captura de tela inteira, borra sozinho quando WhatsApp, Discord ou banco vem pra frente",
+   "▦ Novas arrumações dos painéis: Organizado, Compacto (notebook) e Chat do lado",
+   "💾 Salve a sua própria arrumação dos painéis",
+   "📱 Modo Só vertical, pra quem faz live só em pé, e mais leve na placa de vídeo",
+   "🎬 Pós-live: parou a gravação, faz os cortes num clique"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.65"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.26",
   "data": "2026-12-09",
@@ -437,14 +453,5 @@
    "Bot do TikTok: as mensagens voltaram a sair (o navegador do bot se apresentava como robô e o TikTok descartava)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.14"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.42",
-  "data": "2026-12-06",
-  "itens": [
-   "Live + gravação muito mais leves: a gravação não codifica mais à toa durante a live (comia ~40% do chip de vídeo)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.42"
  }
 ]
