@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.21",
+  "data": "2026-12-10",
+  "itens": [
+   "⚡ Importar gravação nova ficou muito mais rápido: a gravação de 2 h com 3 áudios fica pronta em uns 5 segundos (antes passava de 1 minuto)",
+   "🎧 Os áudios tocam direto da gravação e as ondas aparecem logo depois, sem segurar a prévia",
+   "🛠 Corrigida a prévia que travava e só voltava reabrindo o app"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/latest"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.29",
   "data": "2026-12-10",
@@ -444,15 +455,5 @@
    "Temas Cyberpunk e Neo-Tóquio da loja atualizados (se já baixou, apague e baixe de novo)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.48"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.12",
-  "data": "2026-12-06",
-  "itens": [
-   "Versão de teste com prazo: o app mostra 🧪 Teste · faltam X dias · Comprar",
-   "Quando o teste acaba, a tela de ativação explica e leva direto pra compra"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.12"
  }
 ]
