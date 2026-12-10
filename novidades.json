@@ -1,5 +1,15 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.29",
+  "data": "2026-12-10",
+  "itens": [
+   "🟢 Página Contas mais clara: pra ter o chat e os alertas é só escrever o nome do canal e salvar, sem conectar conta nenhuma",
+   "🔐 As Conexões de conta agora aparecem como opcionais, explicando pra que serve cada uma (responder o chat, chatbot, seguidor novo da Twitch, título da live)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/latest"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.20",
   "data": "2026-12-10",
@@ -444,15 +454,5 @@
    "Quando o teste acaba, a tela de ativação explica e leva direto pra compra"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.12"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.17",
-  "data": "2026-12-06",
-  "itens": [
-   "Versão de teste com prazo: o app mostra 🧪 Teste · faltam X dias · Comprar",
-   "Quando o teste acaba, a tela de ativação explica e leva direto pra compra"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.17"
  }
 ]
