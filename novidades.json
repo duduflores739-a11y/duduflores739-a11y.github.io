@@ -1,5 +1,14 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.68",
+  "data": "2026-12-10",
+  "itens": [
+   "⚡ Ativação automática: depois de pedir a licença (ou a versão de teste), a tela de ativação entra sozinha assim que o pedido é aprovado. Não precisa mais copiar e colar a licença do e-mail (ela continua chegando lá também)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.24"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.19",
   "data": "2026-12-10",
@@ -447,16 +456,5 @@
    "Prévias da loja mais leves (tocam com o mouse em cima)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.47"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.11",
-  "data": "2026-12-06",
-  "itens": [
-   "Tela de ativação nova: botão 🛒 Comprar agora, que abre a compra na Kiwify",
-   "Comprou com o mesmo e-mail? Clique em ✅ Já comprei e a licença chega na hora, sozinha",
-   "Quer testar antes? Botão 🧪 Pedir versão de teste"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.11"
  }
 ]
