@@ -1,6 +1,20 @@
 [
  {
   "app": "E2 CUT",
+  "versao": "1.18",
+  "data": "2026-12-10",
+  "itens": [
+   "⚡ Prévia na hora: a gravação do E2 STUDIO/OBS abre em menos de 1 segundo (antes ficava minutos preparando)",
+   "🚀 Exportação até 2x mais rápida, pela placa de vídeo",
+   "🖱 Um clique seleciona só aquele clipe: apague só a voz ou só o vídeo",
+   "🎧 Áudio: escolha a faixa (A1/A2/A3) + 14 ferramentas novas (ganho, limitador, equalizador de 5 bandas, tirar zumbido e estalos, estéreo, sincronizar…)",
+   "🎨 Cor: curvas, rodas de cor, exposição/realces/sombras, vibrância e cor por cor (HSL)",
+   "🧩 No Gerenciador de Tarefas tudo aparece como E2 CUT"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.23"
+ },
+ {
+  "app": "E2 CUT",
   "versao": "1.17",
   "data": "2026-12-10",
   "itens": [
@@ -446,19 +460,5 @@
    "Quer testar antes? Botão 🧪 Pedir versão de teste"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.46"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.45",
-  "data": "2026-12-06",
-  "itens": [
-   "🛍 Loja de temas: em Cena pronta › Mais temas, baixe só os temas que quiser (com prévia em vídeo). Temas novos aparecem lá sem precisar atualizar o STUDIO",
-   "⭐ Passe Premium: um pagamento só libera todos os temas premium, os de hoje e os que vierem. O primeiro é o 🌸 Neo-Tóquio Anime, com personagens animados",
-   "🎬 Telas com personagem se mexendo de verdade (Terror neon de série; Cyberpunk e outros na loja), na horizontal e na vertical",
-   "✏️ Título, linha de cima e nome do canal personalizáveis nas telas",
-   "✨ Prompts prontos pra gerar suas próprias artes",
-   "📦 Instalador mais leve"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.45"
  }
 ]
