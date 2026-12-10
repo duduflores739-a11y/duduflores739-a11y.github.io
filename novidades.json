@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.67",
+  "data": "2026-12-10",
+  "itens": [
+   "🧰 Painel de ferramentas: todas as ferramentas da live num lugar só, cada uma explicando o que faz, com busca (menu Ferramentas). Nada mudou de lugar.",
+   "💡 Sugestões automáticas: o STUDIO percebe (microfone com barulho, ao vivo sem replay, tela sem privacidade…) e oferece o botão pra resolver",
+   "📌 Acesso rápido do seu jeito: escolha os botões, mande qualquer ferramenta pra uma tecla ou pro Deck"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.67"
+ },
+ {
   "app": "E2 APPS",
   "versao": "1.20",
   "data": "2026-12-09",
@@ -449,14 +460,5 @@
    "🎥 Câmera usada em várias cenas abre uma vez só e com o mesmo modo em todas"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.44"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.15",
-  "data": "2026-12-06",
-  "itens": [
-   "❤ Curtidas da live do TikTok e do YouTube do lado do ícone no painel"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.15"
  }
 ]
