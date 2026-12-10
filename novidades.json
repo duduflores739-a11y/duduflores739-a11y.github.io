@@ -1,5 +1,20 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.17",
+  "data": "2026-12-10",
+  "itens": [
+   "🎨 Novas áreas Cor e Áudio, como no DaVinci: looks prontos, LUT, voz profissional, equalizador e compressor",
+   "📝 Editar pelo texto: apague palavras da sua fala e o vídeo é cortado ali",
+   "🤬 Bip de palavrão (vem desligado): bip, silêncio ou abaixar, com a lista pra você conferir",
+   "📱 YouTube + Shorts/TikTok/Reels numa exportação só",
+   "✨ Transições tocam dentro do card quando você passa o mouse",
+   "🎥 A webcam gravada à parte pelo E2 STUDIO aparece no Editor e nos Cortes",
+   "📂 Importar voltou a funcionar e a tela ficou mais limpa"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.22"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.67",
   "data": "2026-12-10",
@@ -445,20 +460,5 @@
    "📦 Instalador mais leve"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.45"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.44",
-  "data": "2026-12-06",
-  "itens": [
-   "🎬 Telas com personagem ANIMADAS: Terror neon e Cyberpunk neon com o personagem se mexendo de verdade (acena, come pipoca, boceja, cochila…)",
-   "🎃 Mais estilos: Quarto assombrado, Gamer, Espaço e outros, todos trocando entre normal e clima de terror com efeitos",
-   "📱 Horizontal e vertical (TikTok) com o mesmo personagem",
-   "✏️ Título, linha de cima e nome do canal personalizáveis (Cena pronta e propriedades da fonte)",
-   "✨ Prompts prontos pra gerar suas próprias artes no Flow ou em outra IA",
-   "🔊 Som repetido entre cenas reaproveitado sozinho: acabou o áudio do jogo estourando",
-   "🎥 Câmera usada em várias cenas abre uma vez só e com o mesmo modo em todas"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.44"
  }
 ]
