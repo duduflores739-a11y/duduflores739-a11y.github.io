@@ -1,6 +1,19 @@
 [
  {
   "app": "E2 CUT",
+  "versao": "1.25",
+  "data": "2026-12-11",
+  "itens": [
+   "🎧 A prévia agora toca os efeitos de áudio ao vivo (Voz de YouTube, tom, EQ, eco…)",
+   "🎚 Equalizador de bandas com curva de arrastar e o som ao vivo por trás",
+   "📈 Medidor de volume do YouTube (LUFS) + medidor do compressor",
+   "📊 Gráficos de cor que explicam em português se a imagem está boa",
+   "🪄 Cor automática + ◧ antes/depois"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.31"
+ },
+ {
+  "app": "E2 CUT",
   "versao": "1.24",
   "data": "2026-12-11",
   "itens": [
@@ -442,18 +455,5 @@
    "A chave de transmissão continua no STUDIO: a Gamerfy não deixa nenhum app pegar ela (proteção da sua conta)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.18"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.51",
-  "data": "2026-12-07",
-  "itens": [
-   "Nova aba Configurações › 🤖 Automático (tudo vem desligado: liga só o que quiser)",
-   "✂️ Cortes automáticos: percebe quando o chat agita ou você reage alto e marca o momento / salva o replay sozinho",
-   "🎙 Comandos de voz: “estúdio marcar momento”, “estúdio clipe”, “estúdio cena …”, mutar e desmutar o microfone (sem internet)",
-   "🎬 Troca de cena automática: saiu da câmera vai pro “Volto já” e volta sozinho; captura do jogo sem imagem troca de cena",
-   "🎮 Abaixar o jogo quando você fala (Configurações › Áudio): reconhece o microfone e a captura de jogo sozinho"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.51"
  }
 ]
