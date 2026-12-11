@@ -1,5 +1,15 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.69",
+  "data": "2026-12-11",
+  "itens": [
+   "🎬 Corrigido: às vezes a gravação começava com minutos vazios (sem som e sem imagem) e o vídeo de verdade ficava lá pra frente — agora sempre começa no zero",
+   "📡 A mesma proteção na live"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.32"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.25",
   "data": "2026-12-11",
@@ -443,17 +453,5 @@
    "🏷 Aviso quando o título do TikTok é trocado com a live no ar (o TikTok só aceita antes de começar)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.52"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.18",
-  "data": "2026-12-07",
-  "itens": [
-   "🔗 Conectar com a Gamerfy (aba Contas): um clique, você autoriza o E2 na Gamerfy e pronto, sem copiar chave",
-   "Com o login, o E2 também responde o chat da Gamerfy (chatbot, agradecimentos e o painel da live), pelo bot do E2",
-   "O acesso se renova sozinho; a chave de overlay continua funcionando como alternativa",
-   "A chave de transmissão continua no STUDIO: a Gamerfy não deixa nenhum app pegar ela (proteção da sua conta)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.18"
  }
 ]
