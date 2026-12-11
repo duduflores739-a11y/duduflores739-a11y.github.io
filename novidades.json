@@ -1,6 +1,18 @@
 [
  {
   "app": "E2 CUT",
+  "versao": "1.22",
+  "data": "2026-12-10",
+  "itens": [
+   "🎨 Thumbnail automática no formato novo: a IA entende a história do seu vídeo e faz cada thumb de um momento que aconteceu de verdade, com você no papel do protagonista e um personagem do jogo do lado",
+   "🔑 O Flow não precisa mais reconectar: se o Google derrubar a sessão, o E2 CUT entra de novo sozinho. A janela só aparece se o Google pedir a senha, e a thumbnail vem direto pro app",
+   "O robô do Flow fecha sozinho o aviso de novidades do Google que travava a geração",
+   "🎥 Zoom na webcam 100% preciso"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.28"
+ },
+ {
+  "app": "E2 CUT",
   "versao": "1.21",
   "data": "2026-12-10",
   "itens": [
@@ -442,18 +454,5 @@
    "Botões de baixo dos painéis e ícones de olho/cadeado mais nítidos, principalmente no tema claro"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.49"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.48",
-  "data": "2026-12-06",
-  "itens": [
-   "Telas com personagem: agora mostram subtítulo, contagem e as suas redes",
-   "Escolha a fonte do título (12 opções), o tamanho e a posição do texto",
-   "Personagem sempre centralizado na tela vertical, com ajuste manual",
-   "Temas com personagem mostram só as 4 telas deles",
-   "Temas Cyberpunk e Neo-Tóquio da loja atualizados (se já baixou, apague e baixe de novo)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.48"
  }
 ]
