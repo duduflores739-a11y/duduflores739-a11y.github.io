@@ -1,6 +1,20 @@
 [
  {
   "app": "E2 CUT",
+  "versao": "1.27",
+  "data": "2026-12-11",
+  "itens": [
+   "🎙 Voz de YouTube melhor: acha todos os tons do zumbido e do apito e limpa mais os silêncios",
+   "🔊 Novo ajuste Grave / corpo da voz",
+   "🔌 Equalizador: botão Achar e tirar zumbido",
+   "✅ Predefinição em uso fica verde com ✓ (clique de novo tira)",
+   "🗂 Áudio e Cor em cards com tarja preta",
+   "🐞 Corrigido: Áudio travava numa faixa"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.33"
+ },
+ {
+  "app": "E2 CUT",
   "versao": "1.26",
   "data": "2026-12-11",
   "itens": [
@@ -440,17 +454,5 @@
    "🔧 Arquivo da webcam saía acelerado quando a gravação estava a 30 FPS: corrigido"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.53"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.19",
-  "data": "2026-12-07",
-  "itens": [
-   "⏳ TikTok pelo Restream: nos primeiros 3 minutos da live o app espera o sinal subir sem mostrar erro (só avisa problema de verdade)",
-   "🔞 Live marcada 18+: o app tenta ler o chat mesmo assim e, se o TikTok bloquear, explica o motivo",
-   "🤖 Bot do TikTok passa sozinho pelo aviso de idade da live; se não der, diz o que fazer",
-   "🏷 Confere o título que o TikTok usou: se for diferente do que está no Restream, avisa na hora pra você trocar pelo celular"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.19"
  }
 ]
