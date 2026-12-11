@@ -1,6 +1,19 @@
 [
  {
   "app": "E2 CUT",
+  "versao": "1.23",
+  "data": "2026-12-11",
+  "itens": [
+   "Exportar vídeo longo (horas de gameplay) não falha mais nem perde o áudio",
+   "Botão Exportar mostra a % e o tempo que falta, direto (dá pra ver pelo celular)",
+   "Janela de exportar rola com o Avançado aberto",
+   "⭐ Predefinições de áudio: 🎙 Voz de YouTube (voz nítida, sempre no mesmo volume) e 🎮 Jogo de fundo",
+   "Gravação do E2 STUDIO entra só com 2 faixas: Voz e Jogo"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.29"
+ },
+ {
+  "app": "E2 CUT",
   "versao": "1.22",
   "data": "2026-12-10",
   "itens": [
@@ -444,15 +457,5 @@
    "Para ganhar o desempenho novo, crie a cena com personagem de novo"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.50"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.49",
-  "data": "2026-12-06",
-  "itens": [
-   "Cena pronta: os botões Cancelar / Criar cena ficam sempre visíveis (os campos rolam)",
-   "Botões de baixo dos painéis e ícones de olho/cadeado mais nítidos, principalmente no tema claro"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.49"
  }
 ]
