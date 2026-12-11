@@ -1,6 +1,16 @@
 [
  {
   "app": "E2 CUT",
+  "versao": "1.24",
+  "data": "2026-12-11",
+  "itens": [
+   "Corrige a tela que não abria na 1.23 (atualize!)",
+   "Continua com tudo da 1.23: exportar vídeo longo sem falhar, % e tempo que falta no botão Exportar, 🎙 Voz de YouTube e 🎮 Jogo de fundo, só 2 faixas (Voz e Jogo)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.30"
+ },
+ {
+  "app": "E2 CUT",
   "versao": "1.23",
   "data": "2026-12-11",
   "itens": [
@@ -445,17 +455,5 @@
    "🎮 Abaixar o jogo quando você fala (Configurações › Áudio): reconhece o microfone e a captura de jogo sozinho"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.51"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.50",
-  "data": "2026-12-06",
-  "itens": [
-   "Tela com personagem bem mais leve: um vídeo só para a horizontal e a vertical, e os textos desenhados pelo próprio STUDIO",
-   "Nova opção na Cena pronta: posição do texto na vertical, separada da horizontal",
-   "O vídeo do personagem só é redesenhado quando muda de quadro (cerca de 40% menos processador)",
-   "Para ganhar o desempenho novo, crie a cena com personagem de novo"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.50"
  }
 ]
