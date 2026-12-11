@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.26",
+  "data": "2026-12-11",
+  "itens": [
+   "🎙 Voz de YouTube nova: acha sozinha os apitos da gravação ('chiado de grilo'), corta só eles e abaixa respiração e chiado entre as falas",
+   "🎚 Equalizador: apague banda com o ✕ vermelho ou clique direito",
+   "🎨🎧 Cor e Áudio sem timeline: prévia grande em cima, ferramentas embaixo"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.32"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.69",
   "data": "2026-12-11",
@@ -441,17 +452,5 @@
    "🏷 Confere o título que o TikTok usou: se for diferente do que está no Restream, avisa na hora pra você trocar pelo celular"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.19"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.52",
-  "data": "2026-12-07",
-  "itens": [
-   "⚡ Menos engasgo na live: câmera virtual (NVIDIA Broadcast) no automático agora pede 30 quadros e o tamanho que ela usa na tela, igual ao OBS (antes pedia 1080p a 60 e pesava a placa)",
-   "🎚 Saída a 30 FPS monta só 30 quadros por segundo (antes montava 60 e jogava metade fora)",
-   "📊 “Quadros perdidos” agora conta só o que some do vídeo de verdade (antes contava atrasos de 2 ms que o STUDIO recuperava)",
-   "🏷 Aviso quando o título do TikTok é trocado com a live no ar (o TikTok só aceita antes de começar)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.52"
  }
 ]
