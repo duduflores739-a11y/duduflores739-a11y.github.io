@@ -1,6 +1,17 @@
 [
  {
   "app": "E2 CUT",
+  "versao": "1.29",
+  "data": "2026-12-12",
+  "itens": [
+   "⚡ Cortes da gameplay: a análise de vídeos longos ficou bem mais rápida — a imagem agora é reduzida na placa de vídeo (2,6x mais rápido)",
+   "A imagem e a sua fala são analisadas AO MESMO TEMPO, em vez de uma depois da outra",
+   "Gravação de 2 horas: a parte da imagem caiu de ~30 min para ~12 min"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.35"
+ },
+ {
+  "app": "E2 CUT",
   "versao": "1.28",
   "data": "2026-12-11",
   "itens": [
@@ -438,18 +449,5 @@
    "🛡 As telas do programa agora vão protegidas dentro do app"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.13"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.20",
-  "data": "2026-12-07",
-  "itens": [
-   "🛡️ NOVO: Clã E2 — uma vitrine com os streamers que usam o E2. Monte o seu cartão (foto, capa, cores, frase, jogos favoritos e links) e apareça pra outros criadores",
-   "🔴 Quem está ao vivo aparece primeiro, com filtro por plataforma e por jogo",
-   "📌 Faixa do Clã na aba Live",
-   "🔒 Mais proteção da sua licença: ela fica presa a este computador e licença compartilhada é bloqueada",
-   "📜 Termos de uso e aviso de licença no instalador"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.20"
  }
 ]
