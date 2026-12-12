@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 COMBO",
+  "versao": "1.36",
+  "data": "2026-12-12",
+  "itens": [
+   "🎅 Clima de Natal: logo nova do E2 (o monograma E+2) com gorrinho de Papai Noel",
+   "Na abertura, dentro do app e no ícone do PC",
+   "E2 STUDIO 0.70 · E2 ALERTS 4.30 · E2 CUT 1.30 (atualizam sozinhos)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.36"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.29",
   "data": "2026-12-12",
@@ -438,16 +449,5 @@
    "🔐 Aviso de licença também na tela de ativação"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.54"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.13",
-  "data": "2026-12-07",
-  "itens": [
-   "🔒 Mais proteção da sua licença: ela fica presa a este computador e licença compartilhada é bloqueada",
-   "📜 Termos de uso e aviso de licença no instalador (troca de PC: 1 por ano é grátis, pelo suporte no Discord)",
-   "🛡 As telas do programa agora vão protegidas dentro do app"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.13"
  }
 ]
