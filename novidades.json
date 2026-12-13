@@ -1,5 +1,18 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.37",
+  "data": "2026-12-13",
+  "itens": [
+   "⚡ Cortes e 🔴 Da live agora são abas separadas de verdade: a troca é na hora, mesmo com clipe finalizando",
+   "✥ Arraste o gancho pra onde quiser na prévia",
+   "Gancho e legenda agora funcionam e aparecem nos clipes da live",
+   "📤 Barra com a porcentagem do envio pro TikTok, Instagram e YouTube",
+   "Postagem mais estável: o Google Drive abre sozinho e tem botão pra reconectar o YouTube"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.37"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.72",
   "data": "2026-12-13",
@@ -433,17 +446,5 @@
    "Filtro automático contra palavrão, link e spam, sem esperar aprovação"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.22"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.55",
-  "data": "2026-12-07",
-  "itens": [
-   "Live só na vertical: deixe ligado só o TikTok / Restream nos Destinos e clique em Iniciar transmissão. A live sobe só na vertical (a tela vertical liga sozinha)",
-   "Com destinos horizontais e verticais ligados, as duas começam e terminam juntas, como antes",
-   "Guias de ajuda (Como fazer) atualizados",
-   "Atualiza sozinho: é só abrir o app"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.55"
  }
 ]
