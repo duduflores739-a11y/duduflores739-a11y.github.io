@@ -1,5 +1,14 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.75",
+  "data": "2026-12-13",
+  "itens": [
+   "📌 Os 4 temas do selo E2 da Mensagem fixada desenhados no modo leve (⚡), sem navegador"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.75"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.35",
   "data": "2026-12-13",
@@ -434,15 +443,5 @@
    "Depois de baixar um tema, o botão vira ▶ Usar agora"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.62"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.61",
-  "data": "2026-12-08",
-  "itens": [
-   "🎁 Passe pela bio: quando o seu print é aprovado, o Passe libera sozinho em até 2 minutos, com o STUDIO aberto (antes só liberava ao reabrir a janela da bio)",
-   "Aviso na tela quando o print for aprovado ou recusado (com o motivo)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.61"
  }
 ]
