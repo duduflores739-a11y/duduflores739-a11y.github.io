@@ -1,5 +1,17 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.34",
+  "data": "2026-12-13",
+  "itens": [
+   "📌 Selo novo na overlay Mensagem fixada: 'Esta live é feita com E2 STUDIO + E2 ALERTS'",
+   "Ele aparece sozinho quando não tem mensagem fixada; quando você fixa uma, ela entra no lugar e o selo volta quando desfixa",
+   "Liga e desliga na aba Overlays, no cartão da Mensagem fixada (botão 👁 Ver o selo)",
+   "No E2 STUDIO 0.74 o selo também funciona no modo leve (⚡)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.34"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.73",
   "data": "2026-12-13",
@@ -431,15 +443,5 @@
    "Corrigido: no tema claro, a frase do Passe grátis pela bio ficava invisível (letra escura no fundo escuro) — agora aparece certinho nos dois temas"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.59"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.58",
-  "data": "2026-12-08",
-  "itens": [
-   "🛡️ Frase nova do Passe Premium grátis pela bio: 🛡️ Clã E2 • @EduFll2 — coloque na bio da Twitch, YouTube ou Instagram e o Passe libera sozinho (TikTok: mande o print pelo app)",
-   "Quem já colocou a frase antiga (Live feita com o E2 STUDIO) continua com o Passe, não precisa trocar"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.58"
  }
 ]
