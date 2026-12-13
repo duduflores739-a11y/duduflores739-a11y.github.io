@@ -1,5 +1,14 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.73",
+  "data": "2026-12-13",
+  "itens": [
+   "🔁 Carrossel de redes agora na lista Adicionar na cena atual (janela E2 ALERTS + E2 STUDIO)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.73"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.33",
   "data": "2026-12-13",
@@ -428,16 +437,5 @@
    "Quem já colocou a frase antiga (Live feita com o E2 STUDIO) continua com o Passe, não precisa trocar"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.58"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.14",
-  "data": "2026-12-08",
-  "itens": [
-   "🎵 Música com direito autoral: na aba 🎙 VOZ, o E2 CUT acha onde toca música no som do jogo (rádio do carro, trilha) e tira ou abaixa só ela — sua voz fica intacta",
-   "Os trechos com música aparecem marcados em roxo na timeline: tire todos de uma vez, um por um, ou ignore",
-   "Usa a placa de vídeo (cerca de 1 min por hora de gravação). Na primeira vez baixa a IA de sons — o app avisa o tamanho antes"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.14"
  }
 ]
