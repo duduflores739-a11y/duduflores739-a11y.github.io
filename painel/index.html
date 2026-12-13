@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Painel E2">
+<meta name="theme-color" content="#0c0b14">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="icon" href="icone.png">
+<title>Painel E2</title>
+<style>
+  :root { --bg: #0c0b14; --card: #17152a; --linha: #ffffff14; --txt: #eceaf6; --sub: #9b97b8; --roxo: #7c3aff; --verde: #22c55e; --verm: #ef4444; --amar: #f59e0b; --azul: #38bdf8;
+          --topo: env(safe-area-inset-top, 0px); --baixo: env(safe-area-inset-bottom, 0px); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--txt); font: 16px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: #0c0b14ee; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+           padding: calc(var(--topo) + 10px) 16px 10px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--linha); }
+  header img { width: 34px; height: 34px; }
+  header h1 { font-size: 19px; margin: 0; flex: 1; letter-spacing: .3px; }
+  header button { background: #ffffff12; border: 0; color: var(--txt); width: 38px; height: 38px; border-radius: 12px; font-size: 18px; }
+  main { padding: 14px 14px calc(var(--baixo) + 96px); max-width: 720px; margin: 0 auto; }
+  nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; background: #12101fee; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid var(--linha); padding: 6px 6px calc(var(--baixo) + 6px); }
+  nav button { flex: 1; background: none; border: 0; color: var(--sub); font: 600 11px system-ui; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; position: relative; }
+  nav button .i { font-size: 22px; line-height: 1.1; }
+  nav button.on { color: #fff; }
+  nav button.on .i { filter: drop-shadow(0 0 8px #7c3aff); }
+  .bolha { position: absolute; top: 0; left: 55%; background: var(--verm); color: #fff; border-radius: 10px; font-size: 11px; padding: 1px 6px; min-width: 18px; }
+  h2 { font-size: 15px; color: var(--sub); text-transform: uppercase; letter-spacing: 1px; margin: 22px 4px 10px; }
+  h2:first-child { margin-top: 4px; }
+  .card { background: var(--card); border: 1px solid var(--linha); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
+  .lin { display: flex; align-items: center; gap: 8px; }
+  .nome { font-weight: 700; font-size: 17px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .peq { color: var(--sub); font-size: 13.5px; word-break: break-all; }
+  .tag { font: 700 11px system-ui; letter-spacing: .5px; padding: 3px 8px; border-radius: 8px; white-space: nowrap; }
+  .t-teste { background: #f59e0b26; color: #fbbf24; } .t-compra { background: #22c55e26; color: #4ade80; } .t-pago { background: #38bdf826; color: #7dd3fc; }
+  .t-ruim { background: #ef444426; color: #f87171; } .t-cinza { background: #ffffff14; color: var(--sub); }
+  .app { font: 700 12px system-ui; padding: 3px 8px; border-radius: 8px; background: #7c3aff33; color: #c4b5fd; white-space: nowrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+  .chips button { background: #ffffff10; border: 1px solid var(--linha); color: var(--txt); border-radius: 10px; padding: 8px 12px; font: 600 14px system-ui; }
+  .chips button.on { background: var(--roxo); border-color: var(--roxo); }
+  .acoes { display: flex; gap: 8px; margin-top: 10px; }
+  .acoes button, .bt { flex: 1; border: 0; border-radius: 12px; padding: 13px; font: 700 15px system-ui; color: #fff; background: var(--verde); }
+  .acoes .nao { background: #ffffff14; color: #fca5a5; flex: 0 0 34%; }
+  .bt.roxo { background: var(--roxo); } .bt.cinza { background: #ffffff14; color: var(--txt); }
+  button:disabled { opacity: .5; }
+  .resumo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .num { background: var(--card); border: 1px solid var(--linha); border-radius: 16px; padding: 14px; }
+  .num b { display: block; font-size: 24px; letter-spacing: -.5px; }
+  .num span { color: var(--sub); font-size: 13px; }
+  .busca { width: 100%; background: var(--card); border: 1px solid var(--linha); border-radius: 12px; padding: 12px 14px; color: var(--txt); font-size: 16px; margin-bottom: 12px; }
+  .filtros { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 2px; }
+  .filtros button { background: #ffffff10; border: 1px solid var(--linha); color: var(--sub); border-radius: 20px; padding: 7px 13px; font: 600 13px system-ui; white-space: nowrap; }
+  .filtros button.on { background: #fff; color: #111; }
+  .vazio { text-align: center; color: var(--sub); padding: 30px 10px; }
+  .vazio .i { font-size: 38px; display: block; margin-bottom: 6px; }
+  .mais { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--linha); display: none; }
+  .card.aberto .mais { display: block; }
+  .mais .l2 { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; font-size: 14px; }
+  .mais .l2 span:first-child { color: var(--sub); }
+  .mono { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+  .barra { height: 8px; background: #ffffff12; border-radius: 8px; overflow: hidden; margin-top: 8px; }
+  .barra i { display: block; height: 100%; background: linear-gradient(90deg, var(--roxo), #ec4899); }
+  #entrar { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px; }
+  #entrar img { width: 110px; }
+  #entrar p { color: var(--sub); max-width: 330px; margin: 10px auto 22px; }
+  #aviso { position: fixed; left: 50%; bottom: calc(var(--baixo) + 86px); transform: translateX(-50%) translateY(30px); opacity: 0; transition: .25s; z-index: 9;
+           background: #fff; color: #111; padding: 11px 16px; border-radius: 12px; font-weight: 600; max-width: 90vw; text-align: center; pointer-events: none; }
+  #aviso.on { opacity: 1; transform: translateX(-50%); }
+  .gira { animation: g 1s linear infinite; display: inline-block; } @keyframes g { to { transform: rotate(360deg); } }
+  .esconde { display: none !important; }
+</style>
+</head>
+<body>
+<div id="entrar" class="esconde">
+  <div>
+    <img src="icone.png" alt="E2">
+    <h1 style="margin:14px 0 0">Painel E2</h1>
+    <p>Pedidos, clientes, testes e vendas dos seus apps. Só entra quem recebe o link no <b>Gmail de vendas</b>.</p>
+    <button class="bt roxo" id="btLink" style="width:100%;max-width:330px">📧 Me mandar o link de entrada</button>
+    <p id="entrarMsg" style="margin-top:16px"></p>
+  </div>
+</div>
+
+<div id="app" class="esconde">
+  <header>
+    <img src="icone.png" alt="">
+    <h1 id="titulo">Pedidos</h1>
+    <button id="btAtualiza" title="Atualizar">⟳</button>
+  </header>
+  <main id="tela"></main>
+  <nav>
+    <button data-aba="pedidos" class="on"><span class="i">📥</span>Pedidos<span class="bolha esconde" id="bolha"></span></button>
+    <button data-aba="clientes"><span class="i">👥</span>Clientes</button>
+    <button data-aba="testes"><span class="i">🧪</span>Testes</button>
+    <button data-aba="vendas"><span class="i">📊</span>Vendas</button>
+  </nav>
+</div>
+<div id="aviso"></div>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbyNb_JLSBy8NlmYQXzrMuzo9pu5lZF9DrXoX2LTQC117ux_IvsuTixh_aWyRvgEdrA2/exec";
+const CORES = { E2ALERTS: "#a855f7", E2STUDIO: "#ef4444", E2CUT: "#10b981", E2CORTES: "#06b6d4", E2CUTCOMBO: "#14b8a6", E2COMBO: "#f59e0b", E2PREMIUM: "#ec4899" };
+const CURTO = { E2ALERTS: "ALERTS", E2STUDIO: "STUDIO", E2CUT: "CUT Editor", E2CORTES: "CUT Cortes", E2CUTCOMBO: "CUT completo", E2COMBO: "COMBO", E2PREMIUM: "Passe" };
+const DEMO = location.search.includes("demo");
+let K = "", D = null, aba = "pedidos", filtroCli = "todos", buscaCli = "", periodo = 30;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const brl = (cent) => (cent / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const DIA = 864e5;
+function quando(t) {
+  const s = (Date.now() - t) / 1000;
+  if (s < 60) return "agora"; if (s < 3600) return Math.floor(s / 60) + " min";
+  if (s < 86400) return Math.floor(s / 3600) + " h"; if (s < 7 * 86400) return Math.floor(s / 86400) + (s < 172800 ? " dia" : " dias");
+  return new Date(t).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "2-digit" });
+}
+const data = (t) => new Date(t).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+const app = (p) => `<span class="app" style="background:${CORES[p] || "#7c3aff"}2e;color:${CORES[p] || "#c4b5fd"}">${esc(CURTO[p] || p)}</span>`;
+function aviso(t) { const a = $("#aviso"); a.textContent = t; a.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove("on"), 2600); }
+
+async function chama(acao, extra = {}) {
+  if (DEMO) return demo(acao, extra);
+  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ acao, k: K, ...extra }) });
+  const j = await r.json();
+  if (j.sessao === false) { localStorage.removeItem("painel_k"); K = ""; mostraEntrar("Seu acesso expirou. Peça um link novo."); throw new Error("sessão"); }
+  return j;
+}
+
+// ---------- entrar
+function mostraEntrar(msg) { $("#app").classList.add("esconde"); $("#entrar").classList.remove("esconde"); $("#entrarMsg").textContent = msg || ""; }
+$("#btLink").onclick = async () => {
+  const b = $("#btLink"); b.disabled = true; b.textContent = "Mandando…";
+  try {
+    const j = await chama("painel_entrar");
+    $("#entrarMsg").innerHTML = j.ok ? "✅ Mandei! Abra o <b>Gmail de vendas</b> e toque em <b>Entrar no Painel</b>." : "⚠️ " + esc(j.erro);
+  } catch (e) { $("#entrarMsg").textContent = "Sem internet? Tente de novo."; }
+  b.disabled = false; b.textContent = "📧 Me mandar o link de entrada";
+};
+
+// ---------- dados
+async function carrega(silencioso) {
+  const b = $("#btAtualiza"); b.innerHTML = '<span class="gira">⟳</span>';
+  try {
+    const j = await chama("painel_dados");
+    if (!j.ok) { aviso("⚠️ " + (j.erro || "erro")); return; }
+    D = prepara(j); desenha();
+  } catch (e) { if (e.message !== "sessão" && !silencioso) aviso("Sem conexão. Tente de novo."); }
+  finally { b.textContent = "⟳"; }
+}
+
+function prepara(j) {
+  const hoje = j.hoje;
+  const compras = j.licencas.filter((l) => !l.teste);
+  const testes = j.licencas.filter((l) => l.teste);
+  const reemb = new Set(j.vendas.filter((v) => /refund|chargeback|reembols|estorn|cancel/.test(v.evento)).map((v) => v.email + "|" + v.produto));
+  const aprov = j.vendas.filter((v) => /approved|paid|aprovad/.test(v.evento));
+  const comprou = new Set([...compras.map((l) => l.email), ...aprov.map((v) => v.email)]);
+  // clientes = quem comprou (licença definitiva ou venda aprovada), juntando pelo e-mail
+  const cli = {};
+  const pega = (email) => (cli[email] ||= { email, nome: "", tel: "", produtos: new Set(), licencas: [], vendas: [], t: 0 });
+  compras.forEach((l) => { const c = pega(l.email); c.licencas.push(l); c.produtos.add(l.produto); if (l.nome) c.nome = l.nome; c.t = Math.max(c.t, l.t); });
+  j.vendas.forEach((v) => { const c = pega(v.email); c.vendas.push(v); if (v.nome) c.nome = c.nome || v.nome; if (v.tel) c.tel = v.tel; if (/approved|paid|aprovad/.test(v.evento)) c.produtos.add(v.produto); c.t = Math.max(c.t, v.t); });
+  Object.values(cli).forEach((c) => {
+    const todasBloq = c.licencas.length && c.licencas.every((l) => l.bloqueada);
+    const algumReemb = [...c.produtos].some((p) => reemb.has(c.email + "|" + p));
+    c.status = algumReemb ? "reembolso" : todasBloq ? "bloqueado" : c.licencas.length ? "ativo" : "sem licença";
+  });
+  testes.forEach((l) => {
+    l.faltam = l.expira ? Math.ceil((new Date(l.expira + "T23:59:59-03:00") - Date.now()) / DIA) : 0;
+    l.comprou = comprou.has(l.email);
+  });
+  return { ...j, clientes: Object.values(cli).sort((a, b) => b.t - a.t), testes: testes.sort((a, b) => b.t - a.t), aprov, reemb };
+}
+
+// ---------- telas
+function desenha() {
+  const n = D.pendentes.length; const bo = $("#bolha"); bo.textContent = n; bo.classList.toggle("esconde", !n);
+  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.aba === aba));
+  $("#titulo").textContent = { pedidos: "Pedidos", clientes: "Clientes", testes: "Testes", vendas: "Vendas" }[aba];
+  $("#tela").innerHTML = { pedidos: telaPedidos, clientes: telaClientes, testes: telaTestes, vendas: telaVendas }[aba]();
+}
+document.querySelectorAll("nav button").forEach((b) => b.onclick = () => { aba = b.dataset.aba; desenha(); scrollTo(0, 0); });
+$("#btAtualiza").onclick = () => carrega();
+
+function telaPedidos() {
+  let h = "";
+  if (!D.pendentes.length) h += `<div class="card vazio"><span class="i">✅</span>Nenhum pedido esperando.</div>`;
+  else h += `<h2>Esperando você · ${D.pendentes.length}</h2>`;
+  D.pendentes.forEach((p) => {
+    const vals = p.teste ? D.validadesTeste : D.validades;
+    const pad = p.teste ? 7 : 0;
+    h += `<div class="card" data-id="${p.id}" data-dias="${pad}">
+      <div class="lin"><span class="nome">${esc(p.nome || p.email)}</span>${p.teste ? '<span class="tag t-teste">🧪 TESTE</span>' : '<span class="tag t-compra">LICENÇA</span>'}</div>
+      <div class="lin" style="margin-top:6px">${app(p.produto)}${p.pago ? '<span class="tag t-pago">💳 já pagou</span>' : ""}<span class="peq" style="margin-left:auto">${quando(p.t)}</span></div>
+      <div class="peq" style="margin-top:6px">${esc(p.email)}</div>
+      ${!p.teste && !p.pago ? '<div class="peq" style="margin-top:6px;color:#fbbf24">⚠️ Não achei pagamento da Kiwify com esse e-mail. Confira antes de aprovar.</div>' : ""}
+      <div class="chips">${vals.map((v) => `<button data-d="${v[0]}" class="${v[0] === pad ? "on" : ""}">${esc(v[1])}</button>`).join("")}</div>
+      <div class="acoes"><button class="nao" data-ac="recusar">Recusar</button><button data-ac="aprovar">${p.teste ? "🧪 Aprovar teste" : "✅ Aprovar"}</button></div>
+    </div>`;
+  });
+  if (D.pagos.length) {
+    h += `<h2>Pagaram, mas ainda não pediram no app · ${D.pagos.length}</h2>`;
+    D.pagos.sort((a, b) => b.t - a.t).forEach((p) => h += `<div class="card"><div class="lin"><span class="nome">${esc(p.email)}</span>${app(p.produto)}</div>
+      <div class="peq" style="margin-top:6px">Pagou ${quando(p.t)}. Quando a pessoa clicar em <b>Já comprei</b> no app, libera sozinho.</div></div>`);
+  }
+  if (D.recusados.length) h += `<h2>Recusados recentes</h2>` + D.recusados.slice(-5).reverse().map((r) => `<div class="card"><div class="lin"><span class="nome">${esc(r.nome || r.email)}</span>${app(r.produto)}<span class="tag t-cinza">${quando(r.t)}</span></div></div>`).join("");
+  return h;
+}
+
+function telaClientes() {
+  const F = { todos: "Todos", ativo: "Ativos", reembolso: "Reembolso", bloqueado: "Bloqueados" };
+  let lista = D.clientes.filter((c) => filtroCli === "todos" || c.status === filtroCli);
+  const q = buscaCli.trim().toLowerCase();
+  if (q) lista = lista.filter((c) => (c.nome + " " + c.email).toLowerCase().includes(q));
+  let h = `<input class="busca" id="busca" placeholder="🔎 Buscar nome ou e-mail" value="${esc(buscaCli)}">
+    <div class="filtros">${Object.entries(F).map(([k, v]) => `<button data-f="${k}" class="${filtroCli === k ? "on" : ""}">${v} · ${k === "todos" ? D.clientes.length : D.clientes.filter((c) => c.status === k).length}</button>`).join("")}</div>`;
+  if (!lista.length) return h + `<div class="card vazio"><span class="i">👥</span>${D.clientes.length ? "Ninguém com esse filtro." : "Ainda não tem cliente registrado."}</div>`;
+  lista.forEach((c, i) => {
+    const st = { ativo: '<span class="tag t-compra">ATIVO</span>', reembolso: '<span class="tag t-ruim">REEMBOLSO</span>', bloqueado: '<span class="tag t-ruim">BLOQUEADO</span>', "sem licença": '<span class="tag t-pago">FALTA ATIVAR</span>' }[c.status];
+    const pago = c.vendas.filter((v) => /approved|paid|aprovad/.test(v.evento)).reduce((s, v) => s + (v.valor || 0), 0);
+    h += `<div class="card" data-cli="${i}">
+      <div class="lin"><span class="nome">${esc(c.nome || c.email.split("@")[0])}</span>${st}</div>
+      <div class="lin" style="margin-top:6px;flex-wrap:wrap">${[...c.produtos].map(app).join("")}<span class="peq" style="margin-left:auto">${quando(c.t)}</span></div>
+      <div class="mais">
+        <div class="l2"><span>E-mail</span><span>${esc(c.email)}</span></div>
+        ${c.tel ? `<div class="l2"><span>WhatsApp</span><span>${esc(c.tel)}</span></div>` : ""}
+        ${pago ? `<div class="l2"><span>Pagou</span><span>${brl(pago)}</span></div>` : ""}
+        ${c.licencas.map((l) => `<div class="l2"><span>${esc(CURTO[l.produto] || l.produto)} · ${data(l.t)}</span><span class="mono">${esc(l.id)}${l.bloqueada ? " 🚫" : ""}</span></div>
+          ${l.codigo ? `<div class="l2"><span>PC</span><span class="mono">${esc(l.codigo)}</span></div>` : ""}
+          <div class="acoes" style="margin:4px 0 8px"><button class="bt cinza" data-lic="${esc(l.id)}" data-bloq="${l.bloqueada ? 1 : 0}">${l.bloqueada ? "🔓 Desbloquear licença" : "🚫 Bloquear licença"}</button></div>`).join("")}
+        <div class="acoes">
+          ${c.tel ? `<button class="bt" data-zap="${esc(c.tel)}" data-n="${esc(c.nome)}">WhatsApp</button>` : ""}
+          <button class="bt roxo" data-mail="${esc(c.email)}">E-mail</button>
+        </div>
+      </div></div>`;
+  });
+  return h;
+}
+
+function telaTestes() {
+  if (!D.testes.length) return `<div class="card vazio"><span class="i">🧪</span>Nenhum teste aprovado ainda (o histórico começa agora).</div>`;
+  const ativos = D.testes.filter((t) => t.faltam > 0), acabou = D.testes.filter((t) => t.faltam <= 0);
+  const conv = D.testes.length ? Math.round(D.testes.filter((t) => t.comprou).length / D.testes.length * 100) : 0;
+  let h = `<div class="resumo"><div class="num"><b>${ativos.length}</b><span>testando agora</span></div><div class="num"><b>${conv}%</b><span>dos testes viraram compra</span></div></div>`;
+  const card = (t) => `<div class="card"><div class="lin"><span class="nome">${esc(t.nome || t.email)}</span>${t.comprou ? '<span class="tag t-compra">✅ COMPROU</span>' : t.faltam > 0 ? `<span class="tag t-teste">faltam ${t.faltam} ${t.faltam === 1 ? "dia" : "dias"}</span>` : '<span class="tag t-ruim">ACABOU</span>'}</div>
+    <div class="lin" style="margin-top:6px">${app(t.produto)}<span class="peq">${t.dias} dias · desde ${data(t.t)}</span></div>
+    <div class="peq" style="margin-top:6px">${esc(t.email)}</div>
+    ${!t.comprou && t.faltam <= 2 ? `<div class="acoes"><button class="bt roxo" data-mail="${esc(t.email)}" data-teste="${esc(t.produto)}">💬 Chamar pra comprar</button></div>` : ""}</div>`;
+  if (ativos.length) h += `<h2>Testando</h2>` + ativos.map(card).join("");
+  if (acabou.length) h += `<h2>Teste acabou</h2>` + acabou.map(card).join("");
+  return h;
+}
+
+function telaVendas() {
+  const agora = Date.now(), ini = agora - periodo * DIA;
+  const hoje0 = new Date(); hoje0.setHours(0, 0, 0, 0);
+  const no = (v, desde) => v.t >= desde;
+  const soma = (arr) => arr.reduce((s, v) => s + (v.valor || 0), 0);
+  const ap = D.aprov, ref = D.vendas.filter((v) => /refund|chargeback|reembols|estorn|cancel/.test(v.evento));
+  const per = ap.filter((v) => no(v, ini)), refPer = ref.filter((v) => no(v, ini));
+  const porProd = {}; per.forEach((v) => (porProd[v.produto] ||= { n: 0, s: 0 }, porProd[v.produto].n++, porProd[v.produto].s += v.valor || 0));
+  const max = Math.max(1, ...Object.values(porProd).map((x) => x.s));
+  let h = `<div class="filtros">${[[1, "Hoje"], [7, "7 dias"], [30, "30 dias"], [365, "1 ano"]].map(([d, t]) => `<button data-p="${d}" class="${periodo === d ? "on" : ""}">${t}</button>`).join("")}</div>`;
+  const desde = periodo === 1 ? hoje0.getTime() : ini;
+  const perReal = ap.filter((v) => no(v, desde)), refReal = ref.filter((v) => no(v, desde));
+  // devolvido sai do total; o líquido de uma venda devolvida também sai (vale pelo e-mail + produto)
+  const devolv = new Set(ref.map((v) => v.email + "|" + v.produto));
+  const liq = perReal.filter((v) => !devolv.has(v.email + "|" + v.produto)).reduce((s, v) => s + (v.liquido || 0), 0);
+  h += `<div class="resumo">
+    <div class="num"><b>${brl(soma(perReal) - soma(refReal))}</b><span>faturado (sem os devolvidos)</span></div>
+    <div class="num"><b>${perReal.length}</b><span>${perReal.length === 1 ? "venda" : "vendas"}</span></div>
+    <div class="num"><b>${brl(liq)}</b><span>líquido pra você</span></div>
+    <div class="num"><b>${refReal.length}</b><span>reembolsos/estornos</span></div></div>`;
+  if (Object.keys(porProd).length) h += `<h2>Por app</h2><div class="card">` + Object.entries(porProd).sort((a, b) => b[1].s - a[1].s).map(([p, x]) =>
+    `<div style="margin:6px 0 12px"><div class="lin">${app(p)}<span class="peq" style="margin-left:auto">${x.n}× · ${brl(x.s)}</span></div><div class="barra"><i style="width:${x.s / max * 100}%"></i></div></div>`).join("") + `</div>`;
+  h += `<h2>Últimas</h2>`;
+  const ult = D.vendas.slice().sort((a, b) => b.t - a.t).slice(0, 40);
+  if (!ult.length) h += `<div class="card vazio"><span class="i">📊</span>As vendas da Kiwify aparecem aqui a partir de agora.</div>`;
+  ult.forEach((v) => {
+    const ruim = /refund|chargeback|reembols|estorn|cancel/.test(v.evento);
+    h += `<div class="card"><div class="lin"><span class="nome">${esc(v.nome || v.email)}</span><b style="color:${ruim ? "#f87171" : "#4ade80"}">${ruim ? "−" : "+"}${brl(v.valor || 0)}</b></div>
+      <div class="lin" style="margin-top:6px">${app(v.produto)}${ruim ? '<span class="tag t-ruim">' + (/charge/.test(v.evento) ? "CHARGEBACK" : "REEMBOLSO") + "</span>" : ""}<span class="peq">${esc(v.metodo || "")}</span><span class="peq" style="margin-left:auto">${quando(v.t)}</span></div></div>`;
+  });
+  return h;
+}
+
+// ---------- cliques
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("button"); const card = e.target.closest(".card");
+  if (b && b.dataset.d !== undefined && card) { card.dataset.dias = b.dataset.d; card.querySelectorAll(".chips button").forEach((x) => x.classList.toggle("on", x === b)); return; }
+  if (b && b.dataset.f) { filtroCli = b.dataset.f; desenha(); return; }
+  if (b && b.dataset.p) { periodo = Number(b.dataset.p); desenha(); return; }
+  if (b && b.dataset.ac && card) {
+    const id = card.dataset.id, p = D.pendentes.find((x) => x.id === id);
+    if (b.dataset.ac === "recusar" && !confirm("Recusar o pedido de " + (p.nome || p.email) + "? A pessoa não recebe nada.")) return;
+    card.querySelectorAll("button").forEach((x) => x.disabled = true); b.textContent = "…";
+    try {
+      const j = await chama(b.dataset.ac === "aprovar" ? "painel_aprovar" : "painel_recusar", { id, dias: Number(card.dataset.dias), nome: p.nome });
+      if (!j.ok) throw new Error(j.erro);
+      aviso(b.dataset.ac === "aprovar" ? "✅ Aprovado! O app da pessoa libera sozinho." : "Pedido recusado.");
+      await carrega(true);
+    } catch (x) { aviso("⚠️ " + (x.message || "erro")); card.querySelectorAll("button").forEach((y) => y.disabled = false); desenha(); }
+    return;
+  }
+  if (b && b.dataset.lic) {
+    const bloq = b.dataset.bloq === "1";
+    if (!confirm(bloq ? "Desbloquear essa licença? O app volta a abrir." : "Bloquear essa licença? O app da pessoa para de abrir em até 12 h.")) return;
+    b.disabled = true;
+    try { const j = await chama(bloq ? "painel_desbloquear" : "painel_bloquear", { id: b.dataset.lic }); if (!j.ok) throw new Error(j.erro); aviso(bloq ? "Desbloqueada." : "Bloqueada."); await carrega(true); }
+    catch (x) { aviso("⚠️ " + (x.message || "erro")); b.disabled = false; }
+    return;
+  }
+  if (b && b.dataset.zap) { const n = b.dataset.zap.replace(/\D/g, ""); location.href = "https://wa.me/" + (n.length <= 11 ? "55" + n : n) + "?text=" + encodeURIComponent("Oi" + (b.dataset.n ? ", " + b.dataset.n.split(" ")[0] : "") + "! Aqui é o Eduardo, do E2 💜 "); return; }
+  if (b && b.dataset.mail) {
+    const t = b.dataset.teste;
+    const assunto = t ? "Seu teste do " + (CURTO[t] || t) : "E2";
+    const corpo = t ? "Oi! Aqui é o Eduardo, do E2. Vi que o seu teste do " + (CURTO[t] || t) + " está acabando. Curtiu? Se quiser continuar, é só comprar com este mesmo e-mail e clicar em Já comprei no app: libera na hora. Qualquer dúvida, me chama! 💜" : "";
+    location.href = "mailto:" + b.dataset.mail + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo); return;
+  }
+  if (!b && card && card.dataset.cli !== undefined) card.classList.toggle("aberto");
+});
+document.addEventListener("input", (e) => { if (e.target.id === "busca") { buscaCli = e.target.value; const pos = e.target.selectionStart; desenha(); const i = $("#busca"); i.focus(); i.setSelectionRange(pos, pos); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && K) carrega(true); });
+
+// ---------- início: a chave vem do link do e-mail (#k=…) e fica guardada neste aparelho.
+// O #k= fica no endereço de propósito: no iPhone, "Adicionar à Tela de Início" guarda o endereço inteiro, e o app da tela de início tem a própria memória.
+(function inicio() {
+  const m = location.hash.match(/k=([0-9a-f]{64})/);
+  if (m) localStorage.setItem("painel_k", m[1]);
+  K = (m && m[1]) || localStorage.getItem("painel_k") || "";
+  if (!K && !DEMO) { mostraEntrar(); return; }
+  if (!m && K && !DEMO) history.replaceState(null, "", location.pathname + location.search + "#k=" + K);
+  $("#app").classList.remove("esconde");
+  $("#tela").innerHTML = '<div class="vazio"><span class="i gira">⟳</span>Carregando…</div>';
+  carrega();
+})();
+
+// ---------- modo de demonstração (?demo): dados de mentira pra testar a tela
+function demo(acao, x) {
+  const d = Date.now(), H = 36e5;
+  if (!demo.db) demo.db = {
+    ok: true, hoje: new Date().toISOString().slice(0, 10), produtos: {},
+    validades: [[0, "Vitalícia"], [7, "7 dias"], [30, "30 dias"], [90, "90 dias"], [365, "365 dias"]], validadesTeste: [[7, "7 dias"], [3, "3 dias"], [15, "15 dias"], [30, "30 dias"]],
+    pendentes: [
+      { id: "a1", produto: "E2STUDIO", email: "joao.games@gmail.com", nome: "João Pedro", codigo: "E2-AAAAA-BBBBB-CCCCC-DDDDD", t: d - 0.3 * H, teste: true, pago: false },
+      { id: "a2", produto: "E2COMBO", email: "maria.live@gmail.com", nome: "Maria Silva", codigo: "E2-EEEEE-FFFFF-GGGGG-HHHHH", t: d - 3 * H, teste: false, pago: true },
+      { id: "a3", produto: "E2ALERTS", email: "lucas@hotmail.com", nome: "Lucas", codigo: "E2-IIIII-JJJJJ-KKKKK-LLLLL", t: d - 26 * H, teste: false, pago: false }],
+    pagos: [{ produto: "E2CUTCOMBO", email: "rafa.cortes@gmail.com", t: d - 5 * H }],
+    licencas: [
+      { id: "1a2b3c4d", t: d - 2 * 24 * H, produto: "E2COMBO", email: "ana@gmail.com", nome: "Ana Costa", codigo: "E2-MMMMM-NNNNN-OOOOO-PPPPP", dias: 0, teste: false, bloqueada: "" },
+      { id: "5e6f7a8b", t: d - 9 * 24 * H, produto: "E2STUDIO", email: "bruno@gmail.com", nome: "Bruno", codigo: "E2-QQQQQ-RRRRR-SSSSS-TTTTT", dias: 0, teste: false, bloqueada: "reembolso/estorno na Kiwify" },
+      { id: "9c0d1e2f", t: d - 20 * 24 * H, produto: "E2ALERTS", email: "carla@gmail.com", nome: "", codigo: "", dias: 0, teste: false, antiga: true, bloqueada: "" },
+      { id: "t1", t: d - 5 * 24 * H, produto: "E2CUTCOMBO", email: "diego@gmail.com", nome: "Diego", dias: 7, teste: true, expira: new Date(d + 2 * 24 * H).toISOString().slice(0, 10) },
+      { id: "t2", t: d - 10 * 24 * H, produto: "E2STUDIO", email: "ana@gmail.com", nome: "Ana Costa", dias: 7, teste: true, expira: new Date(d - 3 * 24 * H).toISOString().slice(0, 10) },
+      { id: "t3", t: d - 9 * 24 * H, produto: "E2ALERTS", email: "fe@gmail.com", nome: "Fernanda", dias: 7, teste: true, expira: new Date(d - 2 * 24 * H).toISOString().slice(0, 10) }],
+    vendas: [
+      { t: d - 2 * 24 * H, evento: "order_approved", produto: "E2COMBO", email: "ana@gmail.com", nome: "Ana Costa", tel: "62999990000", valor: 29700, liquido: 27400, metodo: "pix" },
+      { t: d - 9 * 24 * H, evento: "order_approved", produto: "E2STUDIO", email: "bruno@gmail.com", nome: "Bruno", valor: 14700, liquido: 13500, metodo: "credit_card" },
+      { t: d - 8 * 24 * H, evento: "order_refunded", produto: "E2STUDIO", email: "bruno@gmail.com", nome: "Bruno", valor: 14700, liquido: 0, metodo: "credit_card" },
+      { t: d - 5 * H, evento: "order_approved", produto: "E2CUTCOMBO", email: "rafa.cortes@gmail.com", nome: "Rafael", valor: 17700, liquido: 16300, metodo: "pix" }],
+    recusados: []
+  };
+  const db = demo.db;
+  if (acao === "painel_aprovar" || acao === "painel_recusar") { db.pendentes = db.pendentes.filter((p) => p.id !== x.id); }
+  return Promise.resolve(acao === "painel_dados" ? JSON.parse(JSON.stringify(db)) : { ok: true });
+}
+</script>
+</body>
+</html>
