@@ -1,5 +1,15 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.73",
+  "data": "2026-12-13",
+  "itens": [
+   "🔁 Carrossel de redes sociais agora na lista Adicionar na cena atual (janela E2 ALERTS + E2 STUDIO)",
+   "Com o ⚡ Alertas leves ligado ele é desenhado pelo próprio STUDIO, sem navegador, inclusive no estilo Etiqueta"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.73"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.33",
   "data": "2026-12-13",
@@ -10,15 +20,6 @@
    "🧹 Botões Limpar do painel voltaram a funcionar"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.33"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.73",
-  "data": "2026-12-13",
-  "itens": [
-   "🔁 Carrossel de redes agora na lista Adicionar na cena atual (janela E2 ALERTS + E2 STUDIO)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.73"
  },
  {
   "app": "E2 CUT",
