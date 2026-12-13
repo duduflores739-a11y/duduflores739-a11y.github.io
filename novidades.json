@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.38",
+  "data": "2026-12-13",
+  "itens": [
+   "📤 Postagem com mais qualidade: TikTok e YouTube recebem o vídeo original, sem recomprimir",
+   "Gravou em 60 FPS? O post continua em 60 FPS",
+   "O Instagram recebe uma versão com quase o dobro da qualidade de antes"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.38"
+ },
+ {
   "app": "E2 COMBO",
   "versao": "1.43",
   "data": "2026-12-13",
@@ -430,17 +441,5 @@
    "Corrigido: em telas menores ou com zoom alto, os botões de minimizar/maximizar/fechar sumiam da barra de cima — agora a barra se ajusta sozinha"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.57"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.56",
-  "data": "2026-12-08",
-  "itens": [
-   "**Selos de consumo**: cada recurso mostra se é 🟢 Leve, 🟡 Médio ou 🔴 Pesado pro seu PC (passe o mouse pra ver o porquê)",
-   "Ao ligar algo que pesa mais (fundo da câmera com IA, supressão de ruído, gravar a vertical, resolução 2K), o STUDIO avisa antes e você escolhe",
-   "Novo resumo em Configurações › Avançado: o que está ligado e quanto cada coisa consome",
-   "Corrigido: o botão ✨ Sugerir título dava erro ao escolher o jogo"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.56"
  }
 ]
