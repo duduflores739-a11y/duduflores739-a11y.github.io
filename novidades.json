@@ -1,5 +1,17 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.33",
+  "data": "2026-12-13",
+  "itens": [
+   "🎨 Painel da live com 5 estilos novos: Central de números, Feed único, Colunas por plataforma, Leitura grande e Compacto lateral",
+   "Escolha o estilo pelo botão 🎨 no próprio painel (no OBS ou dentro do E2 STUDIO); cada lugar guarda o seu",
+   "🏷 Estilo Etiqueta do carrossel de redes sociais agora também direto na aba Overlays",
+   "🧹 Botões Limpar do painel voltaram a funcionar"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.33"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.73",
   "data": "2026-12-13",
@@ -7,15 +19,6 @@
    "🔁 Carrossel de redes agora na lista Adicionar na cena atual (janela E2 ALERTS + E2 STUDIO)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.73"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.33",
-  "data": "2026-12-13",
-  "itens": [
-   "🎨 Painel da live com 5 estilos novos: Central de números, Feed único, Colunas por plataforma, Leitura grande e Compacto lateral"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.33"
  },
  {
   "app": "E2 CUT",
