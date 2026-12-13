@@ -1,5 +1,15 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.72",
+  "data": "2026-12-13",
+  "itens": [
+   "O tema Etiqueta do carrossel de redes também aparece com os ⚡ Alertas leves ligados",
+   "Respeita a chave Com bordas do E2 ALERTS"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.72"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.32",
   "data": "2026-12-13",
@@ -435,19 +445,5 @@
    "Atualiza sozinho: é só abrir o app"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.55"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.21",
-  "data": "2026-12-07",
-  "itens": [
-   "Painel da live: agora dá pra arrastar o divisor entre o chat e os eventos e deixar cada lado do tamanho que quiser (lado a lado ou um embaixo do outro). Dois cliques volta ao normal",
-   "Os eventos aparecem inteiros: o nome em cima e o que a pessoa fez embaixo, sem cortar o texto",
-   "Contadores de seguidores, presentes, inscritos e diamantes numa linha só, mais compacta",
-   "A cor do nome no chat muda a cada mensagem",
-   "Novo: clique no nome de alguém e veja a ficha da pessoa: quantas lives já veio, mensagens, presentes, quando seguiu e o selo 🆕 de primeira vez na sua live",
-   "Atualiza sozinho: é só abrir o app"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.21"
  }
 ]
