@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.35",
+  "data": "2026-12-13",
+  "itens": [
+   "📌 O selo 'Esta live é feita com E2' da Mensagem fixada agora tem 4 temas: Selo neon, Créditos de cinema, Cartão 'quer uma live assim?' e Letreiro correndo",
+   "Escolha em Overlays › Mensagem fixada › Selo E2, com prévia na hora",
+   "No E2 STUDIO 0.75 os 4 temas também funcionam no modo leve (⚡)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.35"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.74",
   "data": "2026-12-13",
@@ -433,16 +444,5 @@
    "Aviso na tela quando o print for aprovado ou recusado (com o motivo)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.61"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.60",
-  "data": "2026-12-08",
-  "itens": [
-   "🛍 Botão Loja de temas na barra de cima: abre a loja direto, sem precisar ir em ⭐ Cena pronta › Mais temas",
-   "O botão ganha uma bolinha rosa quando chega tema novo na loja",
-   "Abrindo por ele, a loja tem ⭐ Usar um tema (vai pra Cena pronta) e Fechar"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.60"
  }
 ]
