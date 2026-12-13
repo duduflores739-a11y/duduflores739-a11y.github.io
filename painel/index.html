@@ -365,7 +365,7 @@ function telaTestes() {
     const pct = t.dias ? Math.max(0, Math.min(100, (1 - t.faltam / t.dias) * 100)) : 100;
     return `<div class="item"><div class="pessoa">${av(t.nome, t.email)}<div class="quem"><div class="nome">${esc(t.nome || t.email.split("@")[0])}</div><div class="peq">${esc(CURTO[t.produto] || t.produto)} · ${t.dias} dias · desde ${data(t.t)}</div></div><div class="dir">${st}</div></div>
       ${!t.comprou && t.faltam > 0 ? `<div class="barra"><i style="width:${pct}%;background:${t.faltam <= 2 ? "var(--alerta)" : "var(--ac)"}"></i></div>` : ""}
-      ${!t.comprou && t.faltam <= 2 ? `<div class="acoes"><button class="bt fantasma" data-mail="${esc(t.email)}" data-teste="${esc(t.produto)}">${IC.mail}Oferecer a compra</button></div>` : ""}</div>`;
+      ${t.email && !t.comprou && t.faltam <= 2 ? `<div class="acoes"><button class="bt fantasma" data-mail="${esc(t.email)}" data-teste="${esc(t.produto)}">${IC.mail}Oferecer a compra</button></div>` : ""}</div>`;
   };
   if (ativos.length) h += secao("Em andamento", ativos.length) + `<div class="lista">${ativos.map(item).join("")}</div>`;
   if (acabou.length) h += secao("Encerrados", acabou.length) + `<div class="lista">${acabou.map(item).join("")}</div>`;
