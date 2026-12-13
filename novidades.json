@@ -1,5 +1,14 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.33",
+  "data": "2026-12-13",
+  "itens": [
+   "🎨 Painel da live com 5 estilos novos: Central de números, Feed único, Colunas por plataforma, Leitura grande e Compacto lateral"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.33"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.38",
   "data": "2026-12-13",
@@ -430,16 +439,5 @@
    "Usa a placa de vídeo (cerca de 1 min por hora de gravação). Na primeira vez baixa a IA de sons — o app avisa o tamanho antes"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.14"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.57",
-  "data": "2026-12-08",
-  "itens": [
-   "🎁 Passe Premium GRÁTIS pela bio: coloque a frase ⚡ Live feita com o E2 STUDIO · @edufll2 na bio da Twitch, do YouTube ou do Instagram e o Passe libera sozinho",
-   "No TikTok é por print: mande o print da bio pelo próprio app e o Passe libera assim que for aprovado",
-   "Corrigido: em telas menores ou com zoom alto, os botões de minimizar/maximizar/fechar sumiam da barra de cima — agora a barra se ajusta sozinha"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.57"
  }
 ]
