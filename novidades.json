@@ -1,6 +1,17 @@
 [
  {
   "app": "E2 CUT",
+  "versao": "1.43",
+  "data": "2026-12-14",
+  "itens": [
+   "📱 Cortes pelo celular: toque em 📱 Celular no topo do E2 CUT, ligue o app E2 Cortes no celular e faça tudo de qualquer lugar: escolher a gravação, achar os cortes, ver a prévia em vídeo, exportar e postar",
+   "🎛 Tirar só a música: a IA separa a música do rádio do som do jogo (motor, tiros e passos continuam)",
+   "🔎 Achar esse momento no vídeo: descreva uma cena e a IA acha o quadro pra virar a thumb"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.43"
+ },
+ {
+  "app": "E2 CUT",
   "versao": "1.42",
   "data": "2026-12-14",
   "itens": [
@@ -436,15 +447,5 @@
    "🎬 Pós-live: parou a gravação, faz os cortes num clique"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.65"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.26",
-  "data": "2026-12-09",
-  "itens": [
-   "Chat na tela › Aparência: cantos arredondados em qualquer tema (antes só o padrão)",
-   "Novo: 💬 Balãozinho de mensagem — a foto fica embaixo à esquerda e a mensagem vira um balão com rabinho, em todos os temas"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.26"
  }
 ]
