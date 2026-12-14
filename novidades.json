@@ -1,6 +1,17 @@
 [
  {
   "app": "E2 CUT",
+  "versao": "1.45",
+  "data": "2026-12-14",
+  "itens": [
+   "⚡ Cortes: a webcam cheia agora é enquadrada pelo seu rosto — cabeça inteira, até o queixo, acima do jogo",
+   "Funciona mesmo se você mudar o zoom da câmera de uma gravação pra outra",
+   "Novos controles: tamanho, zoom e altura da webcam (no PC e no app do celular)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.45"
+ },
+ {
+  "app": "E2 CUT",
   "versao": "1.44",
   "data": "2026-12-14",
   "itens": [
@@ -431,16 +442,5 @@
    "Quem já tem os apps recebe sozinho"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.20"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.15",
-  "data": "2026-12-09",
-  "itens": [
-   "🎥 Webcam nítida: gravou no E2 STUDIO com a webcam separada? A câmera entra por cima sozinha, sincronizada, no mesmo lugar e ligada à gameplay (cortou ou moveu, ela vai junto)",
-   "🎥 Importar a webcam de outro programa: o E2 CUT acha a sincronia sozinho",
-   "⚡ Cortes: com a gravação do E2 STUDIO, a webcam sai nítida em todos os formatos e nem precisa marcar onde ela está"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.15"
  }
 ]
