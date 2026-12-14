@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="E2 Cortes">
+<meta name="theme-color" content="#08080a">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="icon" href="icone.png">
+<title>E2 Cortes</title>
+<style>
+  :root {
+    --bg: #08080a; --s1: #111114; --s2: #17171c; --s3: #1f1f26; --linha: rgba(255,255,255,.07); --linha2: rgba(255,255,255,.12);
+    --txt: #f4f4f6; --sub: #8e8e99; --fraco: #5c5c66; --ac: #f97316; --ac2: #fb923c;
+    --ok: #34d399; --ruim: #f87171; --alerta: #fbbf24; --info: #60a5fa;
+    --topo: env(safe-area-inset-top, 0px); --baixo: env(safe-area-inset-bottom, 0px); --r: 18px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.45 -apple-system, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+               -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 1; }
+  body::before { content: ""; position: fixed; inset: -20% -20% auto; height: 60vh; pointer-events: none; z-index: 0;
+                 background: radial-gradient(60% 60% at 50% 0%, rgba(249,115,22,.14), transparent 70%); }
+  svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  input, textarea { font: inherit; }
+  header { position: sticky; top: 0; z-index: 6; padding: calc(var(--topo) + 8px) 20px 10px; background: linear-gradient(var(--bg) 72%, rgba(8,8,10,0)); }
+  .topo1 { display: flex; align-items: center; gap: 10px; height: 36px; }
+  .marca { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; color: var(--sub); flex: 1; min-width: 0; }
+  .marca img { width: 26px; height: 26px; border-radius: 7px; }
+  .icbt { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--linha); background: var(--s1); display: grid; place-items: center; color: var(--txt); flex: none; }
+  .icbt:active { transform: scale(.94); }
+  header h1 { font-size: 30px; line-height: 1.1; letter-spacing: -.8px; margin: 10px 0 2px; font-weight: 700; }
+  .subt { color: var(--sub); font-size: 13.5px; display: flex; align-items: center; gap: 8px; min-height: 20px; }
+  main { position: relative; z-index: 1; padding: 4px 16px calc(var(--baixo) + 110px); max-width: 680px; margin: 0 auto; }
+  nav { position: fixed; left: 12px; right: 12px; bottom: calc(var(--baixo) + 10px); z-index: 6; display: flex; gap: 4px; padding: 6px;
+        background: rgba(23,23,28,.84); backdrop-filter: saturate(160%) blur(20px); -webkit-backdrop-filter: saturate(160%) blur(20px);
+        border: 1px solid var(--linha2); border-radius: 22px; box-shadow: 0 10px 40px rgba(0,0,0,.5); max-width: 520px; margin: 0 auto; }
+  nav button { flex: 1; border: 0; background: none; color: var(--fraco); display: flex; flex-direction: column; align-items: center; gap: 3px;
+               padding: 7px 0 6px; border-radius: 16px; font-size: 10.5px; font-weight: 600; position: relative; }
+  nav button svg.ic { width: 22px; height: 22px; }
+  nav button.on { color: var(--txt); background: rgba(255,255,255,.07); }
+  .bolha { position: absolute; top: 3px; left: calc(50% + 6px); background: var(--ac); color: #fff; border-radius: 9px; font-size: 10px; font-weight: 700;
+           padding: 0 5px; min-width: 17px; height: 17px; line-height: 17px; text-align: center; box-shadow: 0 0 0 2px #17171c; }
+  .secao { display: flex; align-items: baseline; justify-content: space-between; margin: 22px 4px 10px; }
+  .secao h2 { font-size: 13px; font-weight: 600; color: var(--sub); text-transform: uppercase; letter-spacing: .9px; margin: 0; }
+  .secao span, .secao button { font-size: 13px; color: var(--fraco); background: none; border: 0; padding: 0; }
+  .secao button { color: var(--ac2); font-weight: 600; }
+  .card { background: var(--s1); border: 1px solid var(--linha); border-radius: var(--r); padding: 16px; margin-bottom: 10px; position: relative; }
+  .lista { background: var(--s1); border: 1px solid var(--linha); border-radius: var(--r); overflow: hidden; margin-bottom: 10px; }
+  .lista > .item { padding: 13px 16px; border-bottom: 1px solid var(--linha); display: flex; align-items: center; gap: 12px; width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; text-align: left; }
+  .lista > .item:last-child { border-bottom: 0; }
+  .lista > .item:active { background: var(--s2); }
+  .lista .item.on { background: rgba(249,115,22,.08); }
+  .nome { font-weight: 600; font-size: 15.5px; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .peq { color: var(--sub); font-size: 13px; }
+  .cresce { flex: 1; min-width: 0; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+          background: rgba(255,255,255,.05); border: 1px solid var(--linha); color: #d4d4da; white-space: nowrap; }
+  .pill.ac { color: var(--ac2); border-color: rgba(249,115,22,.3); background: rgba(249,115,22,.08); }
+  .pill.ok { color: var(--ok); border-color: rgba(52,211,153,.25); background: rgba(52,211,153,.07); }
+  .pill.alerta { color: var(--alerta); border-color: rgba(251,191,36,.25); background: rgba(251,191,36,.07); }
+  .pill.ruim { color: var(--ruim); border-color: rgba(248,113,113,.25); background: rgba(248,113,113,.07); }
+  .ponto { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+  .ponto.ok { background: var(--ok); box-shadow: 0 0 10px var(--ok); } .ponto.ruim { background: var(--ruim); } .ponto.alerta { background: var(--alerta); box-shadow: 0 0 10px var(--alerta); }
+  .nota { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 10px; padding: 11px 13px; border-radius: 13px; font-size: 13.5px;
+          background: rgba(251,191,36,.07); border: 1px solid rgba(251,191,36,.18); color: #fcd789; }
+  .nota.info { background: rgba(96,165,250,.07); border-color: rgba(96,165,250,.2); color: #bcd6fb; }
+  .nota svg.ic { width: 17px; height: 17px; margin-top: 1px; }
+  .seg { display: flex; background: var(--s2); border: 1px solid var(--linha); border-radius: 12px; padding: 3px; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .seg::-webkit-scrollbar { display: none; }
+  .seg button { flex: 1; border: 0; background: none; color: var(--sub); font-size: 13px; font-weight: 600; padding: 8px 10px; border-radius: 9px; white-space: nowrap; }
+  .seg button.on { background: var(--s3); color: var(--txt); box-shadow: 0 1px 3px rgba(0,0,0,.4), inset 0 0 0 1px var(--linha2); }
+  .rotulo { font-size: 11.5px; color: var(--fraco); text-transform: uppercase; letter-spacing: .8px; font-weight: 600; margin: 16px 0 8px; }
+  .rotulo:first-child { margin-top: 0; }
+  .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; flex-wrap: nowrap; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips.quebra { flex-wrap: wrap; }
+  .chip { border: 1px solid var(--linha2); background: var(--s2); color: var(--sub); border-radius: 999px; padding: 8px 13px; font-size: 13.5px; font-weight: 600; white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; }
+  .chip.on { background: var(--txt); color: #0b0b0d; border-color: var(--txt); }
+  .formatos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .fmt { border: 1px solid var(--linha2); background: var(--s2); border-radius: 14px; padding: 11px 12px; text-align: left; font-size: 13.5px; font-weight: 600; color: #d4d4da; min-height: 54px; display: flex; gap: 10px; align-items: center; }
+  .fmt.on { border-color: var(--ac); background: rgba(249,115,22,.1); color: var(--txt); box-shadow: inset 0 0 0 1px var(--ac); }
+  .fmt .mini { width: 22px; height: 38px; border-radius: 4px; border: 1.5px solid currentColor; opacity: .7; flex: none; position: relative; overflow: hidden; }
+  .fmt .mini.hor { width: 38px; height: 22px; }
+  .fmt .mini i { position: absolute; left: 0; right: 0; background: currentColor; opacity: .35; }
+  .cores { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cor { width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent; padding: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
+  .cor.on { border-color: var(--txt); box-shadow: 0 0 0 3px rgba(255,255,255,.12); }
+  .chave { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--linha); font-size: 14.5px; }
+  .chave:last-child { border-bottom: 0; padding-bottom: 0; }
+  .sw { width: 50px; height: 30px; border-radius: 15px; background: var(--s3); border: 0; position: relative; flex: none; transition: .2s; }
+  .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: .2s; box-shadow: 0 2px 5px rgba(0,0,0,.4); }
+  .sw.on { background: var(--ok); } .sw.on::after { left: 23px; }
+  .num { display: flex; align-items: center; gap: 10px; }
+  .num button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--linha2); background: var(--s2); font-size: 18px; font-weight: 700; }
+  .num b { min-width: 34px; text-align: center; font-size: 18px; }
+  .bt { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 14px; padding: 14px; font-weight: 600; font-size: 15.5px; background: var(--txt); color: #0b0b0d; }
+  .bt:active { transform: scale(.98); }
+  .bt.ac { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; box-shadow: 0 8px 26px rgba(249,115,22,.3); }
+  .bt.fantasma { background: var(--s2); color: var(--txt); border: 1px solid var(--linha2); }
+  .bt.perigo { background: rgba(248,113,113,.1); color: var(--ruim); border: 1px solid rgba(248,113,113,.2); }
+  .bt.peq { padding: 9px 12px; font-size: 13.5px; border-radius: 11px; flex: 0 0 auto; }
+  .acoes { display: flex; gap: 8px; margin-top: 12px; }
+  button:disabled { opacity: .4; pointer-events: none; }
+  .barra { height: 7px; background: rgba(255,255,255,.07); border-radius: 7px; overflow: hidden; margin-top: 10px; }
+  .barra i { display: block; height: 100%; border-radius: 7px; background: linear-gradient(90deg, #f97316, #fbbf24); transition: width .5s; }
+  .nome.dois { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 14.5px; line-height: 1.3; }
+  .capa.toca { cursor: pointer; }
+  .capa.toca::after { content: ""; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+                      background: rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='white'/%3E%3C/svg%3E") center/20px no-repeat;
+                      box-shadow: 0 0 0 1.5px rgba(255,255,255,.5); }
+  .capa.toca:active { transform: scale(.97); }
+  .pv-video { width: 100%; max-height: 64vh; border-radius: 14px; background: #000; margin-top: 12px; display: block; }
+  .pv-barra i { width: 35%; animation: pv 1.3s ease-in-out infinite; } @keyframes pv { 0% { margin-left: -35%; } 100% { margin-left: 100%; } }
+  .grav-capa { width: 104px; height: 58px; border-radius: 10px; background: var(--s3) center/cover; flex: none; display: grid; place-items: center; font-size: 22px; position: relative; overflow: hidden; border: 1px solid var(--linha); }
+  .grav-capa span { position: absolute; left: 4px; bottom: 4px; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 5px; background: rgba(0,0,0,.7); color: var(--ac2); }
+  .clipe { display: flex; gap: 12px; padding: 12px; }
+  .capa { width: 74px; height: 131px; border-radius: 11px; background: var(--s3) center/cover; flex: none; position: relative; overflow: hidden; border: 1px solid var(--linha); }
+  .capa .dur { position: absolute; left: 5px; bottom: 5px; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: rgba(0,0,0,.65); }
+  .capa .nota-ia { position: absolute; right: 5px; top: 5px; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: rgba(0,0,0,.65); color: var(--alerta); }
+  .clipe .tit { font-weight: 650; font-size: 14.5px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .clipe .tempo { font-size: 12.5px; color: var(--sub); margin-top: 4px; }
+  .marca-bt { width: 30px; height: 30px; border-radius: 9px; border: 1.5px solid var(--linha2); background: var(--s2); display: grid; place-items: center; flex: none; color: transparent; }
+  .marca-bt.on { background: var(--ac); border-color: var(--ac); color: #fff; }
+  .marca-bt svg.ic { width: 18px; height: 18px; stroke-width: 2.6; }
+  .bordas { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+  .bordas button { border: 1px solid var(--linha2); background: var(--s2); color: #d4d4da; border-radius: 9px; padding: 6px 9px; font-size: 12.5px; font-weight: 600; }
+  .bordas button:active { background: var(--s3); }
+  .bordas span { font-size: 11.5px; color: var(--fraco); align-self: center; margin-right: 2px; }
+  .flutua { position: fixed; left: 16px; right: 16px; bottom: calc(var(--baixo) + 88px); z-index: 5; max-width: 520px; margin: 0 auto; }
+  textarea.campo, input.campo { width: 100%; background: var(--s2); border: 1px solid var(--linha2); border-radius: 12px; color: var(--txt); padding: 11px 12px; font-size: 16px; outline: 0; resize: vertical; }
+  textarea.campo:focus, input.campo:focus { border-color: var(--ac); }
+  .redes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .vazio { text-align: center; color: var(--sub); padding: 36px 20px; }
+  .vazio .circ { width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 12px; display: grid; place-items: center; background: var(--s2); border: 1px solid var(--linha); color: var(--ac2); font-size: 26px; }
+  .vazio b { display: block; color: var(--txt); font-size: 16px; margin-bottom: 4px; }
+  #entrar, #parear { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 32px 28px calc(var(--baixo) + 32px); max-width: 420px; margin: 0 auto; }
+  #entrar img, #parear img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 12px 40px rgba(249,115,22,.35); }
+  #entrar h1, #parear h1 { font-size: 32px; letter-spacing: -1px; margin: 22px 0 8px; }
+  #entrar p, #parear p { color: var(--sub); margin: 0 0 26px; font-size: 15.5px; }
+  .passos { display: grid; gap: 12px; margin: 0 0 28px; }
+  .passo { display: flex; gap: 12px; align-items: center; font-size: 14px; color: #cfcfd6; }
+  .passo span { width: 26px; height: 26px; border-radius: 50%; background: var(--s2); border: 1px solid var(--linha2); display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none; }
+  .cod { width: 100%; text-align: center; font: 700 34px/1 ui-monospace, "SF Mono", Consolas, monospace; letter-spacing: 10px; padding: 16px 8px; background: var(--s1); border: 1px solid var(--linha2); border-radius: 16px; color: var(--txt); outline: 0; margin-bottom: 14px; }
+  .cod:focus { border-color: var(--ac); }
+  .msg { margin-top: 14px; font-size: 14px; color: var(--sub); min-height: 20px; }
+  #aviso { position: fixed; left: 50%; top: calc(var(--topo) + 12px); transform: translate(-50%, -20px); opacity: 0; transition: .3s cubic-bezier(.2,.9,.3,1.2); z-index: 9;
+           background: rgba(31,31,38,.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--linha2); color: var(--txt);
+           padding: 11px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; max-width: 92vw; display: flex; gap: 8px; align-items: center; pointer-events: none; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  #aviso.on { opacity: 1; transform: translate(-50%, 0); }
+  .folha { position: fixed; inset: 0; z-index: 8; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
+  .folha > div { background: var(--s1); border: 1px solid var(--linha2); border-radius: 22px 22px 0 0; width: 100%; max-width: 560px; padding: 18px 18px calc(var(--baixo) + 20px); max-height: 86vh; overflow: auto; animation: sobe .25s ease; }
+  .folha h3 { margin: 4px 0 6px; font-size: 19px; }
+  @keyframes sobe { from { transform: translateY(40px); opacity: 0; } }
+  .gira { animation: g .9s linear infinite; } @keyframes g { to { transform: rotate(360deg); } }
+  .esconde { display: none !important; }
+</style>
+</head>
+<body>
+<div id="entrar" class="esconde">
+  <img src="icone.png" alt="E2">
+  <h1>E2 Cortes</h1>
+  <p>Os ⚡ Cortes do E2 CUT no seu celular: escolha a gravação e o tipo de corte, ache os melhores momentos, exporte e poste de onde estiver.</p>
+  <div class="passos">
+    <div class="passo"><span>1</span>Toque em “Enviar link de acesso”</div>
+    <div class="passo"><span>2</span>Abra o e-mail no Gmail de vendas</div>
+    <div class="passo"><span>3</span>Toque em “Entrar no E2 Cortes”</div>
+  </div>
+  <button class="bt ac" id="btLink">Enviar link de acesso</button>
+  <div class="msg" id="entrarMsg"></div>
+</div>
+
+<div id="parear" class="esconde">
+  <img src="icone.png" alt="E2">
+  <h1>Ligar um PC</h1>
+  <p>No PC, abra o E2 CUT, toque em <b>📱 Celular</b> (no topo) e em <b>Ligar o celular</b>. Digite aqui o código que aparecer:</p>
+  <input class="cod" id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000">
+  <button class="bt ac" id="btParear">Ligar</button>
+  <button class="bt fantasma esconde" id="btVoltaPar" style="margin-top:10px">Voltar</button>
+  <div class="msg" id="parearMsg"></div>
+</div>
+
+<div id="app" class="esconde">
+  <header>
+    <div class="topo1">
+      <div class="marca"><img src="icone.png" alt=""><span id="pcNome">E2 Cortes</span></div>
+      <button class="icbt" id="btMenu" aria-label="Opções"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>
+    </div>
+    <h1 id="titulo">Achar cortes</h1>
+    <div class="subt" id="subt">&nbsp;</div>
+  </header>
+  <main id="tela"></main>
+  <nav>
+    <button data-aba="achar" class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12z"/></svg>Achar</button>
+    <button data-aba="cortes"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Cortes<span class="bolha esconde" id="bolhaCortes"></span></button>
+    <button data-aba="postar"><svg class="ic" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Postar<span class="bolha esconde" id="bolhaPostar"></span></button>
+  </nav>
+</div>
+<div id="aviso"></div>
+
+<script>
+// 🎬 E2 Cortes (12/14): o celular controla os ⚡ Cortes do E2 CUT no PC. Esta página não tem dado nenhum: pede tudo pro Apps Script
+// com a chave de sessão (a MESMA do Painel E2: entrou num, entrou no outro). O PC pergunta ao Apps Script de tempos em tempos.
+const API_PADRAO = "https://script.google.com/macros/s/AKfycbyNb_JLSBy8NlmYQXzrMuzo9pu5lZF9DrXoX2LTQC117ux_IvsuTixh_aWyRvgEdrA2/exec";
+const _q = new URLSearchParams(location.search);
+// (teste local: ?api=http://127.0.0.1:porta — só endereço do próprio aparelho, pra um link nunca mandar a chave pra outro lugar)
+const API = /^http:\/\/(127\.0\.0\.1|localhost):\d+\/?[\w/]*$/.test(_q.get("api") || "") ? _q.get("api") : API_PADRAO;
+const DEMO = _q.has("demo");
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const IC = {
+  check: '<svg class="ic" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  alerta: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4M12 17h.01"/></svg>',
+  info: '<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+  seta: '<svg class="ic" viewBox="0 0 24 24" style="color:var(--fraco)"><path d="m9 6 6 6-6 6"/></svg>',
+};
+const REDE_NOME = { instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube Shorts" };
+let K = "", PC = "", PCS = [], E = null, aba = "achar", pend = {}, imgs = {}, pedindoImg = new Set(), atrasoCfg = null, cfgLocal = null, ultimoEstado = 0;
+const vistos = new Set();
+
+function aviso(t, ok = true) {
+  const a = $("#aviso"); a.innerHTML = (ok ? `<span style="color:var(--ok)">${IC.check}</span>` : `<span style="color:var(--ruim)">${IC.alerta}</span>`) + esc(t);
+  a.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove("on"), 2800);
+}
+const mmss = (s) => { s = Math.max(0, Math.round(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(ss).padStart(2, "0"); };
+function quando(t) {
+  const s = (Date.now() - t) / 1000;
+  if (s < 60) return "agora"; if (s < 3600) return "há " + Math.floor(s / 60) + " min";
+  if (s < 86400) return "há " + Math.floor(s / 3600) + " h"; return "há " + Math.floor(s / 86400) + " dia(s)";
+}
+
+async function chama(acao, extra = {}) {
+  if (DEMO) return demo(acao, extra);
+  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ acao, k: K, ...extra }) });
+  const j = await r.json();
+  if (j.sessao === false) { localStorage.removeItem("painel_k"); K = ""; mostra("entrar", "Seu acesso expirou. Peça um link novo."); throw new Error("sessão"); }
+  return j;
+}
+async function manda(cmd, msgOk, cb) {   // cb: quem quer a resposta do PC (a prévia) recebe ela no lugar do aviso
+  try {
+    const j = await chama("cortes_cmd", { pc: PC, cmd });
+    if (!j.ok) { if (cb) cb({ ok: false, erro: j.erro || "Não deu" }); else aviso(j.erro || "Não deu", false); return null; }
+    pend[j.id] = { tipo: cmd.tipo, msgOk, cb, t: Date.now() };
+    pinta(); setTimeout(estado, 1500);
+    return j.id;
+  } catch (e) { if (e.message !== "sessão") aviso("Sem conexão", false); return null; }
+}
+
+// ---------- telas
+function mostra(qual, msg) {
+  for (const id of ["entrar", "parear", "app"]) $("#" + id).classList.toggle("esconde", id !== qual);
+  if (qual === "entrar") $("#entrarMsg").textContent = msg || "";
+  if (qual === "parear") { $("#parearMsg").textContent = msg || ""; $("#btVoltaPar").classList.toggle("esconde", !PCS.length); setTimeout(() => $("#codigo").focus(), 200); }
+}
+$("#btLink").onclick = async () => {
+  const b = $("#btLink"); b.disabled = true; b.textContent = "Enviando…";
+  try {
+    const j = await chama("cortes_entrar");
+    $("#entrarMsg").innerHTML = j.ok ? "<b style='color:var(--ok)'>Link enviado.</b> Abra o Gmail de vendas e toque em <b>Entrar no E2 Cortes</b>." : esc(j.erro);
+  } catch (e) { $("#entrarMsg").textContent = "Sem conexão. Tente de novo."; }
+  b.disabled = false; b.textContent = "Enviar link de acesso";
+};
+$("#codigo").oninput = (e) => { const d = e.target.value.replace(/\D/g, "").slice(0, 6); e.target.value = d.length > 3 ? d.slice(0, 3) + " " + d.slice(3) : d; };
+$("#btParear").onclick = async () => {
+  const cod = $("#codigo").value.replace(/\D/g, "");
+  if (cod.length !== 6) { $("#parearMsg").textContent = "O código tem 6 números."; return; }
+  const b = $("#btParear"); b.disabled = true; b.textContent = "Ligando…";
+  try {
+    const j = await chama("cortes_parear", { codigo: cod });
+    if (!j.ok) $("#parearMsg").textContent = j.erro || "Não deu.";
+    else { PC = j.pc; localStorage.setItem("cortes_pc", PC); aviso("PC ligado: " + j.nome); $("#codigo").value = ""; await carregaPcs(); }
+  } catch (e) { $("#parearMsg").textContent = "Sem conexão. Tente de novo."; }
+  b.disabled = false; b.textContent = "Ligar";
+};
+$("#btVoltaPar").onclick = () => mostra("app");
+
+async function carregaPcs() {
+  const j = await chama("cortes_pcs");
+  PCS = j.pcs || [];
+  if (!PCS.length) return mostra("parear");
+  if (!PCS.find((p) => p.pc === PC)) PC = (PCS.find((p) => p.ligado) || PCS[0]).pc;
+  localStorage.setItem("cortes_pc", PC);
+  mostra("app"); E = null; pinta(); estado();
+}
+
+// ---------- estado do PC (pergunta a cada 4 s com a tela aberta)
+async function estado() {
+  if (!PC || document.hidden) return;
+  clearTimeout(estado.t);
+  try {
+    const j = await chama("cortes_estado", { pc: PC });
+    if (j.ok) {
+      E = j; ultimoEstado = Date.now();
+      for (const r of (j.estado && j.estado.resultados) || []) {
+        if (!pend[r.id] || vistos.has(r.id)) continue;
+        vistos.add(r.id);
+        const p = pend[r.id]; delete pend[r.id];
+        if (p.cb) p.cb(r);
+        else if (r.ok) aviso(p.msgOk || "Feito no PC ✓"); else aviso(r.erro || "O PC não conseguiu", false);
+      }
+      for (const id in pend) if (Date.now() - pend[id].t > (pend[id].cb ? 600000 : 120000)) delete pend[id];
+      if (!esperando("config") && !muda.junto) cfgLocal = null;   // o PC já aplicou: vale o que ele diz
+      pinta(); buscaImgs();
+    }
+  } catch (e) {}
+  estado.t = setTimeout(estado, 4000);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) estado(); });
+
+async function buscaImgs() {
+  const cl = (atual() || {}).clipes || [];
+  const falta = cl.map((c) => c.img).concat((est().gravacoes || []).map((g) => g.img)).filter((k) => k && !imgs[k] && !pedindoImg.has(k)).slice(0, 20);
+  if (!falta.length) return;
+  falta.forEach((k) => pedindoImg.add(k));
+  try {
+    const j = await chama("cortes_img", { pc: PC, chaves: falta });
+    Object.entries(j.imgs || {}).forEach(([k, v]) => (imgs[k] = "data:image/jpeg;base64," + v));
+  } catch (e) {}
+  setTimeout(() => falta.forEach((k) => pedindoImg.delete(k)), 8000);
+  pinta();
+}
+
+const est = () => (E && E.estado) || {};
+const atual = () => est().atual || null;
+const listas = () => est().listas || {};
+const cfg = () => cfgLocal || (atual() && atual().cfg) || {};
+const ocupado = () => { const a = atual(); return !!(a && a.ocupado); };
+const esperando = (tipo) => Object.values(pend).some((p) => p.tipo === tipo);
+
+// ---------- desenha
+function pinta() {
+  // só redesenha quando algo mudou (redesenhar no meio de um toque pode engolir o toque)
+  const sig = JSON.stringify([aba, PC, E && E.estado, E && E.ligado, Object.keys(pend), cfgLocal, Object.keys(imgs).length, pintaAchar.abreLista]);
+  if (sig === pinta.sig) return;
+  pinta.sig = sig;
+  const a = atual(), pc = PCS.find((p) => p.pc === PC) || {};
+  $("#pcNome").textContent = (est().nome || pc.nome || "PC") + " · E2 Cortes";
+  const lig = E ? E.ligado : pc.ligado;
+  const visto = (E && E.visto) || pc.visto;
+  let st = lig ? `<span class="ponto ok"></span>PC ligado · E2 CUT aberto` : `<span class="ponto ruim"></span>PC desligado ou E2 CUT fechado${visto ? " · visto " + quando(visto) : ""}`;
+  if (lig && Object.keys(pend).length) st = `<span class="ponto alerta"></span>Mandando pro PC… (${Object.keys(pend).length})`;
+  $("#subt").innerHTML = st;
+  const cl = (a && a.clipes) || [];
+  const bc = $("#bolhaCortes"), bp = $("#bolhaPostar"), prontos = cl.filter((c) => c.pronto && !String(c.postado || "").startsWith("postado")).length;
+  bc.textContent = cl.length; bc.classList.toggle("esconde", !cl.length);
+  bp.textContent = prontos; bp.classList.toggle("esconde", !prontos);
+  $("#titulo").textContent = { achar: "Achar cortes", cortes: "Cortes", postar: "Postar" }[aba];
+  const t = $("#tela");
+  const foco = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.manter;
+  if (foco) return;   // está digitando um título: não redesenha por cima
+  t.innerHTML = "";
+  if (!E) { t.innerHTML = `<div class="card" style="height:120px;opacity:.5"></div><div class="card" style="height:220px;opacity:.35"></div>`; return; }
+  if (!lig && !est().v) { t.append(vazio("💤", "O PC ainda não respondeu", "Ligue o PC e abra o E2 CUT. Ele avisa aqui sozinho em alguns segundos.")); return; }
+  if (!lig) t.append(nota("O PC está desligado ou o E2 CUT está fechado. Os pedidos ficam na fila e o PC faz quando abrir o E2 CUT.", "info"));
+  if (aba === "achar") pintaAchar(t, a);
+  else if (aba === "cortes") pintaCortes(t, a);
+  else pintaPostar(t, a);
+}
+function el(html) { const d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstElementChild; }
+function vazio(emo, tit, txt) { return el(`<div class="vazio"><div class="circ">${emo}</div><b>${esc(tit)}</b>${esc(txt)}</div>`); }
+function nota(txt, tipo) { return el(`<div class="nota ${tipo || ""}">${tipo === "info" ? IC.info : IC.alerta}<div>${esc(txt)}</div></div>`); }
+function secao(tit, dir) { return el(`<div class="secao"><h2>${esc(tit)}</h2>${dir || ""}</div>`); }
+function progressoAtual() {
+  const a = atual(); if (!a || !a.ocupado) return null;
+  const p = ((a.ultimos || {}).progresso || [])[1] || {};
+  return { p: Math.max(2, Math.min(100, p.p || 0)), txt: p.txt || "trabalhando…", fase: p.fase };
+}
+function cartaoProgresso() {
+  const p = progressoAtual(); if (!p) return null;
+  const fase = { analise: "Achando os cortes", render: "Exportando" }[p.fase] || "Trabalhando";
+  return el(`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px"><b>${fase}…</b><span class="peq">${Math.round(p.p)}%</span></div>
+    <div class="peq" style="margin-top:2px">${esc(p.txt)}</div><div class="barra"><i style="width:${p.p}%"></i></div></div>`);
+}
+
+// ---------- ▶ prévia em vídeo: toca na capinha → o PC monta uma versão leve do corte e manda (fica guardada aqui enquanto o app está aberto)
+const prevCache = {};
+function abrePrevia(c, final) {
+  const f = el(`<div class="folha"><div><h3>${esc(c.titulo || "Prévia do corte")}</h3>
+    <div class="peq" id="pvMsg">O PC está preparando a prévia… (uns 10 a 20 s)</div><div class="barra pv-barra"><i></i></div>
+    <video id="pvVideo" class="pv-video esconde" controls playsinline preload="auto"></video>
+    <div class="acoes"><button class="bt fantasma">Fechar</button></div></div></div>`);
+  let aberta = true;
+  const fecha = () => { aberta = false; const v = f.querySelector("video"); v.pause(); f.remove(); };
+  const msg = (t) => { if (aberta) f.querySelector("#pvMsg").textContent = t; };
+  f.querySelector(".bt").onclick = fecha;
+  f.onclick = (e) => { if (e.target === f) fecha(); };
+  document.body.append(f);
+  if (E && E.ligado === false) msg("O PC está desligado ou o E2 CUT está fechado: a prévia sai quando ele abrir.");
+  const mostra = (url) => {
+    if (!aberta) return;
+    const b = f.querySelector(".pv-barra"); if (b) b.remove();
+    msg(final ? "Do jeito que vai sair, com legenda e gancho." : "O trecho da gravação. A legenda e o gancho entram quando exportar.");
+    const v = f.querySelector("video"); v.src = url; v.classList.remove("esconde"); v.play().catch(() => {});
+  };
+  const marca = `${c.id}|${c.ini}|${c.fim}|${final ? 1 : 0}|${c.arquivo || ""}`;   // mesmo corte, mesmas bordas: já tem aqui, abre na hora
+  if (prevCache[marca]) return mostra(prevCache[marca]);
+  const pede = (forcar) => manda({ tipo: "previa", clipe: c.id, final: !!final, forcar: !!forcar }, null, async (r) => {
+    if (!r.ok) return msg(r.erro || "O PC não conseguiu montar a prévia.");
+    const k = r.r && r.r.chave;
+    if (prevCache[k]) { prevCache[marca] = prevCache[k]; return mostra(prevCache[k]); }
+    msg("Baixando a prévia…");
+    try {
+      const j = await chama("cortes_previa", { pc: PC, chave: k });
+      if (!j.achou) { if (!forcar) { msg("O PC está mandando de novo…"); return pede(true); } return msg("Não achei a prévia. Feche e toque de novo."); }
+      const s = atob(j.b64), bin = new Uint8Array(s.length);
+      for (let i = 0; i < s.length; i++) bin[i] = s.charCodeAt(i);
+      prevCache[k] = prevCache[marca] = URL.createObjectURL(new Blob([bin], { type: "video/mp4" }));
+      mostra(prevCache[k]);
+    } catch (e) { msg("A internet caiu no meio. Feche e toque de novo."); }
+  });
+  pede(false);
+}
+
+// ---------- ⚡ Achar
+function miniGrav(g, emo) {   // a capinha da gravação (como no PC); enquanto não chega, o emoji
+  const src = g && imgs[g.img];
+  return `<div class="grav-capa" style="${src ? `background-image:url(${src})` : ""}">${src ? "" : emo}</div>`;
+}
+function pintaAchar(t, a) {
+  const L = listas(), c = cfg(), gr = est().gravacoes || [];
+  const pr = cartaoProgresso(); if (pr) t.append(pr);
+  // gravação
+  t.append(secao("Gravação", `<button id="btTodas">${gr.length ? "Trocar" : ""}</button>`));
+  const card = el(`<div class="lista"></div>`);
+  if (a && (a.video || a.live)) {
+    const ga = gr.find((g) => g.video === a.video);
+    card.append(el(`<div class="item on">${miniGrav(ga, a.live ? "🔴" : "🎮")}<div class="cresce"><div class="nome">${esc(a.nome || "gravação")}</div>
+      <div class="peq">${mmss(a.duracao)} · ${(a.clipes || []).length} corte(s)</div></div><span class="pill ac">aberta</span></div>`));
+  }
+  const mostrarLista = !(a && (a.video || a.live)) || pintaAchar.abreLista;
+  if (mostrarLista) {
+    if (!gr.length) card.append(el(`<div class="item"><div class="peq">Nenhuma gravação na pasta Vídeos do PC ainda.</div></div>`));
+    gr.filter((g) => !a || g.video !== a.video).slice(0, 12).forEach((g) => {
+      const b = el(`<button class="item">${miniGrav(g, "🎞️")}<div class="cresce"><div class="nome dois">${esc(g.nome)}</div>
+        <div class="peq">${new Date(g.t * 1000).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }).replace(".", "")} · ${g.mb >= 1024 ? (g.mb / 1024).toFixed(1) + " GB" : g.mb + " MB"}${g.projeto ? " · já tem cortes" : ""}</div></div>${IC.seta}</button>`);
+      b.onclick = () => { pintaAchar.abreLista = false; manda({ tipo: "abrir", video: g.video }, "Gravação aberta no PC ✓"); aviso("Abrindo no PC…"); };
+      card.append(b);
+    });
+  }
+  t.append(card);
+  setTimeout(() => { const b = $("#btTodas"); if (b) b.onclick = () => { pintaAchar.abreLista = !pintaAchar.abreLista; pinta(); }; });
+  if (!L.formatos) { t.append(nota("Abra a aba ⚡ Cortes no E2 CUT uma vez (ou escolha uma gravação aqui) pra liberar as opções.", "info")); return; }
+  if (a && a.cam && a.cam.usa && !a.cam.ok) t.append(nota("Esse formato usa a webcam e ela ainda não foi marcada nesta gravação. Marque uma vez no PC (aba ⚡ Cortes) ou escolha um formato sem webcam."));
+
+  // jogo
+  t.append(secao("Jogo"));
+  const jogos = el(`<div class="chips"></div>`);
+  (L.perfis || []).forEach((p) => {
+    const b = el(`<button class="chip ${c.perfil === p.id ? "on" : ""}">${esc(p.emoji || "🎮")} ${esc(p.nome)}</button>`);
+    b.onclick = () => muda({ perfil: p.id });
+    jogos.append(b);
+  });
+  t.append(jogos);
+
+  // formato
+  t.append(secao("Tipo de corte"));
+  const fm = el(`<div class="formatos"></div>`);
+  const hor = new Set(L.horizontais || []);
+  Object.entries(L.formatos).forEach(([k, nome]) => {
+    const desenho = { cam: [[0, 38]], camb: [[0, 24]], bola: [], camemb: [[62, 38]], meio: [[33, 34]], reacao: [[0, 50]], cartoes: [[8, 20], [70, 20]], recorte: [[55, 45]] }[k] || [];
+    const b = el(`<button class="fmt ${c.formato === k ? "on" : ""}"><span class="mini ${hor.has(k) ? "hor" : ""}">${desenho.map(([top, alt]) => `<i style="top:${top}%;height:${alt}%"></i>`).join("")}</span><span>${esc(nome)}</span></button>`);
+    b.onclick = () => muda({ formato: k });
+    fm.append(b);
+  });
+  t.append(fm);
+
+  // legenda e gancho
+  t.append(secao("Legenda e gancho"));
+  const lg = el(`<div class="card"></div>`);
+  lg.append(el(`<div class="rotulo">Estilo da legenda</div>`));
+  const se = el(`<div class="seg"></div>`);
+  Object.entries(L.estilos || {}).forEach(([k, n]) => { const b = el(`<button class="${c.estilo === k ? "on" : ""}">${esc(n)}</button>`); b.onclick = () => muda({ estilo: k }); se.append(b); });
+  lg.append(se);
+  lg.append(el(`<div class="rotulo">Tipo do gancho</div>`));
+  const sg = el(`<div class="chips quebra"></div>`);
+  const tipos = Array.isArray(L.gancho_tipos) ? L.gancho_tipos.map((k) => [k, k]) : Object.entries(L.gancho_tipos || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : (typeof v === "string" ? v : k)]);
+  tipos.forEach(([k, n]) => { const b = el(`<button class="chip ${c.gancho_tipo === k ? "on" : ""}">${esc(n)}</button>`); b.onclick = () => muda({ gancho_tipo: k }); sg.append(b); });
+  lg.append(sg);
+  lg.append(el(`<div class="rotulo">Cor do gancho</div>`));
+  const cs = el(`<div class="cores"></div>`);
+  Object.entries(L.gancho_temas || {}).forEach(([k, v]) => { const b = el(`<button class="cor ${c.gancho_tema === k ? "on" : ""}" title="${esc(v[0])}" style="background:linear-gradient(135deg,${v[1]} 50%,${v[2]} 50%)"></button>`); b.onclick = () => muda({ gancho_tema: k }); cs.append(b); });
+  lg.append(cs);
+  t.append(lg);
+
+  // extras
+  t.append(secao("No vídeo"));
+  const ex = el(`<div class="card" style="padding-top:6px;padding-bottom:12px"></div>`);
+  (L.extras || []).forEach(([k, txt]) => {
+    const on = !!(c.extras || {})[k];
+    const lin = el(`<div class="chave"><span>${esc(txt)}</span><button class="sw ${on ? "on" : ""}" aria-label="${esc(txt)}"></button></div>`);
+    lin.querySelector("button").onclick = () => muda({ extras: { [k]: !on } });
+    ex.append(lin);
+  });
+  t.append(ex);
+
+  // quantidade e duração
+  t.append(secao("Quantos e de quanto tempo"));
+  const qd = el(`<div class="card"></div>`);
+  const sm = el(`<div class="seg"><button class="${c.modo === "auto" ? "on" : ""}">Automático</button><button class="${c.modo !== "auto" ? "on" : ""}">Escolher quantos</button></div>`);
+  sm.children[0].onclick = () => muda({ modo: "auto" }); sm.children[1].onclick = () => muda({ modo: "qtd" });
+  qd.append(sm);
+  if (c.modo !== "auto") {
+    const n = el(`<div class="chave" style="margin-top:8px"><span>Quantidade de cortes</span><div class="num"><button>−</button><b>${c.n || 10}</b><button>+</button></div></div>`);
+    const [menos, , mais] = n.querySelector(".num").children;
+    menos.onclick = () => muda({ n: Math.max(1, (c.n || 10) - 1) }); mais.onclick = () => muda({ n: Math.min(60, (c.n || 10) + 1) });
+    qd.append(n);
+  }
+  qd.append(el(`<div class="rotulo">Duração de cada corte</div>`));
+  const du = el(`<div class="chips"></div>`);
+  [61, 65, 75, 90, 120].forEach((s) => { const b = el(`<button class="chip ${c.dur === s ? "on" : ""}">${s} s</button>`); b.onclick = () => muda({ dur: s }); du.append(b); });
+  qd.append(du);
+  t.append(qd);
+
+  // achar
+  const pode = a && (a.video || a.live) && !ocupado() && E.ligado !== false;
+  const bt = el(`<button class="bt ac" style="width:100%;margin-top:8px">${ocupado() ? "O PC está trabalhando…" : esperando("analisar") ? "Mandando…" : ((a && (a.clipes || []).length) ? "⚡ Achar os cortes de novo" : "⚡ Achar os cortes")}</button>`);
+  bt.disabled = !pode || esperando("analisar");
+  bt.onclick = async () => {
+    if ((a.clipes || []).some((x) => !x.manual) && !confirm("Achar de novo troca os cortes automáticos desta gravação (os cortes feitos na mão continuam). Continuar?")) return;
+    await manda({ tipo: "analisar" }, "Começou a achar os cortes ✓");
+  };
+  t.append(bt);
+  t.append(el(`<div class="peq" style="text-align:center;margin-top:10px">A análise roda no PC (placa de vídeo). Pode fechar o app: ela continua.</div>`));
+}
+function muda(parte) {
+  // muda na tela na hora; junta os toques e manda um pedido só pro PC
+  const base = JSON.parse(JSON.stringify(cfg())), j = muda.junto || {};
+  if (parte.extras) { base.extras = Object.assign({}, base.extras, parte.extras); j.extras = Object.assign({}, j.extras, parte.extras); }
+  else { Object.assign(base, parte); Object.assign(j, parte); }
+  cfgLocal = base; muda.junto = j; pinta();
+  clearTimeout(atrasoCfg);
+  atrasoCfg = setTimeout(() => { muda.junto = null; manda(Object.assign({ tipo: "config" }, j), "Salvo no PC ✓"); }, 700);
+}
+
+// ---------- ✂ Cortes
+function pintaCortes(t, a) {
+  const pr = cartaoProgresso(); if (pr) t.append(pr);
+  const cl = (a && a.clipes) || [];
+  if (!a || (!a.video && !a.live)) { t.append(vazio("🎞️", "Nenhuma gravação aberta", "Escolha uma na aba Achar.")); return; }
+  if (!cl.length) { t.append(vazio("⚡", "Ainda sem cortes", "Na aba Achar, toque em ⚡ Achar os cortes.")); return; }
+  const sel = cl.filter((c) => c.sel);
+  t.append(secao(`${cl.length} cortes · ${sel.length} marcados`));
+  cl.forEach((c) => {
+    const dur = c.fim - c.ini, img = imgs[c.img];
+    const estado = c.estado ? `<span class="pill ${({ verde: "ok", amarelo: "alerta", vermelho: "ruim" })[c.estado[1]] || ""}">${esc(c.estado[0])}</span>` : (c.pronto ? `<span class="pill ok">exportado ✓</span>` : "");
+    const card = el(`<div class="card clipe">
+      <div class="capa toca" style="${img ? `background-image:url(${img})` : ""}"><span class="dur">${Math.round(dur)} s</span>${c.nota ? `<span class="nota-ia">★ ${(c.nota <= 1 ? c.nota * 10 : c.nota > 10 ? c.nota / 10 : c.nota).toFixed(1)}</span>` : ""}</div>
+      <div class="cresce">
+        <div style="display:flex;gap:10px;align-items:flex-start"><div class="tit cresce">${esc(c.titulo || (c.manual ? "Corte na mão" : "gerando título…"))}</div>
+          <button class="marca-bt ${c.sel ? "on" : ""}" aria-label="Marcar">${IC.check}</button></div>
+        <div class="tempo">${mmss(c.ini)} – ${mmss(c.fim)}${c.manual ? " · na mão" : ""}</div>
+        <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${estado}</div>
+        <div class="bordas"><span>Início</span><button data-b="-5,0">−5</button><button data-b="5,0">+5</button><span style="margin-left:6px">Fim</span><button data-b="0,-5">−5</button><button data-b="0,5">+5</button></div>
+      </div></div>`);
+    card.querySelector(".capa").onclick = () => abrePrevia(c, false);
+    card.querySelector(".marca-bt").onclick = () => { c.sel = !c.sel; pinta(); manda({ tipo: "marcar", clipe: c.id, sel: c.sel }, c.sel ? "Marcado ✓" : "Desmarcado"); };
+    card.querySelectorAll("[data-b]").forEach((b) => (b.onclick = () => {
+      const [di, df] = b.dataset.b.split(",").map(Number);
+      if (c.fim + df - (c.ini + di) < 5) return aviso("Fica curto demais", false);
+      c.ini += di; c.fim += df; pinta(); manda({ tipo: "bordas", clipe: c.id, di, df }, "Ajustado ✓");
+    }));
+    t.append(card);
+  });
+  const fl = el(`<div class="flutua"><button class="bt ac" style="width:100%">Exportar ${sel.length} marcado(s)</button></div>`);
+  const b = fl.firstElementChild;
+  b.disabled = !sel.length || esperando("exportar");
+  b.onclick = () => manda({ tipo: "exportar", ids: sel.map((c) => c.id) }, "Exportando no PC ✓ (aparece em Postar quando ficar pronto)");
+  t.append(fl);
+}
+
+// ---------- ⬆ Postar
+function pintaPostar(t, a) {
+  const pa = progressoAtual(); if (pa && pa.fase !== "analise") t.append(cartaoProgresso());
+  const cl = ((a && a.clipes) || []).filter((c) => c.pronto);
+  if (a && a.pode_postar === false) t.append(nota("A postagem automática não está ligada neste PC."));
+  if (!cl.length) { t.append(vazio("📤", "Nada exportado ainda", "Marque os cortes na aba Cortes e toque em Exportar. Quando ficarem prontos, aparecem aqui.")); return; }
+  const redes = Object.keys(listas().redes || REDE_NOME);
+  const salvas = JSON.parse(localStorage.getItem("cortes_redes") || '["instagram","tiktok","youtube"]');
+  cl.forEach((c) => {
+    const img = imgs[c.img], postado = String(c.postado || "");
+    const card = el(`<div class="card">
+      <div style="display:flex;gap:12px"><div class="capa toca" style="width:64px;height:113px;${img ? `background-image:url(${img})` : ""}"><span class="dur">${Math.round(c.dur_final || c.fim - c.ini)} s</span></div>
+        <div class="cresce"><div class="rotulo" style="margin-top:0">Título</div><textarea class="campo" rows="3" data-manter="1" maxlength="300">${esc(c.titulo || "")}</textarea></div></div>
+      <div class="rotulo">Hashtags</div><textarea class="campo" rows="2" data-manter="1" maxlength="600">${esc(c.hashtags || "")}</textarea>
+      <div class="redes">${redes.map((r) => `<button class="chip ${salvas.includes(r) ? "on" : ""}" data-r="${r}">${esc((listas().redes || {})[r] || REDE_NOME[r] || r)}</button>`).join("")}</div>
+      ${postado ? `<div style="margin-top:10px"><span class="pill ${postado.startsWith("postado") || postado.startsWith("agendado") ? "ok" : "alerta"}">${esc(postado)}</span></div>` : ""}
+      <div class="acoes"><button class="bt ac">${postado.startsWith("postado") ? "Postar de novo" : "Postar agora"}</button></div></div>`);
+    card.querySelector(".capa").onclick = () => abrePrevia(c, true);
+    const [tit, tags] = card.querySelectorAll("textarea");
+    [tit, tags].forEach((x) => (x.onblur = () => setTimeout(pinta, 50)));
+    card.querySelectorAll("[data-r]").forEach((b) => (b.onclick = () => b.classList.toggle("on")));
+    const bt = card.querySelector(".bt.ac");
+    bt.disabled = esperando("postar") || (c.estado && /postando/.test(c.estado[0]));
+    bt.onclick = async () => {
+      const escolhidas = [...card.querySelectorAll("[data-r].on")].map((b) => b.dataset.r);
+      if (!escolhidas.length) return aviso("Escolha pelo menos uma rede", false);
+      const nomes = escolhidas.map((r) => (listas().redes || {})[r] || REDE_NOME[r]).join(", ");
+      if (!confirm(`Postar este corte AGORA no ${nomes}?\n\n“${tit.value.slice(0, 120)}”`)) return;
+      localStorage.setItem("cortes_redes", JSON.stringify(escolhidas));
+      document.activeElement && document.activeElement.blur();
+      await manda({ tipo: "postar", clipe: c.id, redes: escolhidas, titulo: tit.value, hashtags: tags.value }, "Postando pelo PC ✓");
+    };
+    t.append(card);
+  });
+}
+
+// ---------- menu
+$("#btMenu").onclick = () => {
+  const f = el(`<div class="folha"><div><h3>E2 Cortes</h3><div class="peq" style="margin-bottom:14px">Os PCs ligados a este celular. O PC precisa estar ligado com o E2 CUT aberto.</div><div class="lista" id="fPcs"></div>
+    <div class="acoes"><button class="bt fantasma" id="fNovo">Ligar outro PC</button></div><div class="acoes"><button class="bt fantasma" id="fFecha">Fechar</button></div></div></div>`);
+  const ls = f.querySelector("#fPcs");
+  PCS.forEach((p) => {
+    const b = el(`<div class="item ${p.pc === PC ? "on" : ""}"><span class="ponto ${p.ligado ? "ok" : "ruim"}"></span><div class="cresce"><div class="nome">${esc(p.nome)}</div><div class="peq">${p.ligado ? "ligado agora" : p.visto ? "visto " + quando(p.visto) : "ainda não respondeu"}</div></div><button class="bt perigo peq">Esquecer</button></div>`);
+    b.onclick = (e) => { if (e.target.closest(".bt")) return; PC = p.pc; localStorage.setItem("cortes_pc", PC); E = null; imgs = {}; f.remove(); pinta(); estado(); };
+    b.querySelector(".bt").onclick = async () => {
+      if (!confirm(`Esquecer o PC “${p.nome}”? Pra usar de novo, precisa ligar com um código novo.`)) return;
+      await chama("cortes_esquecer", { pc: p.pc }); f.remove(); carregaPcs();
+    };
+    ls.append(b);
+  });
+  f.querySelector("#fNovo").onclick = () => { f.remove(); mostra("parear"); };
+  f.querySelector("#fFecha").onclick = () => f.remove();
+  f.onclick = (e) => { if (e.target === f) f.remove(); };
+  document.body.append(f);
+};
+document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => {
+  aba = b.dataset.aba; document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x === b)); window.scrollTo(0, 0); pinta();
+}));
+
+// ---------- início: a chave vem do link do e-mail (#k=…) ou do Painel E2 (mesmo site, mesma chave)
+(async function () {
+  const m = location.hash.match(/k=([0-9a-f]{64})/);
+  if (m) localStorage.setItem("painel_k", m[1]);
+  K = (m && m[1]) || localStorage.getItem("painel_k") || "";
+  PC = localStorage.getItem("cortes_pc") || "";
+  if (!m && K && !DEMO) history.replaceState(null, "", location.pathname + location.search + "#k=" + K);
+  if (!K && !DEMO) return mostra("entrar");
+  try { await carregaPcs(); } catch (e) { if (e.message !== "sessão") mostra("entrar", "Sem conexão. Tente de novo."); }
+})();
+
+// ---------- ?demo: dados de mentira pra testar a tela sem PC
+function demo(acao, x) {
+  const D = demo.D || (demo.D = {
+    pcs: [{ pc: "a1b2c3d4e5f60718", nome: "PC-DO-EDU", ligado: true, visto: Date.now() - 4000 }],
+    est: { v: 1, nome: "PC-DO-EDU", cortes_ligado: true, resultados: [],
+      gravacoes: [{ video: "C:\\Videos\\GTA 2026-12-13 21-04.mp4", nome: "GTA 2026-12-13 21-04", mb: 8420, t: Date.now() / 1000 - 3600 * 20, projeto: true },
+                  { video: "C:\\Videos\\Fortnite 2026-12-12.mp4", nome: "Fortnite 2026-12-12", mb: 3100, t: Date.now() / 1000 - 3600 * 50, projeto: false }],
+      listas: { formatos: { cam: "Webcam cheia em cima", camb: "Webcam menor + fundo", bola: "Bolinha", camemb: "Webcam embaixo", meio: "Webcam no meio", reacao: "Reação", cartoes: "Cartões", recorte: "Recorte", so: "Só o jogo", hor: "Horizontal" },
+        horizontais: ["hor"], estilos: { classico: "Clássico", amarelo: "Amarelo", palavra: "Palavra por palavra", caixa: "Caixa" },
+        gancho_tipos: ["caixa", "pop", "inclinado", "faixa", "contorno"], gancho_temas: { rosa: ["Rosa", "#ff2e88", "#ffffff"], amarelo: ["Amarelo", "#ffd400", "#111111"], azul: ["Azul", "#2e7dff", "#ffffff"], verde: ["Verde", "#22c55e", "#ffffff"] },
+        extras: [["legendas", "Legendas da minha fala"], ["gancho", "Gancho nos 3 primeiros segundos"], ["zoom", "Zoom nas reações"], ["capa", "Capa no começo"]],
+        redes: { instagram: "Instagram", tiktok: "TikTok", youtube: "Shorts" },
+        perfis: [{ id: "gta", nome: "GTA", emoji: "🚗" }, { id: "fortnite", nome: "Fortnite", emoji: "🪂" }, { id: "outro", nome: "Outro jogo", emoji: "🎮" }] },
+      atual: { video: "C:\\Videos\\GTA 2026-12-13 21-04.mp4", nome: "GTA 2026-12-13 21-04", duracao: 5820, ocupado: false, pode_postar: true, cam: { usa: true, ok: true },
+        cfg: { formato: "cam", estilo: "amarelo", gancho_tipo: "pop", gancho_tema: "rosa", extras: { legendas: true, gancho: true, zoom: false, capa: true }, modo: "auto", n: 10, dur: 65, perfil: "gta" },
+        ultimos: {}, clipes: [
+          { id: 1, ini: 312, fim: 377, nota: 8.7, titulo: "A polícia NÃO esperava essa fuga 😳", hashtags: "#gta #gta5 #fuga", sel: true, pronto: true, estado: null },
+          { id: 2, ini: 1480, fim: 1545, nota: 7.9, titulo: "Errei o pulo e deu CERTO", hashtags: "#gta #fail", sel: true, pronto: false, estado: null },
+          { id: 3, ini: 3022, fim: 3087, nota: 6.4, titulo: "", sel: false, pronto: false, estado: ["gerando título…", "amarelo"] }] } },
+  });
+  if (acao === "cortes_pcs") return { ok: true, pcs: D.pcs };
+  if (acao === "cortes_estado") return { ok: true, estado: D.est, ligado: true, visto: Date.now() - 3000, esperando: 0 };
+  if (acao === "cortes_img") return { ok: true, imgs: {} };
+  if (acao === "cortes_cmd") {
+    const id = "d" + Math.random().toString(16).slice(2, 8), c = x.cmd, a = D.est.atual;
+    setTimeout(() => {
+      if (c.tipo === "config") Object.assign(a.cfg, c, { extras: Object.assign(a.cfg.extras, c.extras || {}) });
+      if (c.tipo === "analisar") { a.ocupado = true; a.ultimos.progresso = [0, { p: 35, txt: "ouvindo as reações…", fase: "analise" }]; setTimeout(() => (a.ocupado = false), 6000); }
+      D.est.resultados.push({ id, tipo: c.tipo, ok: true });
+    }, 600);
+    return { ok: true, id };
+  }
+  if (acao === "cortes_parear") return { ok: true, pc: "a1b2c3d4e5f60718", nome: "PC-DO-EDU" };
+  return { ok: true };
+}
+</script>
+</body>
+</html>
