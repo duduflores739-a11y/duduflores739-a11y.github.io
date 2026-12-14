@@ -1,6 +1,16 @@
 [
  {
   "app": "E2 CUT",
+  "versao": "1.42",
+  "data": "2026-12-14",
+  "itens": [
+   "🧷 Seu projeto não some mais: fechou o E2 CUT (ou o PC desligou), ao abrir ele volta exatamente de onde você parou, mesmo que você nunca tenha salvo",
+   "Guarda sozinho a cada 5 segundos e na hora de fechar"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.42"
+ },
+ {
+  "app": "E2 CUT",
   "versao": "1.41",
   "data": "2026-12-14",
   "itens": [
@@ -436,15 +446,5 @@
    "Novo: 💬 Balãozinho de mensagem — a foto fica embaixo à esquerda e a mensagem vira um balão com rabinho, em todos os temas"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.26"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.64",
-  "data": "2026-12-09",
-  "itens": [
-   "Onde cada fonte aparece (botão ▭▯ no quadro FONTES): agora mostra também as fontes de dentro dos grupos",
-   "Dá pra tirar o grupo inteiro de uma tela ou só uma fonte de dentro dele"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.64"
  }
 ]
