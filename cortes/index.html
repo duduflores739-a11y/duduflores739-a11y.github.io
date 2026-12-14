@@ -113,6 +113,7 @@
   .capa.toca::after { content: ""; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
                       background: rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='white'/%3E%3C/svg%3E") center/20px no-repeat;
                       box-shadow: 0 0 0 1.5px rgba(255,255,255,.5); }
+  .pv-pronta { position: absolute; right: 5px; bottom: 5px; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: rgba(34,197,94,.9); color: #04120a; }
   .capa.toca:active { transform: scale(.97); }
   .pv-video { width: 100%; max-height: 64vh; border-radius: 14px; background: #000; margin-top: 12px; display: block; }
   .pv-barra i { width: 35%; animation: pv 1.3s ease-in-out infinite; } @keyframes pv { 0% { margin-left: -35%; } 100% { margin-left: 100%; } }
@@ -380,7 +381,7 @@ function cartaoProgresso() {
 const prevCache = {};
 function abrePrevia(c, final) {
   const f = el(`<div class="folha"><div><h3>${esc(c.titulo || "Prévia do corte")}</h3>
-    <div class="peq" id="pvMsg">O PC está preparando a prévia… (uns 10 a 20 s)</div><div class="barra pv-barra"><i></i></div>
+    <div class="peq" id="pvMsg">O PC está montando a prévia no formato do corte, com a sua webcam… (de 1 a 2 minutos)</div><div class="barra pv-barra"><i></i></div>
     <video id="pvVideo" class="pv-video esconde" controls playsinline preload="auto"></video>
     <div class="acoes"><button class="bt fantasma">Fechar</button></div></div></div>`);
   let aberta = true;
@@ -390,17 +391,18 @@ function abrePrevia(c, final) {
   f.onclick = (e) => { if (e.target === f) fecha(); };
   document.body.append(f);
   if (E && E.ligado === false) msg("O PC está desligado ou o E2 CUT está fechado: a prévia sai quando ele abrir.");
+  let cru = false;
   const mostra = (url) => {
     if (!aberta) return;
     const b = f.querySelector(".pv-barra"); if (b) b.remove();
-    msg(final ? "Do jeito que vai sair, com legenda e gancho." : "O trecho da gravação. A legenda e o gancho entram quando exportar.");
+    msg(final ? "Do jeito que vai sair, com legenda e gancho." : cru ? "Sem a webcam: marque no PC onde ela aparece na gravação." : "No formato do corte, com a sua webcam e o gancho. A legenda entra quando exportar.");
     const v = f.querySelector("video"); v.src = url; v.classList.remove("esconde"); v.play().catch(() => {});
   };
-  const marca = `${c.id}|${c.ini}|${c.fim}|${final ? 1 : 0}|${c.arquivo || ""}`;   // mesmo corte, mesmas bordas: já tem aqui, abre na hora
+  const marca = `${c.id}|${c.ini}|${c.fim}|${final ? 1 : 0}|${c.arquivo || ""}|${c.titulo || ""}|${c.gancho || ""}|${JSON.stringify((atual() || {}).cfg || {})}`;   // mesmo corte, mesmas bordas: já tem aqui, abre na hora
   if (prevCache[marca]) return mostra(prevCache[marca]);
   const pede = (forcar) => manda({ tipo: "previa", clipe: c.id, final: !!final, forcar: !!forcar }, null, async (r) => {
     if (!r.ok) return msg(r.erro || "O PC não conseguiu montar a prévia.");
-    const k = r.r && r.r.chave;
+    const k = r.r && r.r.chave; cru = !!(r.r && r.r.cru);
     if (prevCache[k]) { prevCache[marca] = prevCache[k]; return mostra(prevCache[k]); }
     msg("Baixando a prévia…");
     try {
@@ -412,6 +414,19 @@ function abrePrevia(c, final) {
       mostra(prevCache[k]);
     } catch (e) { msg("A internet caiu no meio. Feche e toque de novo."); }
   });
+  // ⏩ o PC já deixou essa pronta (ele monta as prévias logo depois do ⚡ Achar): baixa direto, sem esperar o PC
+  if (!final && c.prev) {
+    if (prevCache[c.prev]) { prevCache[marca] = prevCache[c.prev]; return mostra(prevCache[c.prev]); }
+    msg("Baixando a prévia…");
+    chama("cortes_previa", { pc: PC, chave: c.prev }).then((j) => {
+      if (!j.achou) return pede(true);   // o Google só guarda as últimas: o PC manda de novo
+      const s = atob(j.b64), bin = new Uint8Array(s.length);
+      for (let i = 0; i < s.length; i++) bin[i] = s.charCodeAt(i);
+      prevCache[c.prev] = prevCache[marca] = URL.createObjectURL(new Blob([bin], { type: "video/mp4" }));
+      mostra(prevCache[c.prev]);
+    }).catch(() => pede(false));
+    return;
+  }
   pede(false);
 }
 
@@ -548,7 +563,7 @@ function pintaCortes(t, a) {
     const dur = c.fim - c.ini, img = imgs[c.img];
     const estado = c.estado ? `<span class="pill ${({ verde: "ok", amarelo: "alerta", vermelho: "ruim" })[c.estado[1]] || ""}">${esc(c.estado[0])}</span>` : (c.pronto ? `<span class="pill ok">exportado ✓</span>` : "");
     const card = el(`<div class="card clipe">
-      <div class="capa toca" style="${img ? `background-image:url(${img})` : ""}"><span class="dur">${Math.round(dur)} s</span>${c.nota ? `<span class="nota-ia">★ ${(c.nota <= 1 ? c.nota * 10 : c.nota > 10 ? c.nota / 10 : c.nota).toFixed(1)}</span>` : ""}</div>
+      <div class="capa toca" style="${img ? `background-image:url(${img})` : ""}"><span class="dur">${Math.round(dur)} s</span>${c.prev ? `<span class="pv-pronta">pronta</span>` : ""}${c.nota ? `<span class="nota-ia">★ ${(c.nota <= 1 ? c.nota * 10 : c.nota > 10 ? c.nota / 10 : c.nota).toFixed(1)}</span>` : ""}</div>
       <div class="cresce">
         <div style="display:flex;gap:10px;align-items:flex-start"><div class="tit cresce">${esc(c.titulo || (c.manual ? "Corte na mão" : "gerando título…"))}</div>
           <button class="marca-bt ${c.sel ? "on" : ""}" aria-label="Marcar">${IC.check}</button></div>
