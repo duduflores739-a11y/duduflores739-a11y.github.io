@@ -1,6 +1,16 @@
 [
  {
   "app": "E2 CUT",
+  "versao": "1.40",
+  "data": "2026-12-14",
+  "itens": [
+   "🎙 Voz de YouTube mais natural: se a sua voz já vem tratada pelo E2 STUDIO, o CUT percebe sozinho e faz só um acabamento leve (antes tratava de novo e a voz ficava pior)",
+   "Voz de outros programas ou do celular continua com o tratamento completo"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.40"
+ },
+ {
+  "app": "E2 CUT",
   "versao": "1.39",
   "data": "2026-12-14",
   "itens": [
@@ -437,14 +447,5 @@
    "Corrigido: a tela do STUDIO ficava branca atrás do menu Iniciar do Windows"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.63"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.25",
-  "data": "2026-12-09",
-  "itens": [
-   "TikTok pelo Restream: quando a página da live ainda diz offline mas você já está ao vivo, o app agora entra direto na live (antes podia ficar esperando a live inteira)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.25"
  }
 ]
