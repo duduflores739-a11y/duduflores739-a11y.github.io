@@ -1,6 +1,16 @@
 [
  {
   "app": "E2 CUT",
+  "versao": "1.48",
+  "data": "2026-12-14",
+  "itens": [
+   "⚡ Cortes: no formato Webcam cheia o degradê entre a webcam e o jogo voltou a ser longo e suave",
+   "Sem linha reta embaixo da webcam e sem cobrir o queixo"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.48"
+ },
+ {
+  "app": "E2 CUT",
   "versao": "1.47",
   "data": "2026-12-14",
   "itens": [
@@ -426,20 +436,5 @@
    "🧩 No Gerenciador de Tarefas tudo aparece como E2 CUT"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.23"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.17",
-  "data": "2026-12-10",
-  "itens": [
-   "🎨 Novas áreas Cor e Áudio, como no DaVinci: looks prontos, LUT, voz profissional, equalizador e compressor",
-   "📝 Editar pelo texto: apague palavras da sua fala e o vídeo é cortado ali",
-   "🤬 Bip de palavrão (vem desligado): bip, silêncio ou abaixar, com a lista pra você conferir",
-   "📱 YouTube + Shorts/TikTok/Reels numa exportação só",
-   "✨ Transições tocam dentro do card quando você passa o mouse",
-   "🎥 A webcam gravada à parte pelo E2 STUDIO aparece no Editor e nos Cortes",
-   "📂 Importar voltou a funcionar e a tela ficou mais limpa"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.22"
  }
 ]
