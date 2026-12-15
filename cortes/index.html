@@ -488,11 +488,8 @@ function pintaAchar(t, a) {
   // 🎯 enquadramento da webcam cheia (o PC acha o rosto; aqui ele ajusta por cima — vale pro PC também)
   if (c.formato === "cam" && c.cam_enq) {
     const e = c.cam_enq, en = el(`<div class="card"></div>`);
-    const lin = el(`<div class="chave"><span>🎯 Enquadrar pelo meu rosto</span><button class="sw ${e.auto ? "on" : ""}" aria-label="Enquadrar pelo rosto"></button></div>`);
-    lin.querySelector("button").onclick = () => muda({ cam_enq: { auto: !e.auto } });
-    en.append(lin);
     const txt = (k, v) => k === "alt" ? (Math.abs(v) < 0.005 ? "meio" : (v > 0 ? "↓ " : "↑ ") + Math.round(Math.abs(v) * 100) + "%") : Math.round(v * 100) + "%";
-    [["tam", "Tamanho da webcam na tela", 0.8, 1.35], ["zoom", "Zoom (− afasta, + aproxima)", 0.6, 1.8], ["alt", "Você mais pra cima ou pra baixo", -0.4, 0.4]].forEach(([k, rot, lo, hi]) => {
+    [["tam", "Tamanho da webcam na tela", 0.8, 1.35], ["zoom", "Zoom (− afasta, + aproxima)", 0.6, 1.8], ["alt", "Webcam mais pra cima ou pra baixo", -0.4, 0.4]].forEach(([k, rot, lo, hi]) => {
       const v = +e[k] || (k === "alt" ? 0 : 1);
       const bl = el(`<div><div class="rotulo">${rot} <b class="val-enq">${txt(k, v)}</b></div><input type="range" class="enq" min="${lo}" max="${hi}" step="0.01" value="${v}"></div>`);
       const r = bl.querySelector("input"), b = bl.querySelector("b");
@@ -500,9 +497,9 @@ function pintaAchar(t, a) {
       r.onchange = () => muda({ cam_enq: { [k]: +r.value } });
       en.append(bl);
     });
-    const vb = el(`<button class="bt fantasma" style="margin-top:12px;width:100%">↺ Voltar pro automático</button>`);
+    const vb = el(`<button class="bt fantasma" style="margin-top:12px;width:100%">↺ Voltar pro padrão</button>`);
     vb.onclick = () => muda({ cam_enq: { auto: true, tam: 1, zoom: 1, alt: 0 } });
-    en.append(vb, el(`<div class="peq" style="margin-top:8px">Vale pra todos os cortes, no PC e aqui. As prévias se refazem sozinhas.</div>`));
+    en.append(vb, el(`<div class="peq" style="margin-top:8px">A webcam vai inteira, de uma lateral à outra, com a base encaixada no jogo. Vale pra todos os cortes, no PC e aqui; as prévias se refazem sozinhas.</div>`));
     t.append(secao("Enquadramento da webcam"), en);
   }
 
