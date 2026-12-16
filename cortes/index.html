@@ -208,7 +208,7 @@
 <script>
 // 🎬 E2 Cortes (12/14): o celular controla os ⚡ Cortes do E2 CUT no PC. Esta página não tem dado nenhum: pede tudo pro Apps Script
 // com a chave de sessão (a MESMA do Painel E2: entrou num, entrou no outro). O PC pergunta ao Apps Script de tempos em tempos.
-const API_PADRAO = "https://script.google.com/macros/s/AKfycbyNb_JLSBy8NlmYQXzrMuzo9pu5lZF9DrXoX2LTQC117ux_IvsuTixh_aWyRvgEdrA2/exec";
+const API_PADRAO = "https://e2-pedidos.duduflores739.workers.dev/";
 const _q = new URLSearchParams(location.search);
 // (teste local: ?api=http://127.0.0.1:porta — só endereço do próprio aparelho, pra um link nunca mandar a chave pra outro lugar)
 const API = /^http:\/\/(127\.0\.0\.1|localhost):\d+\/?[\w/]*$/.test(_q.get("api") || "") ? _q.get("api") : API_PADRAO;
@@ -398,10 +398,34 @@ function abrePrevia(c, final) {
     if (!aberta) return;
     const b = f.querySelector(".pv-barra"); if (b) b.remove();
     msg(final ? "Do jeito que vai sair, com legenda e gancho." : cru ? "Sem a webcam: marque no PC onde ela aparece na gravação." : "No formato do corte, com a sua webcam e o gancho. A legenda entra quando exportar.");
-    const v = f.querySelector("video"); v.src = url; v.classList.remove("esconde"); v.play().catch(() => {});
+    const v = f.querySelector("video"); if (url) v.src = url; v.classList.remove("esconde"); v.play().catch(() => {});
   };
   const marca = `${c.id}|${c.ini}|${c.fim}|${final ? 1 : 0}|${c.arquivo || ""}|${c.titulo || ""}|${c.gancho || ""}|${JSON.stringify((atual() || {}).cfg || {})}`;   // mesmo corte, mesmas bordas: já tem aqui, abre na hora
   if (prevCache[marca]) return mostra(prevCache[marca]);
+  // 🚀 caminho direto: assiste do próprio PC (pelo túnel), em pedaços — começa em segundos. Não respondeu? Vai pelo caminho antigo.
+  const T = est().tunel;
+  if (T && T.url && tunelRuim !== T.url) {
+    msg(c.prev && !final ? "Abrindo direto do seu PC…" : "O PC está montando a prévia — começa a tocar em alguns segundos…");
+    const base = `${T.url}/p/${T.tk}/`;
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 70000);
+    fetch(`${base}previa?clipe=${encodeURIComponent(c.id)}&final=${final ? 1 : 0}`, { signal: ctl.signal }).then((r) => r.json()).then(async (j) => {
+      clearTimeout(to);
+      if (!aberta) return;
+      if (!j.ok) return msg(j.erro || "O PC não conseguiu montar a prévia.");
+      cru = !!j.cru;
+      if (j.mp4) return mostra(base + j.mp4);
+      const url = base + j.hls, v = f.querySelector("video");
+      if (v.canPlayType("application/vnd.apple.mpegurl")) return mostra(url);   // iPhone (e Android novo): toca sozinho
+      try { await carregaHls(); } catch (e) { tunelRuim = T.url; return pedeAntigo(); }
+      if (!aberta) return;
+      const h = new Hls({ startPosition: 0 }); h.loadSource(url); h.attachMedia(v);
+      f.querySelector(".bt").addEventListener("click", () => h.destroy());
+      mostra(null);
+    }).catch(() => { clearTimeout(to); tunelRuim = T.url; if (aberta) { msg("Indo pelo caminho de antes…"); pedeAntigo(); } });
+    return;
+  }
+  pedeAntigo();
+  function pedeAntigo() {
   const pede = (forcar) => manda({ tipo: "previa", clipe: c.id, final: !!final, forcar: !!forcar }, null, async (r) => {
     if (!r.ok) return msg(r.erro || "O PC não conseguiu montar a prévia.");
     const k = r.r && r.r.chave; cru = !!(r.r && r.r.cru);
@@ -430,6 +454,17 @@ function abrePrevia(c, final) {
     return;
   }
   pede(false);
+  }
+}
+let tunelRuim = null, hlsProm = null;   // o túnel desse endereço falhou: não tenta de novo até o PC mandar outro
+function carregaHls() {   // só nos aparelhos que não tocam esse tipo de vídeo sozinhos
+  if (window.Hls) return Promise.resolve();
+  return hlsProm || (hlsProm = new Promise((ok, erro) => {
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js";
+    s.onload = () => window.Hls && Hls.isSupported() ? ok() : erro(); s.onerror = () => { hlsProm = null; erro(); };
+    document.head.append(s);
+  }));
 }
 
 // ---------- ⚡ Achar
