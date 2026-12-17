@@ -1,6 +1,18 @@
 [
  {
   "app": "E2 CUT",
+  "versao": "1.54",
+  "data": "2026-12-17",
+  "itens": [
+   "✨ Publicar: a IA sugere título, descrição e 12 a 15 hashtags do jogo",
+   "📝 Seu modelo de descrição: suas redes e hashtags entram sempre do seu jeito",
+   "🎮 Campo Jogo: diga o jogo e as sugestões vêm certas",
+   "Botão Publicar agora cabe inteiro na tela"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.54"
+ },
+ {
+  "app": "E2 CUT",
   "versao": "1.53",
   "data": "2026-12-17",
   "itens": [
@@ -425,14 +437,5 @@
    "Projetos que ficaram com a câmera fora do lugar se arrumam sozinhos ao abrir"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.25"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.68",
-  "data": "2026-12-10",
-  "itens": [
-   "⚡ Ativação automática: depois de pedir a licença (ou a versão de teste), a tela de ativação entra sozinha assim que o pedido é aprovado. Não precisa mais copiar e colar a licença do e-mail (ela continua chegando lá também)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.24"
  }
 ]
