@@ -1,6 +1,17 @@
 [
  {
   "app": "E2 CUT",
+  "versao": "1.53",
+  "data": "2026-12-17",
+  "itens": [
+   "Novo nos ⚡ Cortes: 🎬 Dinâmico (nas opções extras). Só nos momentos fortes do clipe, o rosto ou o jogo vai pra tela cheia, com zoom e borrão na troca",
+   "Clarão branco nas explosões e vermelho nos sustos, só quando encaixa",
+   "Novo estilo de legenda: Curta na emenda, com letra maiúscula estreita em cima da junção câmera/jogo"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.53"
+ },
+ {
+  "app": "E2 CUT",
   "versao": "1.50",
   "data": "2026-12-15",
   "itens": [
@@ -421,16 +432,6 @@
   "data": "2026-12-10",
   "itens": [
    "⚡ Ativação automática: depois de pedir a licença (ou a versão de teste), a tela de ativação entra sozinha assim que o pedido é aprovado. Não precisa mais copiar e colar a licença do e-mail (ela continua chegando lá também)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.24"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.19",
-  "data": "2026-12-10",
-  "itens": [
-   "⚡ Ativação automática: depois de pedir a licença (ou a versão de teste), a tela de ativação entra sozinha assim que o pedido é aprovado. Não precisa mais copiar e colar a licença do e-mail (ela continua chegando lá também)",
-   "🔧 Corrigido um erro que aparecia no log ao ativar a licença"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.24"
  }
