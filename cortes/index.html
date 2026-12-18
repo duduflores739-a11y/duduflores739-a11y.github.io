@@ -656,6 +656,7 @@ function muda(parte) {
 const edAbertos = new Set();   // ✏️ cortes com o painel de edição aberto
 const exportandoUm = new Set();   // ⬆ cortes mandados pelo "Exportar só este" (até ficarem prontos)
 let focoPostar = null;            // o corte que a pessoa quer postar agora (vai primeiro, destacado, na aba Postar)
+const histTit = {}, pedindoTit = new Set(), titLocal = {};   // ✨ títulos anteriores de cada corte / pedindo outro agora
 function irPostar(id) {
   focoPostar = id; aba = "postar";
   document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x.dataset.aba === "postar"));
@@ -752,14 +753,25 @@ function pintaPostar(t, a) {
     const img = imgs[c.img], postado = String(c.postado || "");
     const card = el(`<div class="card">
       <div style="display:flex;gap:12px"><div class="capa toca" style="width:64px;height:113px;${img ? `background-image:url(${img})` : ""}"><span class="dur">${Math.round(c.dur_final || c.fim - c.ini)} s</span></div>
-        <div class="cresce"><div class="rotulo" style="margin-top:0">Título</div><textarea class="campo" rows="3" data-manter="1" maxlength="300">${esc(c.titulo || "")}</textarea></div></div>
-      <div class="rotulo">Hashtags</div><textarea class="campo" rows="2" data-manter="1" maxlength="600">${esc(c.hashtags || "")}</textarea>
+        <div class="cresce"><div class="rotulo" style="margin-top:0;display:flex;justify-content:space-between;align-items:center">Título
+          <span>${(histTit[c.id] || []).length ? `<button class="ed-bt volta-tit" style="margin:0 6px 0 0;padding:4px 9px;text-transform:none;letter-spacing:0">↩</button>` : ""}<button class="ed-bt outro-tit" style="margin:0;padding:4px 9px;text-transform:none;letter-spacing:0">${pedindoTit.has(c.id) || (c.estado && /título/.test(c.estado[0])) ? "✨ escrevendo…" : "✨ Outro título"}</button></span></div><textarea class="campo" rows="3" data-manter="1" maxlength="300">${esc(titLocal[c.id] ? titLocal[c.id][0] : c.titulo || "")}</textarea></div></div>
+      <div class="rotulo">Hashtags</div><textarea class="campo" rows="2" data-manter="1" maxlength="600">${esc(titLocal[c.id] ? titLocal[c.id][1] : c.hashtags || "")}</textarea>
       <div class="redes">${redes.map((r) => `<button class="chip ${salvas.includes(r) ? "on" : ""}" data-r="${r}">${esc((listas().redes || {})[r] || REDE_NOME[r] || r)}</button>`).join("")}</div>
       ${postado ? `<div style="margin-top:10px"><span class="pill ${postado.startsWith("postado") || postado.startsWith("agendado") ? "ok" : "alerta"}">${esc(postado)}</span></div>` : ""}
       <div class="acoes"><button class="bt ac">${postado.startsWith("postado") ? "Postar de novo" : "Postar agora"}</button></div></div>`);
     if (c.id === focoPostar) card.classList.add("foco");
     card.querySelector(".capa").onclick = () => abrePrevia(c, true);
     const [tit, tags] = card.querySelectorAll("textarea");
+    // ✨ a IA do PC escreve outro título + hashtags (o anterior fica guardado aqui: ↩ volta pra ele)
+    const ot = card.querySelector(".outro-tit");
+    ot.disabled = pedindoTit.has(c.id) || !!(c.estado && /título/.test(c.estado[0]));
+    ot.onclick = () => {
+      (histTit[c.id] = histTit[c.id] || []).push([tit.value, tags.value]); delete titLocal[c.id];
+      pedindoTit.add(c.id); setTimeout(() => { pedindoTit.delete(c.id); pinta.sig = null; pinta(); }, 9000); pinta.sig = null; pinta();
+      manda({ tipo: "marcar", clipe: c.id, sel: !!c.sel, novo_titulo: true }, "Escrevendo outro título no PC ✨");
+    };
+    const vt = card.querySelector(".volta-tit");
+    if (vt) vt.onclick = () => { const [a, b] = histTit[c.id].pop(); titLocal[c.id] = [a, b]; tit.value = a; tags.value = b; aviso("Voltei pro título anterior"); };
     [tit, tags].forEach((x) => (x.onblur = () => setTimeout(pinta, 50)));
     card.querySelectorAll("[data-r]").forEach((b) => (b.onclick = () => b.classList.toggle("on")));
     const bt = card.querySelector(".bt.ac");
@@ -780,8 +792,13 @@ function pintaPostar(t, a) {
 // ---------- menu
 $("#btMenu").onclick = () => {
   const f = el(`<div class="folha"><div><h3>E2 Cortes</h3><div class="peq" style="margin-bottom:14px">Os PCs ligados a este celular. O PC precisa estar ligado com o E2 CUT aberto.</div><div class="lista" id="fPcs"></div>
-    <div class="chave" style="margin-top:6px"><span>Tema escuro</span><button class="sw ${document.documentElement.classList.contains("escuro") ? "on" : ""}" id="fTema" aria-label="Tema escuro"></button></div>
+    <div class="chave" style="margin-top:6px"><span>🔔 Avisar quando o corte ficar pronto<br><small class="peq">${avisosLigados() ? "ligado neste celular" : "o PC manda uma notificação"}</small></span><button class="sw ${avisosLigados() ? "on" : ""}" id="fAviso" aria-label="Avisos"></button></div>
+    <div class="chave"><span>Tema escuro</span><button class="sw ${document.documentElement.classList.contains("escuro") ? "on" : ""}" id="fTema" aria-label="Tema escuro"></button></div>
     <div class="acoes"><button class="bt fantasma" id="fNovo">Ligar outro PC</button></div><div class="acoes"><button class="bt fantasma" id="fFecha">Fechar</button></div></div></div>`);
+  f.querySelector("#fAviso").onclick = async (e) => {
+    const b = e.currentTarget; b.disabled = true;
+    try { avisosLigados() ? await desligaAvisos() : await ligaAvisos(); } finally { b.disabled = false; b.classList.toggle("on", avisosLigados()); }
+  };
   f.querySelector("#fTema").onclick = (e) => {
     const esc_ = document.documentElement.classList.toggle("escuro"); e.currentTarget.classList.toggle("on", esc_);
     localStorage.setItem("cortes_tema", esc_ ? "escuro" : "claro");
@@ -806,6 +823,37 @@ document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => {
   aba = b.dataset.aba; document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x === b)); window.scrollTo(0, 0); pinta();
 }));
 
+// ---------- 🔔 avisos no celular: o PC manda a notificação direto (Web Push). No iPhone só funciona com o app na Tela de Início.
+const avisosLigados = () => !!localStorage.getItem("cortes_push_" + PC);
+const b64u = (s) => { const p = (s + "===".slice((s.length + 3) % 4)).replace(/-/g, "+").replace(/_/g, "/"); return Uint8Array.from(atob(p), (c) => c.charCodeAt(0)); };
+let swReg = null;
+if ("serviceWorker" in navigator && !DEMO) navigator.serviceWorker.register("sw.js").then((r) => (swReg = r)).catch(() => {});
+async function ligaAvisos() {
+  if (DEMO) { localStorage.setItem("cortes_push_" + PC, "demo"); return aviso("Avisos ligados ✓ (demonstração)"); }
+  const naTela = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (!("PushManager" in window) || !swReg) return aviso(naTela ? "Este celular não aceita avisos" : "Primeiro adicione o E2 Cortes à Tela de Início (Compartilhar → Adicionar à Tela de Início) e abra por lá", false);
+  const pub = est().push_pub;
+  if (!pub) return aviso("Atualize o E2 CUT no PC pra usar os avisos", false);
+  if ((await Notification.requestPermission()) !== "granted") return aviso("Sem permissão de notificação: libere nos Ajustes do iPhone → Notificações → E2 Cortes", false);
+  try {
+    const velha = await swReg.pushManager.getSubscription(); if (velha) await velha.unsubscribe();
+    const s = await swReg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(pub) });
+    await manda({ tipo: "config", push: s.toJSON(), push_teste: true }, "Avisos ligados ✓ (vai chegar um aviso de teste)");
+    localStorage.setItem("cortes_push_" + PC, s.endpoint);
+  } catch (e) { aviso("Não consegui ligar os avisos: " + (e.message || e), false); }
+}
+async function desligaAvisos() {
+  const ep = localStorage.getItem("cortes_push_" + PC) || "";
+  localStorage.removeItem("cortes_push_" + PC);
+  if (DEMO) return aviso("Avisos desligados");
+  try { const s = swReg && (await swReg.pushManager.getSubscription()); if (s) await s.unsubscribe(); } catch (e) {}
+  if (ep) manda({ tipo: "config", push_tirar: ep }, "Avisos desligados");
+}
+// tocou no aviso com o app aberto: vai pro corte
+if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", (e) => {
+  const m = e.data && e.data.abrir && String(e.data.abrir).match(/[?&]postar=(\d+)/); if (m) irPostar(+m[1]);
+});
+
 // ---------- ⌨️ teclado aberto: esconde a barra de baixo e o "Exportar" flutuante (no iPhone eles subiam junto com o teclado e cobriam o campo)
 const ehCampo = (e) => e && (e.tagName === "TEXTAREA" || (e.tagName === "INPUT" && !/^(range|checkbox|radio|button)$/.test(e.type)));
 document.addEventListener("focusin", (e) => { if (ehCampo(e.target)) document.body.classList.add("digitando"); });
@@ -822,6 +870,13 @@ if (window.visualViewport) visualViewport.addEventListener("resize", () => {
   K = (m && m[1]) || localStorage.getItem("painel_k") || "";
   PC = localStorage.getItem("cortes_pc") || "";
   if (!m && K && !DEMO) history.replaceState(null, "", location.pathname + location.search + "#k=" + K);
+  const pp = _q.get("postar");   // 🔔 veio tocando no aviso "Corte pronto": abre direto nele, na aba Postar
+  if (/^\d+$/.test(pp || "")) {
+    focoPostar = +pp; aba = "postar";
+    document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x.dataset.aba === "postar"));
+    const q2 = new URLSearchParams(location.search); q2.delete("postar");
+    history.replaceState(null, "", location.pathname + (q2.toString() ? "?" + q2 : "") + location.hash);
+  }
   if (!K && !DEMO) return mostra("entrar");
   try { await carregaPcs(); } catch (e) { if (e.message !== "sessão") mostra("entrar", "Sem conexão. Tente de novo."); }
 })();
@@ -854,6 +909,7 @@ function demo(acao, x) {
     setTimeout(() => {
       if (c.tipo === "config") Object.assign(a.cfg, c, { extras: Object.assign(a.cfg.extras, c.extras || {}) });
       if (c.tipo === "marcar") { const k = a.clipes.find((y) => y.id === c.clipe); if (k && c.liga) Object.entries(c.liga).forEach(([n, v]) => (k[{ leg: "leg", gancho: "gancho_on", din: "din" }[n]] = v)); if (k && typeof c.gancho_txt === "string") k.gancho = c.gancho_txt; }
+      if (c.tipo === "marcar" && c.novo_titulo) setTimeout(() => { const k = a.clipes.find((y) => y.id === c.clipe); if (k) { k.titulo = ["Ninguém esperava ESSA fuga 🚔", "Fugi da polícia do jeito mais burro 😂", "Essa fuga foi CINEMA 🎬"][Math.floor(Math.random() * 3)]; k.hashtags = "#gta6 #gta #fuga #gameplay"; } }, 3000);
       if (c.tipo === "exportar") setTimeout(() => (c.ids || []).forEach((i) => { const k = a.clipes.find((y) => y.id === i); if (k) { k.pronto = true; k.estado = null; } }), 5000);
       if (c.tipo === "analisar") { a.ocupado = true; a.ultimos.progresso = [0, { p: 35, txt: "ouvindo as reações…", fase: "analise" }]; setTimeout(() => (a.ocupado = false), 6000); }
       D.est.resultados.push({ id, tipo: c.tipo, ok: true });
