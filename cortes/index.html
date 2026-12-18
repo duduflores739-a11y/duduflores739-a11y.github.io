@@ -6,9 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="E2 Cortes">
-<meta name="theme-color" content="#08080a">
+<meta name="theme-color" content="#f4f5f9">
+<script>if (localStorage.getItem("cortes_tema") === "escuro") { document.documentElement.classList.add("escuro"); document.querySelector('meta[name=theme-color]').content = "#08080a"; }</script>
 <link rel="apple-touch-icon" href="icone.png">
 <link rel="icon" href="icone.png">
 <title>E2 Cortes</title>
@@ -167,6 +168,42 @@
   @keyframes sobe { from { transform: translateY(40px); opacity: 0; } }
   .gira { animation: g .9s linear infinite; } @keyframes g { to { transform: rotate(360deg); } }
   .esconde { display: none !important; }
+  .so-este { margin-left: 6px; }
+  .card.foco { border-color: var(--ac); box-shadow: 0 0 0 2px rgba(249,115,22,.25); }
+
+  /* ☀️ tema claro (12/18) — igual aos apps do PC. O escuro antigo continua no menu (html.escuro). */
+  html:not(.escuro) {
+    --bg: #f4f5f9; --s1: #ffffff; --s2: #f1f2f6; --s3: #e4e6ee; --linha: rgba(20,22,40,.08); --linha2: rgba(20,22,40,.14);
+    --txt: #171a26; --sub: #5b6072; --fraco: #8a8f9e; --ac: #f97316; --ac2: #ea580c;
+    --ok: #16a34a; --ruim: #dc2626; --alerta: #d97706; --info: #2563eb;
+  }
+  html:not(.escuro) body::before { background: radial-gradient(60% 60% at 50% 0%, rgba(249,115,22,.10), transparent 70%); }
+  html:not(.escuro) header { background: rgba(244,245,249,.92); backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px); border-bottom: 1px solid var(--linha); }
+  html:not(.escuro) nav { background: rgba(255,255,255,.9); box-shadow: 0 10px 34px rgba(20,22,40,.14); }
+  html:not(.escuro) nav button.on { background: rgba(249,115,22,.1); color: var(--ac2); }
+  html:not(.escuro) .bolha { box-shadow: 0 0 0 2px #fff; }
+  html:not(.escuro) .card, html:not(.escuro) .lista { box-shadow: 0 4px 16px rgba(20,22,40,.05); }
+  html:not(.escuro) .pill { background: var(--s2); color: var(--sub); }
+  html:not(.escuro) .nota { color: #92400e; background: rgba(251,191,36,.12); border-color: rgba(217,119,6,.25); }
+  html:not(.escuro) .nota.info { color: #1e40af; background: rgba(37,99,235,.07); border-color: rgba(37,99,235,.18); }
+  html:not(.escuro) .seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(20,22,40,.12), inset 0 0 0 1px var(--linha2); }
+  html:not(.escuro) .chip.on { color: #fff; }
+  html:not(.escuro) .fmt, html:not(.escuro) .bordas button, html:not(.escuro) .ed-bt { color: var(--txt); }
+  html:not(.escuro) .ed-bt.on { color: var(--ac2); }
+  html:not(.escuro) .cor { box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+  html:not(.escuro) .cor.on { box-shadow: 0 0 0 3px rgba(20,22,40,.12); }
+  html:not(.escuro) .sw::after { box-shadow: 0 2px 5px rgba(0,0,0,.2); }
+  html:not(.escuro) .bt { color: #fff; }
+  html:not(.escuro) .bt.fantasma { color: var(--txt); }
+  html:not(.escuro) .bt.perigo { color: var(--ruim); }
+  html:not(.escuro) .barra { background: var(--s3); }
+  html:not(.escuro) #aviso { background: rgba(255,255,255,.96); box-shadow: 0 10px 30px rgba(20,22,40,.18); }
+  html:not(.escuro) .folha { background: rgba(20,22,40,.35); }
+  html:not(.escuro) .ponto.ok, html:not(.escuro) .ponto.alerta { box-shadow: none; }
+  html.escuro header { background: rgba(8,8,10,.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+
+  /* ⌨️ teclado aberto: some a barra de baixo e o botão flutuante (no iPhone eles ficavam por cima do que você digita) */
+  body.digitando nav, body.digitando .flutua { display: none !important; }
 </style>
 </head>
 <body>
@@ -312,6 +349,8 @@ async function estado() {
         else if (r.ok) aviso(p.msgOk || "Feito no PC ✓"); else aviso(r.erro || "O PC não conseguiu", false);
       }
       for (const id in pend) if (Date.now() - pend[id].t > (pend[id].cb ? 600000 : 120000)) delete pend[id];
+      for (const c of ((j.estado && j.estado.atual) || {}).clipes || [])   // ⬆ "Exportar só este" ficou pronto
+        if (c.pronto && exportandoUm.has(c.id)) { exportandoUm.delete(c.id); aviso("Corte pronto ✓ Toque em “Postar este”"); }
       if (!esperando("config") && !muda.junto) cfgLocal = null;   // o PC já aplicou: vale o que ele diz
       pinta(); buscaImgs();
     }
@@ -343,7 +382,7 @@ const esperando = (tipo) => Object.values(pend).some((p) => p.tipo === tipo);
 // ---------- desenha
 function pinta() {
   // só redesenha quando algo mudou (redesenhar no meio de um toque pode engolir o toque)
-  const sig = JSON.stringify([aba, PC, E && E.estado, E && E.ligado, Object.keys(pend), cfgLocal, Object.keys(imgs).length, pintaAchar.abreLista, [...edAbertos]]);
+  const sig = JSON.stringify([aba, PC, E && E.estado, E && E.ligado, Object.keys(pend), cfgLocal, Object.keys(imgs).length, pintaAchar.abreLista, [...edAbertos], [...exportandoUm], focoPostar]);
   if (sig === pinta.sig) return;
   pinta.sig = sig;
   const a = atual(), pc = PCS.find((p) => p.pc === PC) || {};
@@ -615,6 +654,13 @@ function muda(parte) {
 
 // ---------- ✂ Cortes
 const edAbertos = new Set();   // ✏️ cortes com o painel de edição aberto
+const exportandoUm = new Set();   // ⬆ cortes mandados pelo "Exportar só este" (até ficarem prontos)
+let focoPostar = null;            // o corte que a pessoa quer postar agora (vai primeiro, destacado, na aba Postar)
+function irPostar(id) {
+  focoPostar = id; aba = "postar";
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x.dataset.aba === "postar"));
+  window.scrollTo(0, 0); pinta.sig = null; pinta();
+}
 function seloDin(c) {   // 🎬 quantos momentos fortes o Dinâmico vai usar neste corte
   if (c.din === undefined || !c.din) return "";
   if (c.din_n == null) return `<span class="pill">🎬 Dinâmico</span>`;
@@ -663,10 +709,19 @@ function pintaCortes(t, a) {
         <div class="tempo">${mmss(c.ini)} – ${mmss(c.fim)}${c.manual ? " · na mão" : ""}</div>
         <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${estado}${seloDin(c)}</div>
         <div class="bordas"><span>Início</span><button data-b="-5,0">−5</button><button data-b="5,0">+5</button><span style="margin-left:6px">Fim</span><button data-b="0,-5">−5</button><button data-b="0,5">+5</button></div>
-        ${c.din !== undefined ? `<button class="ed-bt ${edAbertos.has(c.id) ? "on" : ""}">✏️ Editar este corte</button>` : ""}
+        <div>${c.din !== undefined ? `<button class="ed-bt ${edAbertos.has(c.id) ? "on" : ""}">✏️ Editar este corte</button>` : ""}<button class="ed-bt so-este">${
+          c.pronto ? "⬆ Postar este" : exportandoUm.has(c.id) ? "⏳ Exportando…" : "⬆ Exportar só este"}</button></div>
       </div></div>`);
+    if (focoPostar === c.id && aba === "cortes") card.classList.add("foco");
+    const se = card.querySelector(".so-este");
+    se.disabled = !c.pronto && exportandoUm.has(c.id);
+    se.onclick = () => {
+      if (c.pronto) return irPostar(c.id);
+      exportandoUm.add(c.id); focoPostar = c.id; pinta.sig = null; pinta();
+      manda({ tipo: "exportar", ids: [c.id] }, "Exportando só este corte ✓ (quando ficar pronto, o botão vira “Postar este”)");
+    };
     if (c.din !== undefined && edAbertos.has(c.id)) card.querySelector(".cresce").append(painelEdicao(c));
-    const eb = card.querySelector(".ed-bt");
+    const eb = card.querySelector(".ed-bt:not(.so-este)");
     if (eb) eb.onclick = () => { edAbertos.has(c.id) ? edAbertos.delete(c.id) : edAbertos.add(c.id); pinta(); };
     card.querySelector(".capa").onclick = () => abrePrevia(c, false);
     card.querySelector(".marca-bt").onclick = () => { c.sel = !c.sel; pinta(); manda({ tipo: "marcar", clipe: c.id, sel: c.sel }, c.sel ? "Marcado ✓" : "Desmarcado"); };
@@ -688,6 +743,7 @@ function pintaCortes(t, a) {
 function pintaPostar(t, a) {
   const pa = progressoAtual(); if (pa && pa.fase !== "analise") t.append(cartaoProgresso());
   const cl = ((a && a.clipes) || []).filter((c) => c.pronto);
+  if (focoPostar) cl.sort((x, y) => (y.id === focoPostar) - (x.id === focoPostar));   // o que acabou de exportar vem primeiro
   if (a && a.pode_postar === false) t.append(nota("A postagem automática não está ligada neste PC."));
   if (!cl.length) { t.append(vazio("📤", "Nada exportado ainda", "Marque os cortes na aba Cortes e toque em Exportar. Quando ficarem prontos, aparecem aqui.")); return; }
   const redes = Object.keys(listas().redes || REDE_NOME);
@@ -701,6 +757,7 @@ function pintaPostar(t, a) {
       <div class="redes">${redes.map((r) => `<button class="chip ${salvas.includes(r) ? "on" : ""}" data-r="${r}">${esc((listas().redes || {})[r] || REDE_NOME[r] || r)}</button>`).join("")}</div>
       ${postado ? `<div style="margin-top:10px"><span class="pill ${postado.startsWith("postado") || postado.startsWith("agendado") ? "ok" : "alerta"}">${esc(postado)}</span></div>` : ""}
       <div class="acoes"><button class="bt ac">${postado.startsWith("postado") ? "Postar de novo" : "Postar agora"}</button></div></div>`);
+    if (c.id === focoPostar) card.classList.add("foco");
     card.querySelector(".capa").onclick = () => abrePrevia(c, true);
     const [tit, tags] = card.querySelectorAll("textarea");
     [tit, tags].forEach((x) => (x.onblur = () => setTimeout(pinta, 50)));
@@ -723,7 +780,13 @@ function pintaPostar(t, a) {
 // ---------- menu
 $("#btMenu").onclick = () => {
   const f = el(`<div class="folha"><div><h3>E2 Cortes</h3><div class="peq" style="margin-bottom:14px">Os PCs ligados a este celular. O PC precisa estar ligado com o E2 CUT aberto.</div><div class="lista" id="fPcs"></div>
+    <div class="chave" style="margin-top:6px"><span>Tema escuro</span><button class="sw ${document.documentElement.classList.contains("escuro") ? "on" : ""}" id="fTema" aria-label="Tema escuro"></button></div>
     <div class="acoes"><button class="bt fantasma" id="fNovo">Ligar outro PC</button></div><div class="acoes"><button class="bt fantasma" id="fFecha">Fechar</button></div></div></div>`);
+  f.querySelector("#fTema").onclick = (e) => {
+    const esc_ = document.documentElement.classList.toggle("escuro"); e.currentTarget.classList.toggle("on", esc_);
+    localStorage.setItem("cortes_tema", esc_ ? "escuro" : "claro");
+    document.querySelector("meta[name=theme-color]").content = esc_ ? "#08080a" : "#f4f5f9";
+  };
   const ls = f.querySelector("#fPcs");
   PCS.forEach((p) => {
     const b = el(`<div class="item ${p.pc === PC ? "on" : ""}"><span class="ponto ${p.ligado ? "ok" : "ruim"}"></span><div class="cresce"><div class="nome">${esc(p.nome)}</div><div class="peq">${p.ligado ? "ligado agora" : p.visto ? "visto " + quando(p.visto) : "ainda não respondeu"}</div></div><button class="bt perigo peq">Esquecer</button></div>`);
@@ -742,6 +805,15 @@ $("#btMenu").onclick = () => {
 document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => {
   aba = b.dataset.aba; document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x === b)); window.scrollTo(0, 0); pinta();
 }));
+
+// ---------- ⌨️ teclado aberto: esconde a barra de baixo e o "Exportar" flutuante (no iPhone eles subiam junto com o teclado e cobriam o campo)
+const ehCampo = (e) => e && (e.tagName === "TEXTAREA" || (e.tagName === "INPUT" && !/^(range|checkbox|radio|button)$/.test(e.type)));
+document.addEventListener("focusin", (e) => { if (ehCampo(e.target)) document.body.classList.add("digitando"); });
+document.addEventListener("focusout", () => setTimeout(() => { if (!ehCampo(document.activeElement)) document.body.classList.remove("digitando"); }, 120));
+// (reforço: no iPhone a área visível encolhe quando o teclado abre)
+if (window.visualViewport) visualViewport.addEventListener("resize", () => {
+  document.body.classList.toggle("digitando", visualViewport.height < innerHeight * 0.78 || ehCampo(document.activeElement));
+});
 
 // ---------- início: a chave vem do link do e-mail (#k=…) ou do Painel E2 (mesmo site, mesma chave)
 (async function () {
@@ -782,6 +854,7 @@ function demo(acao, x) {
     setTimeout(() => {
       if (c.tipo === "config") Object.assign(a.cfg, c, { extras: Object.assign(a.cfg.extras, c.extras || {}) });
       if (c.tipo === "marcar") { const k = a.clipes.find((y) => y.id === c.clipe); if (k && c.liga) Object.entries(c.liga).forEach(([n, v]) => (k[{ leg: "leg", gancho: "gancho_on", din: "din" }[n]] = v)); if (k && typeof c.gancho_txt === "string") k.gancho = c.gancho_txt; }
+      if (c.tipo === "exportar") setTimeout(() => (c.ids || []).forEach((i) => { const k = a.clipes.find((y) => y.id === i); if (k) { k.pronto = true; k.estado = null; } }), 5000);
       if (c.tipo === "analisar") { a.ocupado = true; a.ultimos.progresso = [0, { p: 35, txt: "ouvindo as reações…", fase: "analise" }]; setTimeout(() => (a.ocupado = false), 6000); }
       D.est.resultados.push({ id, tipo: c.tipo, ok: true });
     }, 600);
