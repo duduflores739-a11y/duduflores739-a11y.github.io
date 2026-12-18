@@ -134,6 +134,12 @@
   .bordas button { border: 1px solid var(--linha2); background: var(--s2); color: #d4d4da; border-radius: 9px; padding: 6px 9px; font-size: 12.5px; font-weight: 600; }
   .bordas button:active { background: var(--s3); }
   .bordas span { font-size: 11.5px; color: var(--fraco); align-self: center; margin-right: 2px; }
+  .ed-bt { margin-top: 9px; border: 1px solid var(--linha2); background: var(--s2); color: #d4d4da; border-radius: 9px; padding: 7px 11px; font-size: 13px; font-weight: 650; }
+  .ed-bt.on { border-color: var(--ac); color: var(--ac2); }
+  .ed-painel { margin-top: 10px; padding-top: 4px; border-top: 1px solid var(--linha); }
+  .ed-painel .chave { font-size: 13.5px; padding: 8px 0; }
+  .ed-painel .chave small { color: var(--fraco); font-weight: 400; }
+  .ed-painel input.campo { font-size: 15px; padding: 9px 11px; }
   .flutua { position: fixed; left: 16px; right: 16px; bottom: calc(var(--baixo) + 88px); z-index: 5; max-width: 520px; margin: 0 auto; }
   textarea.campo, input.campo { width: 100%; background: var(--s2); border: 1px solid var(--linha2); border-radius: 12px; color: var(--txt); padding: 11px 12px; font-size: 16px; outline: 0; resize: vertical; }
   textarea.campo:focus, input.campo:focus { border-color: var(--ac); }
@@ -337,7 +343,7 @@ const esperando = (tipo) => Object.values(pend).some((p) => p.tipo === tipo);
 // ---------- desenha
 function pinta() {
   // só redesenha quando algo mudou (redesenhar no meio de um toque pode engolir o toque)
-  const sig = JSON.stringify([aba, PC, E && E.estado, E && E.ligado, Object.keys(pend), cfgLocal, Object.keys(imgs).length, pintaAchar.abreLista]);
+  const sig = JSON.stringify([aba, PC, E && E.estado, E && E.ligado, Object.keys(pend), cfgLocal, Object.keys(imgs).length, pintaAchar.abreLista, [...edAbertos]]);
   if (sig === pinta.sig) return;
   pinta.sig = sig;
   const a = atual(), pc = PCS.find((p) => p.pc === PC) || {};
@@ -400,7 +406,7 @@ function abrePrevia(c, final) {
     msg(final ? "Do jeito que vai sair, com legenda e gancho." : cru ? "Sem a webcam: marque no PC onde ela aparece na gravação." : "No formato do corte, com a sua webcam e o gancho. A legenda entra quando exportar.");
     const v = f.querySelector("video"); if (url) v.src = url; v.classList.remove("esconde"); v.play().catch(() => {});
   };
-  const marca = `${c.id}|${c.ini}|${c.fim}|${final ? 1 : 0}|${c.arquivo || ""}|${c.titulo || ""}|${c.gancho || ""}|${JSON.stringify((atual() || {}).cfg || {})}`;   // mesmo corte, mesmas bordas: já tem aqui, abre na hora
+  const marca = `${c.id}|${c.ini}|${c.fim}|${final ? 1 : 0}|${c.arquivo || ""}|${c.titulo || ""}|${c.gancho || ""}|${c.din ? 1 : 0}${c.gancho_on === false ? "|sg" : ""}|${JSON.stringify((atual() || {}).cfg || {})}`;   // mesmo corte, mesmas bordas: já tem aqui, abre na hora
   if (prevCache[marca]) return mostra(prevCache[marca]);
   // 🚀 caminho direto: assiste do próprio PC (pelo túnel), em pedaços — começa em segundos. Não respondeu? Vai pelo caminho antigo.
   const T = est().tunel;
@@ -608,6 +614,37 @@ function muda(parte) {
 }
 
 // ---------- ✂ Cortes
+const edAbertos = new Set();   // ✏️ cortes com o painel de edição aberto
+function seloDin(c) {   // 🎬 quantos momentos fortes o Dinâmico vai usar neste corte
+  if (c.din === undefined || !c.din) return "";
+  if (c.din_n == null) return `<span class="pill">🎬 Dinâmico</span>`;
+  return c.din_n ? `<span class="pill ac">🎬 ${c.din_n} momento${c.din_n > 1 ? "s" : ""} forte${c.din_n > 1 ? "s" : ""}</span>`
+    : `<span class="pill">🎬 sem momento forte</span>`;
+}
+function painelEdicao(c) {
+  const d = el(`<div class="ed-painel">
+      <div class="chave"><span>Legenda da fala</span><button class="sw ${c.leg ? "on" : ""}" data-l="leg" aria-label="Legenda"></button></div>
+      <div class="chave"><span>Gancho no começo</span><button class="sw ${c.gancho_on ? "on" : ""}" data-l="gancho" aria-label="Gancho"></button></div>
+      <div class="chave"><span>🎬 Dinâmico${c.din_n === 0 ? " <small>(sem momento forte aqui)</small>" : ""}</span><button class="sw ${c.din ? "on" : ""}" data-l="din" aria-label="Dinâmico"></button></div>
+      <div class="rotulo">Texto do gancho</div>
+      <input class="campo" data-manter="1" maxlength="80" placeholder="${esc(c.titulo || "Ex.: OLHA ISSO")}" value="${esc(c.gancho || "")}">
+      <div class="bordas"><span>Início</span><button data-b="-1,0">−1</button><button data-b="1,0">+1</button><span style="margin-left:6px">Fim</span><button data-b="0,-1">−1</button><button data-b="0,1">+1</button></div>
+      <div class="peq" style="margin-top:8px">A legenda só aparece no vídeo exportado. O resto já aparece na prévia.</div>
+    </div>`);
+  d.querySelectorAll("[data-l]").forEach((b) => (b.onclick = () => {
+    const k = b.dataset.l, campo = { leg: "leg", gancho: "gancho_on", din: "din" }[k], on = !c[campo];
+    c[campo] = on; pinta.sig = null; pinta();
+    manda({ tipo: "marcar", clipe: c.id, sel: !!c.sel, liga: { [k]: on } }, on ? "Ligado neste corte ✓" : "Desligado neste corte ✓");
+  }));
+  const inp = d.querySelector("input");
+  inp.onkeydown = (e) => { if (e.key === "Enter") inp.blur(); };
+  inp.onblur = () => {
+    const v = inp.value.replace(/\s+/g, " ").trim();
+    if (v !== (c.gancho || "")) { c.gancho = v; manda({ tipo: "marcar", clipe: c.id, sel: !!c.sel, gancho_txt: v }, "Gancho salvo ✓"); }
+    setTimeout(pinta, 50);
+  };
+  return d;
+}
 function pintaCortes(t, a) {
   const pr = cartaoProgresso(); if (pr) t.append(pr);
   const cl = (a && a.clipes) || [];
@@ -624,9 +661,13 @@ function pintaCortes(t, a) {
         <div style="display:flex;gap:10px;align-items:flex-start"><div class="tit cresce">${esc(c.titulo || (c.manual ? "Corte na mão" : "gerando título…"))}</div>
           <button class="marca-bt ${c.sel ? "on" : ""}" aria-label="Marcar">${IC.check}</button></div>
         <div class="tempo">${mmss(c.ini)} – ${mmss(c.fim)}${c.manual ? " · na mão" : ""}</div>
-        <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${estado}</div>
+        <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${estado}${seloDin(c)}</div>
         <div class="bordas"><span>Início</span><button data-b="-5,0">−5</button><button data-b="5,0">+5</button><span style="margin-left:6px">Fim</span><button data-b="0,-5">−5</button><button data-b="0,5">+5</button></div>
+        ${c.din !== undefined ? `<button class="ed-bt ${edAbertos.has(c.id) ? "on" : ""}">✏️ Editar este corte</button>` : ""}
       </div></div>`);
+    if (c.din !== undefined && edAbertos.has(c.id)) card.querySelector(".cresce").append(painelEdicao(c));
+    const eb = card.querySelector(".ed-bt");
+    if (eb) eb.onclick = () => { edAbertos.has(c.id) ? edAbertos.delete(c.id) : edAbertos.add(c.id); pinta(); };
     card.querySelector(".capa").onclick = () => abrePrevia(c, false);
     card.querySelector(".marca-bt").onclick = () => { c.sel = !c.sel; pinta(); manda({ tipo: "marcar", clipe: c.id, sel: c.sel }, c.sel ? "Marcado ✓" : "Desmarcado"); };
     card.querySelectorAll("[data-b]").forEach((b) => (b.onclick = () => {
@@ -729,9 +770,9 @@ function demo(acao, x) {
       atual: { video: "C:\\Videos\\GTA 2026-12-13 21-04.mp4", nome: "GTA 2026-12-13 21-04", duracao: 5820, ocupado: false, pode_postar: true, cam: { usa: true, ok: true },
         cfg: { formato: "cam", estilo: "amarelo", gancho_tipo: "pop", gancho_tema: "rosa", extras: { legendas: true, gancho: true, zoom: false, capa: true }, modo: "auto", n: 10, dur: 65, perfil: "gta" },
         ultimos: {}, clipes: [
-          { id: 1, ini: 312, fim: 377, nota: 8.7, titulo: "A polícia NÃO esperava essa fuga 😳", hashtags: "#gta #gta5 #fuga", sel: true, pronto: true, estado: null },
-          { id: 2, ini: 1480, fim: 1545, nota: 7.9, titulo: "Errei o pulo e deu CERTO", hashtags: "#gta #fail", sel: true, pronto: false, estado: null },
-          { id: 3, ini: 3022, fim: 3087, nota: 6.4, titulo: "", sel: false, pronto: false, estado: ["gerando título…", "amarelo"] }] } },
+          { id: 1, ini: 312, fim: 377, nota: 8.7, titulo: "A polícia NÃO esperava essa fuga 😳", hashtags: "#gta #gta5 #fuga", sel: true, pronto: true, estado: null, leg: true, gancho_on: true, din: true, din_n: 3, gancho: "" },
+          { id: 2, ini: 1480, fim: 1545, nota: 7.9, titulo: "Errei o pulo e deu CERTO", hashtags: "#gta #fail", sel: true, pronto: false, estado: null, leg: true, gancho_on: true, din: true, din_n: 0, gancho: "OLHA ISSO" },
+          { id: 3, ini: 3022, fim: 3087, nota: 6.4, titulo: "", sel: false, pronto: false, estado: ["gerando título…", "amarelo"], leg: true, gancho_on: false, din: false, din_n: 1, gancho: "" }] } },
   });
   if (acao === "cortes_pcs") return { ok: true, pcs: D.pcs };
   if (acao === "cortes_estado") return { ok: true, estado: D.est, ligado: true, visto: Date.now() - 3000, esperando: 0 };
@@ -740,6 +781,7 @@ function demo(acao, x) {
     const id = "d" + Math.random().toString(16).slice(2, 8), c = x.cmd, a = D.est.atual;
     setTimeout(() => {
       if (c.tipo === "config") Object.assign(a.cfg, c, { extras: Object.assign(a.cfg.extras, c.extras || {}) });
+      if (c.tipo === "marcar") { const k = a.clipes.find((y) => y.id === c.clipe); if (k && c.liga) Object.entries(c.liga).forEach(([n, v]) => (k[{ leg: "leg", gancho: "gancho_on", din: "din" }[n]] = v)); if (k && typeof c.gancho_txt === "string") k.gancho = c.gancho_txt; }
       if (c.tipo === "analisar") { a.ocupado = true; a.ultimos.progresso = [0, { p: 35, txt: "ouvindo as reações…", fase: "analise" }]; setTimeout(() => (a.ocupado = false), 6000); }
       D.est.resultados.push({ id, tipo: c.tipo, ok: true });
     }, 600);
