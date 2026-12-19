@@ -170,6 +170,17 @@
   .esconde { display: none !important; }
   .so-este { margin-left: 6px; }
   .card.foco { border-color: var(--ac); box-shadow: 0 0 0 2px rgba(249,115,22,.25); }
+  /* 🖼 escolher a capa (quadros do próprio corte) */
+  .capas { display: flex; gap: 7px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .capas::-webkit-scrollbar { display: none; }
+  .capas .op { flex: none; width: 56px; height: 99px; border-radius: 9px; background: var(--s3) center/cover; border: 2px solid transparent; position: relative; padding: 0; }
+  .capas .op.on { border-color: var(--ac); box-shadow: 0 0 0 2px rgba(249,115,22,.25); }
+  .capas .op span { position: absolute; left: 3px; bottom: 3px; font-size: 9.5px; font-weight: 700; padding: 1px 4px; border-radius: 5px; background: rgba(0,0,0,.65); color: #fff; }
+  .capas .op.auto { display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--sub); border: 1.5px dashed var(--linha2); line-height: 1.25; text-align: center; }
+  .capas .op.auto.on { border: 2px solid var(--ac); color: var(--ac2); }
+  .capas .op.carrega { background-image: linear-gradient(110deg, var(--s3) 30%, var(--s2) 50%, var(--s3) 70%); background-size: 200% 100%; animation: brilho 1.2s linear infinite; }
+  @keyframes brilho { to { background-position: -200% 0; } }
+  .pv-capa { width: 100%; margin-top: 10px; }
 
   /* ☀️ tema claro (12/18) — igual aos apps do PC. O escuro antigo continua no menu (html.escuro). */
   html:not(.escuro) {
@@ -361,7 +372,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) esta
 
 async function buscaImgs() {
   const cl = (atual() || {}).clipes || [];
-  const falta = cl.map((c) => c.img).concat((est().gravacoes || []).map((g) => g.img)).filter((k) => k && !imgs[k] && !pedindoImg.has(k)).slice(0, 20);
+  const falta = cl.map((c) => c.img).concat(...cl.filter((c) => c.pronto).map((c) => (c.capas || []).map((o) => o.k)),(est().gravacoes || []).map((g) => g.img)).filter((k) => k && !imgs[k] && !pedindoImg.has(k)).slice(0, 20);
   if (!falta.length) return;
   falta.forEach((k) => pedindoImg.add(k));
   try {
@@ -426,15 +437,21 @@ function cartaoProgresso() {
 
 // ---------- ▶ prévia em vídeo: toca na capinha → o PC monta uma versão leve do corte e manda (fica guardada aqui enquanto o app está aberto)
 const prevCache = {};
-function abrePrevia(c, final) {
-  const f = el(`<div class="folha"><div><h3>${esc(c.titulo || "Prévia do corte")}</h3>
+function abrePrevia(c, final, modoCapa) {
+  const f = el(`<div class="folha"><div><h3>${esc(modoCapa ? "Escolha a capa" : c.titulo || "Prévia do corte")}</h3>
     <div class="peq" id="pvMsg">O PC está montando a prévia no formato do corte, com a sua webcam… (de 1 a 2 minutos)</div><div class="barra pv-barra"><i></i></div>
     <video id="pvVideo" class="pv-video esconde" controls playsinline preload="auto"></video>
-    <div class="acoes"><button class="bt fantasma">Fechar</button></div></div></div>`);
+    ${modoCapa ? `<button class="bt ac pv-capa esconde">📍 Usar este momento como capa</button>` : ""}
+    <div class="acoes"><button class="bt fantasma pv-fecha">Fechar</button></div></div></div>`);
   let aberta = true;
   const fecha = () => { aberta = false; const v = f.querySelector("video"); v.pause(); f.remove(); };
   const msg = (t) => { if (aberta) f.querySelector("#pvMsg").textContent = t; };
-  f.querySelector(".bt").onclick = fecha;
+  f.querySelector(".pv-fecha").onclick = fecha;
+  if (modoCapa) {   // 🖼 pausa no quadro que quer e toca no botão: esse quadro vira a capa do post
+    const bc = f.querySelector(".pv-capa"), v = f.querySelector("video");
+    bc.onclick = () => { const t = Math.round(v.currentTime * 10) / 10; fecha(); escolheCapa(c, t); };
+    v.addEventListener("loadedmetadata", () => { const t = capaDe(c); if (t !== null && t < v.duration) v.currentTime = t; v.pause(); bc.classList.remove("esconde"); });
+  }
   f.onclick = (e) => { if (e.target === f) fecha(); };
   document.body.append(f);
   if (E && E.ligado === false) msg("O PC está desligado ou o E2 CUT está fechado: a prévia sai quando ele abrir.");
@@ -442,7 +459,7 @@ function abrePrevia(c, final) {
   const mostra = (url) => {
     if (!aberta) return;
     const b = f.querySelector(".pv-barra"); if (b) b.remove();
-    msg(final ? "Do jeito que vai sair, com legenda e gancho." : cru ? "Sem a webcam: marque no PC onde ela aparece na gravação." : "No formato do corte, com a sua webcam e o gancho. A legenda entra quando exportar.");
+    msg(modoCapa ? "Arraste até o momento que quer de capa e toque no botão." : final ? "Do jeito que vai sair, com legenda e gancho." : cru ? "Sem a webcam: marque no PC onde ela aparece na gravação." : "No formato do corte, com a sua webcam e o gancho. A legenda entra quando exportar.");
     const v = f.querySelector("video"); if (url) v.src = url; v.classList.remove("esconde"); v.play().catch(() => {});
   };
   const marca = `${c.id}|${c.ini}|${c.fim}|${final ? 1 : 0}|${c.arquivo || ""}|${c.titulo || ""}|${c.gancho || ""}|${c.din ? 1 : 0}${c.gancho_on === false ? "|sg" : ""}|${JSON.stringify((atual() || {}).cfg || {})}`;   // mesmo corte, mesmas bordas: já tem aqui, abre na hora
@@ -464,7 +481,7 @@ function abrePrevia(c, final) {
       try { await carregaHls(); } catch (e) { tunelRuim = T.url; return pedeAntigo(); }
       if (!aberta) return;
       const h = new Hls({ startPosition: 0 }); h.loadSource(url); h.attachMedia(v);
-      f.querySelector(".bt").addEventListener("click", () => h.destroy());
+      f.querySelector(".pv-fecha").addEventListener("click", () => h.destroy());
       mostra(null);
     }).catch(() => { clearTimeout(to); tunelRuim = T.url; if (aberta) { msg("Indo pelo caminho de antes…"); pedeAntigo(); } });
     return;
@@ -656,6 +673,13 @@ function muda(parte) {
 const edAbertos = new Set();   // ✏️ cortes com o painel de edição aberto
 const exportandoUm = new Set();   // ⬆ cortes mandados pelo "Exportar só este" (até ficarem prontos)
 let focoPostar = null;            // o corte que a pessoa quer postar agora (vai primeiro, destacado, na aba Postar)
+const capaLocal = {};   // 🖼 capa que acabou de tocar (até o PC confirmar): id -> segundo (null = automática)
+const capaDe = (c) => (c.id in capaLocal ? capaLocal[c.id] : typeof c.capa_t === "number" ? c.capa_t : null);
+function escolheCapa(c, t) {
+  capaLocal[c.id] = t; pinta.sig = null; pinta();
+  setTimeout(() => { delete capaLocal[c.id]; }, 20000);
+  manda({ tipo: "marcar", clipe: c.id, sel: !!c.sel, capa_t: t }, t === null ? "Capa automática" : "Capa escolhida ✓");
+}
 const histTit = {}, pedindoTit = new Set(), titLocal = {};   // ✨ títulos anteriores de cada corte / pedindo outro agora
 function irPostar(id) {
   focoPostar = id; aba = "postar";
@@ -750,17 +774,31 @@ function pintaPostar(t, a) {
   const redes = Object.keys(listas().redes || REDE_NOME);
   const salvas = JSON.parse(localStorage.getItem("cortes_redes") || '["instagram","tiktok","youtube"]');
   cl.forEach((c) => {
-    const img = imgs[c.img], postado = String(c.postado || "");
+    const postado = String(c.postado || "");
+    const ct = capaDe(c), capas = c.capas || [];
+    const capaSel = ct === null ? null : capas.reduce((m, o) => (!m || Math.abs(o.t - ct) < Math.abs(m.t - ct) ? o : m), null);
+    const img = (capaSel && imgs[capaSel.k]) || imgs[c.img];
+    const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+    const htmlCapas = capas.length || DEMO ? `<div class="rotulo" style="display:flex;justify-content:space-between;align-items:center">Capa
+        <button class="ed-bt capa-vid" style="margin:0;padding:4px 9px;text-transform:none;letter-spacing:0">▶ Escolher no vídeo</button></div>
+      <div class="capas"><button class="op auto ${ct === null ? "on" : ""}" data-t="">Auto-<br>mática</button>${capas.map((o) =>
+        `<button class="op ${imgs[o.k] ? "" : "carrega"} ${capaSel && capaSel.k === o.k ? "on" : ""}" data-t="${o.t}" style="${imgs[o.k] ? `background-image:url(${imgs[o.k]})` : ""}"><span>${mmss(o.t)}</span></button>`).join("")}</div>` : "";
     const card = el(`<div class="card">
       <div style="display:flex;gap:12px"><div class="capa toca" style="width:64px;height:113px;${img ? `background-image:url(${img})` : ""}"><span class="dur">${Math.round(c.dur_final || c.fim - c.ini)} s</span></div>
         <div class="cresce"><div class="rotulo" style="margin-top:0;display:flex;justify-content:space-between;align-items:center">Título
           <span>${(histTit[c.id] || []).length ? `<button class="ed-bt volta-tit" style="margin:0 6px 0 0;padding:4px 9px;text-transform:none;letter-spacing:0">↩</button>` : ""}<button class="ed-bt outro-tit" style="margin:0;padding:4px 9px;text-transform:none;letter-spacing:0">${pedindoTit.has(c.id) || (c.estado && /título/.test(c.estado[0])) ? "✨ escrevendo…" : "✨ Outro título"}</button></span></div><textarea class="campo" rows="3" data-manter="1" maxlength="300">${esc(titLocal[c.id] ? titLocal[c.id][0] : c.titulo || "")}</textarea></div></div>
       <div class="rotulo">Hashtags</div><textarea class="campo" rows="2" data-manter="1" maxlength="600">${esc(titLocal[c.id] ? titLocal[c.id][1] : c.hashtags || "")}</textarea>
+      ${htmlCapas}
       <div class="redes">${redes.map((r) => `<button class="chip ${salvas.includes(r) ? "on" : ""}" data-r="${r}">${esc((listas().redes || {})[r] || REDE_NOME[r] || r)}</button>`).join("")}</div>
       ${postado ? `<div style="margin-top:10px"><span class="pill ${postado.startsWith("postado") || postado.startsWith("agendado") ? "ok" : "alerta"}">${esc(postado)}</span></div>` : ""}
       <div class="acoes"><button class="bt ac">${postado.startsWith("postado") ? "Postar de novo" : "Postar agora"}</button></div></div>`);
     if (c.id === focoPostar) card.classList.add("foco");
     card.querySelector(".capa").onclick = () => abrePrevia(c, true);
+    // 🖼 capa: um quadro do próprio corte (ou o momento exato, escolhido no vídeo)
+    card.querySelectorAll(".capas .op").forEach((b) => (b.onclick = () => escolheCapa(c, b.dataset.t === "" ? null : +b.dataset.t)));
+    const cv = card.querySelector(".capa-vid"); if (cv) cv.onclick = () => abrePrevia(c, true, true);
+    const fc = card.querySelector(".capas .op.on");
+    if (fc && fc.dataset.t !== "") requestAnimationFrame(() => { const p = fc.parentElement, a = p.getBoundingClientRect(), b = fc.getBoundingClientRect(); p.scrollLeft += b.left - a.left - (a.width - b.width) / 2; });
     const [tit, tags] = card.querySelectorAll("textarea");
     // ✨ a IA do PC escreve outro título + hashtags (o anterior fica guardado aqui: ↩ volta pra ele)
     const ot = card.querySelector(".outro-tit");
@@ -897,18 +935,29 @@ function demo(acao, x) {
       atual: { video: "C:\\Videos\\GTA 2026-12-13 21-04.mp4", nome: "GTA 2026-12-13 21-04", duracao: 5820, ocupado: false, pode_postar: true, cam: { usa: true, ok: true },
         cfg: { formato: "cam", estilo: "amarelo", gancho_tipo: "pop", gancho_tema: "rosa", extras: { legendas: true, gancho: true, zoom: false, capa: true }, modo: "auto", n: 10, dur: 65, perfil: "gta" },
         ultimos: {}, clipes: [
-          { id: 1, ini: 312, fim: 377, nota: 8.7, titulo: "A polícia NÃO esperava essa fuga 😳", hashtags: "#gta #gta5 #fuga", sel: true, pronto: true, estado: null, leg: true, gancho_on: true, din: true, din_n: 3, gancho: "" },
+          { id: 1, ini: 312, fim: 377, nota: 8.7, titulo: "A polícia NÃO esperava essa fuga 😳", hashtags: "#gta #gta5 #fuga", sel: true, pronto: true, estado: null, leg: true, gancho_on: true, din: true, din_n: 3, gancho: "", dur_final: 65,
+            capas: [4.1, 12.2, 20.3, 28.4, 36.6, 44.7, 52.8, 60.9].map((t) => ({ k: "dcap_" + Math.round(t * 100), t })) },
           { id: 2, ini: 1480, fim: 1545, nota: 7.9, titulo: "Errei o pulo e deu CERTO", hashtags: "#gta #fail", sel: true, pronto: false, estado: null, leg: true, gancho_on: true, din: true, din_n: 0, gancho: "OLHA ISSO" },
           { id: 3, ini: 3022, fim: 3087, nota: 6.4, titulo: "", sel: false, pronto: false, estado: ["gerando título…", "amarelo"], leg: true, gancho_on: false, din: false, din_n: 1, gancho: "" }] } },
   });
   if (acao === "cortes_pcs") return { ok: true, pcs: D.pcs };
   if (acao === "cortes_estado") return { ok: true, estado: D.est, ligado: true, visto: Date.now() - 3000, esperando: 0 };
-  if (acao === "cortes_img") return { ok: true, imgs: {} };
+  if (acao === "cortes_img") {   // 🖼 quadros de mentira pras opções de capa
+    const o = {};
+    (x.chaves || []).filter((k) => k.startsWith("dcap")).forEach((k, i) => {
+      const cv = document.createElement("canvas"); cv.width = 108; cv.height = 192; const g = cv.getContext("2d"), h = (+k.split("_")[1] * 7) % 360;
+      const gr = g.createLinearGradient(0, 0, 0, 192); gr.addColorStop(0, `hsl(${h},70%,55%)`); gr.addColorStop(1, `hsl(${h + 40},60%,25%)`);
+      g.fillStyle = gr; g.fillRect(0, 0, 108, 192); g.fillStyle = "#fff"; g.font = "bold 20px sans-serif"; g.fillText("🎮", 40, 100);
+      o[k] = cv.toDataURL("image/jpeg", 0.8).split(",")[1];
+    });
+    return { ok: true, imgs: o };
+  }
   if (acao === "cortes_cmd") {
     const id = "d" + Math.random().toString(16).slice(2, 8), c = x.cmd, a = D.est.atual;
     setTimeout(() => {
       if (c.tipo === "config") Object.assign(a.cfg, c, { extras: Object.assign(a.cfg.extras, c.extras || {}) });
       if (c.tipo === "marcar") { const k = a.clipes.find((y) => y.id === c.clipe); if (k && c.liga) Object.entries(c.liga).forEach(([n, v]) => (k[{ leg: "leg", gancho: "gancho_on", din: "din" }[n]] = v)); if (k && typeof c.gancho_txt === "string") k.gancho = c.gancho_txt; }
+      if (c.tipo === "marcar" && "capa_t" in c) { const k = a.clipes.find((y) => y.id === c.clipe); if (k) { k.capa_t = c.capa_t; k.capas = k.capas || []; if (c.capa_t !== null && !k.capas.some((o) => Math.abs(o.t - c.capa_t) < 0.05)) k.capas = k.capas.concat({ k: "dcap_" + Math.round(c.capa_t * 100), t: c.capa_t }).sort((p, q) => p.t - q.t); } }
       if (c.tipo === "marcar" && c.novo_titulo) setTimeout(() => { const k = a.clipes.find((y) => y.id === c.clipe); if (k) { k.titulo = ["Ninguém esperava ESSA fuga 🚔", "Fugi da polícia do jeito mais burro 😂", "Essa fuga foi CINEMA 🎬"][Math.floor(Math.random() * 3)]; k.hashtags = "#gta6 #gta #fuga #gameplay"; } }, 3000);
       if (c.tipo === "exportar") setTimeout(() => (c.ids || []).forEach((i) => { const k = a.clipes.find((y) => y.id === i); if (k) { k.pronto = true; k.estado = null; } }), 5000);
       if (c.tipo === "analisar") { a.ocupado = true; a.ultimos.progresso = [0, { p: 35, txt: "ouvindo as reações…", fase: "analise" }]; setTimeout(() => (a.ocupado = false), 6000); }
