@@ -149,6 +149,12 @@
            background: rgba(31,31,38,.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--linha2); color: var(--txt);
            padding: 11px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; max-width: 92vw; display: flex; gap: 8px; align-items: center; pointer-events: none; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
   #aviso.on { opacity: 1; transform: translate(-50%, 0); }
+  .clacard { border: 2px solid; border-radius: 16px; overflow: hidden; padding: 0 12px 12px; margin-bottom: 10px; }
+  .clacapa { height: 86px; margin: 0 -12px 8px; background: #000 center/cover; }
+  .clacard .pessoa { padding-top: 12px; }
+  .clacapa + .pessoa { padding-top: 0; margin-top: -34px; }
+  .clafoto { width: 58px; height: 58px; border-radius: 50%; border: 3px solid; background: #222 center/cover; flex: none; }
+  select.motivo { width: 100%; margin-top: 6px; background: var(--s2); border: 1px solid var(--linha2); border-radius: 12px; padding: 11px; color: var(--txt); font: inherit; font-size: 15px; }
   .esq { animation: sk 1.2s ease-in-out infinite; background: var(--s1); border-radius: var(--r); height: 132px; margin-bottom: 10px; border: 1px solid var(--linha); }
   @keyframes sk { 50% { opacity: .5; } }
   .gira { animation: g .9s linear infinite; } @keyframes g { to { transform: rotate(360deg); } }
@@ -185,6 +191,7 @@
     <button data-aba="clientes"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M21.5 20c0-2.7-1.5-4.6-3.8-5.5"/></svg>Clientes</button>
     <button data-aba="testes"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6.2L4.6 18.4A1.7 1.7 0 0 0 6.1 21h11.8a1.7 1.7 0 0 0 1.5-2.6L14 9.2V3"/><path d="M7.2 15h9.6"/></svg>Testes</button>
     <button data-aba="vendas"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16V5"/></svg>Vendas</button>
+    <button data-aba="cla"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>Clã<span class="bolha esconde" id="bolhaCla"></span></button>
   </nav>
 </div>
 <div id="aviso"></div>
@@ -195,6 +202,8 @@ const CORES = { E2ALERTS: "#a78bfa", E2STUDIO: "#f87171", E2CUT: "#34d399", E2CO
 const CURTO = { E2ALERTS: "ALERTS", E2STUDIO: "STUDIO", E2CUT: "CUT Editor", E2CORTES: "CUT Cortes", E2CUTCOMBO: "CUT completo", E2COMBO: "COMBO", E2PREMIUM: "Passe" };
 const AVS = ["#7c3aed", "#db2777", "#0891b2", "#059669", "#d97706", "#4f46e5", "#be123c", "#0d9488"];
 const DEMO = location.search.includes("demo");
+let CLA = null, CLA_ERRO = "";   // 🛡️ cartões do Clã E2 esperando aprovação
+const IMG_CLA = {};
 let K = "", D = null, aba = "pedidos", filtroCli = "todos", buscaCli = "", periodo = 30, atualizado = 0;
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -255,8 +264,9 @@ $("#btLink").onclick = async () => {
 async function carrega(silencioso) {
   const b = $("#btAtualiza"); b.firstElementChild.classList.add("gira");
   try {
-    const j = await chama("painel_dados");
+    const [j, c] = await Promise.all([chama("painel_dados"), chama("painel_cla_fila").catch(() => null)]);
     if (!j.ok) { aviso(j.erro || "Erro ao carregar", false); return; }
+    CLA = c && c.ok ? c.fila || [] : null; CLA_ERRO = c && !c.ok ? c.erro || "" : "";
     D = prepara(j); atualizado = Date.now(); desenha();
   } catch (e) { if (e.message !== "sessão" && !silencioso) aviso("Sem conexão. Tente de novo.", false); }
   finally { b.firstElementChild.classList.remove("gira"); }
@@ -281,19 +291,22 @@ function prepara(j) {
 }
 
 // ---------- telas
-const TIT = { pedidos: "Pedidos", clientes: "Clientes", testes: "Testes", vendas: "Vendas" };
+const TIT = { pedidos: "Pedidos", clientes: "Clientes", testes: "Testes", vendas: "Vendas", cla: "Clã E2" };
 function desenha() {
   const n = D.pendentes.length; const bo = $("#bolha"); bo.textContent = n; bo.classList.toggle("esconde", !n);
+  const nc = CLA ? CLA.length : 0, bc = $("#bolhaCla"); bc.textContent = nc; bc.classList.toggle("esconde", !nc);
   document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.aba === aba));
   $("#titulo").textContent = TIT[aba];
   const sub = {
     pedidos: n ? `${n} ${n === 1 ? "pedido aguardando" : "pedidos aguardando"}` : "Tudo em dia",
     clientes: `${D.clientes.filter((c) => c.status === "ativo").length} ativos · ${D.clientes.length} no total`,
     testes: `${D.testes.filter((t) => t.faltam > 0).length} testando agora`,
-    vendas: "Dados da Kiwify"
+    vendas: "Dados da Kiwify",
+    cla: CLA === null ? "Fila de cartões" : nc ? `${nc} ${nc === 1 ? "cartão esperando" : "cartões esperando"}` : "Nenhum cartão esperando"
   }[aba];
   $("#subt").textContent = sub + " · atualizado " + quando(atualizado);
-  const t = $("#tela"); t.innerHTML = { pedidos: telaPedidos, clientes: telaClientes, testes: telaTestes, vendas: telaVendas }[aba](); t.classList.remove("entra"); void t.offsetWidth; t.classList.add("entra");
+  const t = $("#tela"); t.innerHTML = { pedidos: telaPedidos, clientes: telaClientes, testes: telaTestes, vendas: telaVendas, cla: telaCla }[aba]();
+  if (aba === "cla") carregaImgsCla(); t.classList.remove("entra"); void t.offsetWidth; t.classList.add("entra");
 }
 document.querySelectorAll("nav button").forEach((b) => b.onclick = () => { aba = b.dataset.aba; desenha(); scrollTo({ top: 0 }); });
 $("#btAtualiza").onclick = () => carrega();
@@ -311,7 +324,7 @@ function telaPedidos() {
       <div class="meta">${pill(p.produto)}${p.pago ? `<span class="pill" style="color:var(--ok)">${IC.check.replace('class="ic"', 'class="ic" style="width:14px;height:14px"')}Pago na Kiwify</span>` : ""}</div>
       ${!p.teste && !p.pago ? `<div class="nota">${IC.alerta}<span>Nenhum pagamento da Kiwify com esse e-mail. Confira antes de aprovar.</span></div>` : ""}
       <div class="rotulo">${p.teste ? "Duração do teste" : "Validade"}</div>
-      <div class="seg">${vals.map((v) => `<button data-d="${v[0]}" class="${v[0] === pad ? "on" : ""}">${esc(v[1].replace(" dias", "d").replace("Vitalícia", "Vitalícia"))}</button>`).join("")}</div>
+      <div class="seg">${vals.map((v) => `<button data-d="${v[0]}" class="${v[0] === pad ? "on" : ""}">${esc(v[1].replace(" dias", "d").replace("Vitalícia", "Vitalícia"))}</button>`).join("")}${p.teste ? `<button data-d="0" data-pres="1" title="Dar de presente: licença normal, vitalícia">🎁 Vitalícia</button>` : ""}</div>
       <div class="acoes"><button class="bt perigo curto" data-ac="recusar" aria-label="Recusar">${IC.x}</button><button class="bt" data-ac="aprovar">${IC.check}${p.teste ? "Aprovar teste" : "Aprovar licença"}</button></div>
     </div>`;
   });
@@ -365,11 +378,47 @@ function telaTestes() {
     const pct = t.dias ? Math.max(0, Math.min(100, (1 - t.faltam / t.dias) * 100)) : 100;
     return `<div class="item"><div class="pessoa">${av(t.nome, t.email)}<div class="quem"><div class="nome">${esc(t.nome || t.email.split("@")[0])}</div><div class="peq">${esc(CURTO[t.produto] || t.produto)} · ${t.dias} dias · desde ${data(t.t)}</div></div><div class="dir">${st}</div></div>
       ${!t.comprou && t.faltam > 0 ? `<div class="barra"><i style="width:${pct}%;background:${t.faltam <= 2 ? "var(--alerta)" : "var(--ac)"}"></i></div>` : ""}
-      ${t.email && !t.comprou && t.faltam <= 2 ? `<div class="acoes"><button class="bt fantasma" data-mail="${esc(t.email)}" data-teste="${esc(t.produto)}">${IC.mail}Oferecer a compra</button></div>` : ""}</div>`;
+      ${!t.comprou ? `<div class="acoes">${t.email && t.faltam <= 2 ? `<button class="bt fantasma" data-mail="${esc(t.email)}" data-teste="${esc(t.produto)}">${IC.mail}Oferecer a compra</button>` : ""}<button class="bt fantasma" data-presente="${esc(t.id)}" data-n="${esc(t.nome || t.email)}" data-app="${esc(CURTO[t.produto] || t.produto)}">🎁 Dar vitalícia</button></div>` : ""}</div>`;
   };
   if (ativos.length) h += secao("Em andamento", ativos.length) + `<div class="lista">${ativos.map(item).join("")}</div>`;
   if (acabou.length) h += secao("Encerrados", acabou.length) + `<div class="lista">${acabou.map(item).join("")}</div>`;
   return h;
+}
+
+// ---------- 🛡️ Clã E2: cartões esperando aprovação
+const MOTIVOS_CLA = ["Foto inapropriada", "Frase inapropriada", "Link estranho ou que não é da pessoa", "Nome do canal errado", "Outro motivo"];
+function telaCla() {
+  if (CLA === null) return vazio("Não deu pra ler a fila do Clã", esc(CLA_ERRO || "Toque em atualizar pra tentar de novo."));
+  if (!CLA.length) return vazio("Nenhum cartão esperando", "Quando alguém mandar o cartão do Clã E2 pra aprovação, ele aparece aqui.");
+  return CLA.slice().sort((a, b) => (a.enviado || 0) - (b.enviado || 0)).map((c) => {
+    const cor = /^#[0-9a-f]{6}$/i.test((c.cores || {}).borda) ? c.cores.borda : "#7c3aff", fundo = /^#[0-9a-f]{6}$/i.test((c.cores || {}).fundo) ? c.cores.fundo : "#1c1030";
+    const links = (c.links || []).map((l) => `<div class="l2"><span>${esc(l.tipo)}</span><span class="mono" style="word-break:break-all">${esc(l.url)}</span></div>`).join("");
+    const jogos = (c.jogos || []).map((j) => j.nome).join(" · ");
+    return `<div class="card" data-pid="${esc(c.pid)}">
+      <div class="clacard" style="border-color:${cor};background:${fundo}">
+        ${c.capa ? `<div class="clacapa" data-img="${esc(c.capa)}"></div>` : ""}
+        <div class="pessoa"><div class="clafoto" data-img="${esc(c.foto)}" style="border-color:${cor}"></div><div class="quem"><div class="nome">${esc(c.nome)}</div><div class="peq">${esc(c.frase || "")}</div></div></div>
+      </div>
+      <div class="meta">${c.plat ? `<span class="pill">${esc(c.plat)}</span>` : ""}${c.mudou ? `<span class="pill" style="color:var(--alerta)">Mudou o cartão</span>` : `<span class="pill">Novo</span>`}</div>
+      ${c.cliente ? `<div class="l2"><span>Licença de</span><span>${esc(c.cliente)}</span></div>` : ""}
+      ${jogos ? `<div class="l2"><span>Jogos</span><span>${esc(jogos)}</span></div>` : ""}
+      ${links}
+      ${c.enviado ? `<div class="l2"><span>Enviado</span><span>${quando(c.enviado)}</span></div>` : ""}
+      <div class="rotulo">Se recusar, motivo</div>
+      <select class="motivo">${MOTIVOS_CLA.map((m) => `<option>${esc(m)}</option>`).join("")}</select>
+      <div class="acoes"><button class="bt perigo curto" data-cla="0" aria-label="Recusar">${IC.x}</button><button class="bt" data-cla="1">${IC.check}Aprovar cartão</button></div>
+    </div>`;
+  }).join("");
+}
+async function carregaImgsCla() {
+  for (const el of document.querySelectorAll("#tela [data-img]")) {
+    const id = el.dataset.img; if (!id) continue;
+    if (!IMG_CLA[id]) {
+      try { const j = DEMO ? { ok: true, img: "" } : await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ acao: "cla_img", id }) }).then((r) => r.json()); IMG_CLA[id] = (j && j.ok && /^data:image\//.test(j.img || "")) ? j.img : "-"; }
+      catch (e) { continue; }
+    }
+    if (IMG_CLA[id] !== "-") el.style.backgroundImage = `url("${IMG_CLA[id]}")`;
+  }
 }
 
 function telaVendas() {
@@ -418,7 +467,31 @@ function telaVendas() {
 // ---------- cliques
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("button"), card = e.target.closest("[data-id]");
-  if (b && b.dataset.d !== undefined && card) { card.dataset.dias = b.dataset.d; card.querySelectorAll(".seg button").forEach((x) => x.classList.toggle("on", x === b)); return; }
+  if (b && b.dataset.d !== undefined && card) {
+    card.dataset.dias = b.dataset.d; card.dataset.pres = b.dataset.pres ? "1" : ""; card.querySelectorAll(".seg button").forEach((x) => x.classList.toggle("on", x === b));
+    const ap = card.querySelector('[data-ac="aprovar"]'); if (ap && card.querySelector("[data-pres]")) ap.innerHTML = IC.check + (b.dataset.pres ? "Dar de presente" : "Aprovar teste");
+    return;
+  }
+  if (b && b.dataset.presente) {
+    if (!confirm("🎁 Dar o " + b.dataset.app + " VITALÍCIO de presente pra " + b.dataset.n + "?\nA pessoa recebe por e-mail uma licença normal (sem prazo), que substitui o teste.")) return;
+    b.disabled = true; const txt = b.innerHTML; b.textContent = "Enviando…";
+    try { const j = await chama("painel_presentear", { id: b.dataset.presente, dias: 0 }); if (!j.ok) throw new Error(j.erro); aviso("🎁 Presente enviado por e-mail."); await carrega(true); }
+    catch (x) { aviso(x.message || "Erro", false); b.disabled = false; b.innerHTML = txt; }
+    return;
+  }
+  const cc = e.target.closest("[data-pid]");
+  if (b && b.dataset.cla !== undefined && cc) {
+    const aprova = b.dataset.cla === "1", c = CLA.find((x) => x.pid === cc.dataset.pid), motivo = cc.querySelector(".motivo").value;
+    if (!confirm(aprova ? "Aprovar o cartão de " + c.nome + "?\nEle aparece no Clã E2 pra todo mundo." : "Recusar o cartão de " + c.nome + "?\nMotivo: " + motivo)) return;
+    cc.querySelectorAll("button,select").forEach((x) => x.disabled = true);
+    try {
+      const j = await chama("painel_cla_decidir", { pid: c.pid, aprovar: aprova, motivo: aprova ? "" : motivo });
+      if (!j.ok) throw new Error(j.erro);
+      aviso(aprova ? "Cartão aprovado." : "Cartão recusado. A pessoa recebe o motivo.");
+      CLA = CLA.filter((x) => x.pid !== c.pid); desenha();
+    } catch (x) { aviso(x.message || "Erro", false); cc.querySelectorAll("button,select").forEach((y) => y.disabled = false); }
+    return;
+  }
   if (b && b.dataset.f) { filtroCli = b.dataset.f; desenha(); return; }
   if (b && b.dataset.p) { periodo = Number(b.dataset.p); desenha(); return; }
   if (b && b.dataset.ac && card) {
@@ -426,9 +499,11 @@ document.addEventListener("click", async (e) => {
     if (!aprova && !confirm("Recusar o pedido de " + (p.nome || p.email) + "?\nA pessoa não recebe nada.")) return;
     card.querySelectorAll("button").forEach((x) => x.disabled = true); const txt = b.innerHTML; b.textContent = aprova ? "Aprovando…" : "…";
     try {
-      const j = await chama(aprova ? "painel_aprovar" : "painel_recusar", { id, dias: Number(card.dataset.dias), nome: p.nome });
+      const pres = !!card.dataset.pres;
+      if (aprova && pres && !confirm("🎁 Dar o " + (CURTO[p.produto] || p.produto) + " VITALÍCIO de presente pra " + (p.nome || p.email) + "?\nSai licença normal, não de teste.")) { b.innerHTML = txt; card.querySelectorAll("button").forEach((y) => y.disabled = false); return; }
+      const j = await chama(aprova ? "painel_aprovar" : "painel_recusar", { id, dias: Number(card.dataset.dias), nome: p.nome, presente: pres });
       if (!j.ok) throw new Error(j.erro);
-      aviso(aprova ? "Aprovado. O app libera sozinho." : "Pedido recusado.");
+      aviso(aprova ? (pres ? "🎁 Presente enviado. O app libera sozinho." : "Aprovado. O app libera sozinho.") : "Pedido recusado.");
       card.style.transition = ".3s"; card.style.opacity = "0"; card.style.transform = "translateX(30px)";
       await carrega(true);
     } catch (x) { aviso(x.message || "Erro", false); b.innerHTML = txt; card.querySelectorAll("button").forEach((y) => y.disabled = false); }
@@ -497,8 +572,15 @@ function demo(acao, x) {
     recusados: []
   };
   const db = demo.db;
+  if (!demo.cla) demo.cla = [
+    { pid: "c1c1c1c1c1c1c1c1", nome: "LucasPlays", frase: "Live todo dia às 20h 🎮", plat: "twitch", cliente: "Lucas", enviado: d - 2 * H, mudou: false, foto: "f1",
+      cores: { borda: "#22d3ee", fundo: "#0b2530" }, links: [{ tipo: "twitch", url: "https://twitch.tv/lucasplays" }, { tipo: "youtube", url: "https://youtube.com/@lucasplays" }], jogos: [{ nome: "Fortnite" }, { nome: "Minecraft" }] },
+    { pid: "c2c2c2c2c2c2c2c2", nome: "Mari Games", frase: "", plat: "kick", cliente: "Maria Silva", enviado: d - 26 * H, mudou: true, foto: "f2", capa: "k2",
+      cores: { borda: "#f472b6", fundo: "#2a0f20" }, links: [{ tipo: "kick", url: "https://kick.com/marigames" }], jogos: [] }];
   if (acao === "painel_aprovar" || acao === "painel_recusar") { db.pendentes = db.pendentes.filter((p) => p.id !== x.id); }
-  return new Promise((r) => setTimeout(() => r(acao === "painel_dados" ? JSON.parse(JSON.stringify(db)) : { ok: true }), 250));
+  if (acao === "painel_presentear") { const l = db.licencas.find((y) => y.id === x.id); if (l) db.licencas.push({ ...l, id: "p" + l.id, t: d, teste: false, dias: 0, expira: "" }); }
+  if (acao === "painel_cla_decidir") demo.cla = demo.cla.filter((c) => c.pid !== x.pid);
+  return new Promise((r) => setTimeout(() => r(acao === "painel_dados" ? JSON.parse(JSON.stringify(db)) : acao === "painel_cla_fila" ? { ok: true, fila: JSON.parse(JSON.stringify(demo.cla)) } : { ok: true }), 250));
 }
 </script>
 </body>
