@@ -1,6 +1,16 @@
 [
  {
   "app": "E2 STUDIO",
+  "versao": "0.84",
+  "data": "2026-12-20",
+  "itens": [
+   "STUDIO mais leve: o vídeo das telas com personagem agora é tocado pelo próprio STUDIO, sem navegador. Some um grupo inteiro de processos 'Microsoft Edge WebView2' do Gerenciador de Tarefas",
+   "A IA de fundo da NVIDIA só carrega quando alguma câmera usa o Fundo NVIDIA: quase metade da memória reservada a menos"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.84"
+ },
+ {
+  "app": "E2 STUDIO",
   "versao": "0.78",
   "data": "2026-12-17",
   "itens": [
@@ -426,16 +436,6 @@
    "⚡ Importar gravação nova ficou muito mais rápido: a gravação de 2 h com 3 áudios fica pronta em uns 5 segundos (antes passava de 1 minuto)",
    "🎧 Os áudios tocam direto da gravação e as ondas aparecem logo depois, sem segurar a prévia",
    "🛠 Corrigida a prévia que travava e só voltava reabrindo o app"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/latest"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.29",
-  "data": "2026-12-10",
-  "itens": [
-   "🟢 Página Contas mais clara: pra ter o chat e os alertas é só escrever o nome do canal e salvar, sem conectar conta nenhuma",
-   "🔐 As Conexões de conta agora aparecem como opcionais, explicando pra que serve cada uma (responder o chat, chatbot, seguidor novo da Twitch, título da live)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/latest"
  }
