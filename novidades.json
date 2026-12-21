@@ -1,5 +1,17 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.86",
+  "data": "2026-12-21",
+  "itens": [
+   "🔀 YouTube na horizontal e na vertical ao mesmo tempo: no destino YouTube, marque Transmissão dupla (a chave da vertical dá pra colar ou escolher da sua conta)",
+   "🎨 Thumbnail da live na hora: no agendamento do YouTube, crie a thumb com a arte dos temas das telas, com texto, faixa, fonte e cor",
+   "🖼 A thumbnail agora fica em destaque no agendamento, com prévia",
+   "🪄 Já vem com o E2 ALERTS 4.43 (tema Academia Arcana e destaque de mensagens do chat)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.86"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.43",
   "data": "2026-12-21",
@@ -428,17 +440,5 @@
    "Gravação do E2 STUDIO entra só com 2 faixas: Voz e Jogo"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.29"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.22",
-  "data": "2026-12-10",
-  "itens": [
-   "🎨 Thumbnail automática no formato novo: a IA entende a história do seu vídeo e faz cada thumb de um momento que aconteceu de verdade, com você no papel do protagonista e um personagem do jogo do lado",
-   "🔑 O Flow não precisa mais reconectar: se o Google derrubar a sessão, o E2 CUT entra de novo sozinho. A janela só aparece se o Google pedir a senha, e a thumbnail vem direto pro app",
-   "O robô do Flow fecha sozinho o aviso de novidades do Google que travava a geração",
-   "🎥 Zoom na webcam 100% preciso"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.28"
  }
 ]
