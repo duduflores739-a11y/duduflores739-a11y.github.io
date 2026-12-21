@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.87",
+  "data": "2026-12-21",
+  "itens": [
+   "Importar cenas do OBS ficou mais fácil: o seletor do arquivo já abre na pasta onde o OBS guarda as cenas",
+   "Aceita também a cópia de segurança das cenas (.bak) e acha o OBS instalado pela Microsoft Store",
+   "Se a pessoa usa o Streamlabs, o STUDIO avisa com uma mensagem clara"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.87"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.66",
   "data": "2026-12-21",
@@ -426,18 +437,5 @@
    "📡 A mesma proteção na live"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.32"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.25",
-  "data": "2026-12-11",
-  "itens": [
-   "🎧 A prévia agora toca os efeitos de áudio ao vivo (Voz de YouTube, tom, EQ, eco…)",
-   "🎚 Equalizador de bandas com curva de arrastar e o som ao vivo por trás",
-   "📈 Medidor de volume do YouTube (LUFS) + medidor do compressor",
-   "📊 Gráficos de cor que explicam em português se a imagem está boa",
-   "🪄 Cor automática + ◧ antes/depois"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.31"
  }
 ]
