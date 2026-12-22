@@ -1,5 +1,17 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.44",
+  "data": "2026-12-22",
+  "itens": [
+   "Um tema de alerta por plataforma: TikTok com um, Twitch com outro (Na tela › Alertas)",
+   "Menu mais simples, em grupos. Alertas, Chat e os links do OBS ficam juntos em Na tela",
+   "A página Live vira o Painel da live quando você conecta, com chat e eventos",
+   "Antes de conectar, ela mostra o que falta pra live ficar pronta"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.44"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.87",
   "data": "2026-12-21",
@@ -425,16 +437,6 @@
    "🎙 Voz de YouTube nova: acha sozinha os apitos da gravação ('chiado de grilo'), corta só eles e abaixa respiração e chiado entre as falas",
    "🎚 Equalizador: apague banda com o ✕ vermelho ou clique direito",
    "🎨🎧 Cor e Áudio sem timeline: prévia grande em cima, ferramentas embaixo"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.32"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.69",
-  "data": "2026-12-11",
-  "itens": [
-   "🎬 Corrigido: às vezes a gravação começava com minutos vazios (sem som e sem imagem) e o vídeo de verdade ficava lá pra frente — agora sempre começa no zero",
-   "📡 A mesma proteção na live"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.32"
  }
