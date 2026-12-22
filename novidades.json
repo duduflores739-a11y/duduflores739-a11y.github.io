@@ -1,5 +1,17 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.67",
+  "data": "2026-12-22",
+  "itens": [
+   "Tela inicial com os seus últimos projetos e as gravações do E2 STUDIO: um clique e você continua",
+   "Minimizar a exportação: o vídeo exporta enquanto você continua editando",
+   "Topo mais limpo, com os menus no ☰",
+   "Correção importante: Limpar tudo não grava mais o projeto vazio por cima do projeto salvo. Atualize antes de usar esse botão"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.67"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.88",
   "data": "2026-12-22",
@@ -427,19 +439,5 @@
    "Botão 🔄 Procurar de novo, se quiser refazer a busca"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.28"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.27",
-  "data": "2026-12-11",
-  "itens": [
-   "🎙 Voz de YouTube melhor: acha todos os tons do zumbido e do apito e limpa mais os silêncios",
-   "🔊 Novo ajuste Grave / corpo da voz",
-   "🔌 Equalizador: botão Achar e tirar zumbido",
-   "✅ Predefinição em uso fica verde com ✓ (clique de novo tira)",
-   "🗂 Áudio e Cor em cards com tarja preta",
-   "🐞 Corrigido: Áudio travava numa faixa"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.33"
  }
 ]
