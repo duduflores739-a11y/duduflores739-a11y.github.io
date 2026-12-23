@@ -1,5 +1,15 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.46",
+  "data": "2026-12-23",
+  "itens": [
+   "🔔 Alertas organizados por plataforma: cada uma mostra o tema dela e os alertas ligados, com prévia, Editar e Testar em cada um",
+   "🔧 O TikTok ficou mais firme para conectar"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.46"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.70",
   "data": "2026-12-23",
@@ -430,16 +440,5 @@
    "Respeita a chave Com bordas do E2 ALERTS"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.72"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.32",
-  "data": "2026-12-13",
-  "itens": [
-   "Carrossel de redes ganhou o tema novo Etiqueta (tag) 🏷: o quadrado da rede com o seu nome do lado, com animação própria",
-   "Nova chave Com bordas: desligue pra deixar a etiqueta sem contorno, bem limpa",
-   "Escolha em Interação › Redes sociais › Estilo"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.32"
  }
 ]
