@@ -1,6 +1,16 @@
 [
  {
   "app": "E2 CUT",
+  "versao": "1.70",
+  "data": "2026-12-23",
+  "itens": [
+   "📱 Gameplay pelo celular: escolha a gravação no telefone e o PC ajusta o áudio, põe começo e fim suaves, exporta e publica no YouTube. Você comanda e assiste à prévia de onde estiver",
+   "⚡ A exportação com começo e fim suaves ficou mais rápida"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.70"
+ },
+ {
+  "app": "E2 CUT",
   "versao": "1.69",
   "data": "2026-12-22",
   "itens": [
@@ -431,16 +441,5 @@
    "Escolha em Interação › Redes sociais › Estilo"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.32"
- },
- {
-  "app": "E2 COMBO",
-  "versao": "1.36",
-  "data": "2026-12-12",
-  "itens": [
-   "🎅 Clima de Natal: logo nova do E2 (o monograma E+2) com gorrinho de Papai Noel",
-   "Na abertura, dentro do app e no ícone do PC",
-   "E2 STUDIO 0.70 · E2 ALERTS 4.30 · E2 CUT 1.30 (atualizam sozinhos)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-combo-releases/releases/tag/v1.36"
  }
 ]
