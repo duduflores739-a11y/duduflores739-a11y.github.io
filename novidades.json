@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.91",
+  "data": "2026-12-23",
+  "itens": [
+   "📷 Câmera flutuante com botão próprio no topo: sua webcam por cima de qualquer programa, até do STUDIO. Boa pra gravar tutoriais",
+   "↔ Arraste pra qualquer lugar da tela, use a rodinha do mouse pra mudar o tamanho e o botão direito pra deixar redonda ou retangular",
+   "⌨ Também abre pelo menu Ferramentas, por tecla de atalho e pelo Deck"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.91"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.72",
   "data": "2026-12-23",
@@ -431,18 +442,5 @@
    "Quem já tem os apps recebe tudo pela atualização automática"
   ],
   "link": ""
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.37",
-  "data": "2026-12-13",
-  "itens": [
-   "⚡ Cortes e 🔴 Da live agora são abas separadas de verdade: a troca é na hora, mesmo com clipe finalizando",
-   "✥ Arraste o gancho pra onde quiser na prévia",
-   "Gancho e legenda agora funcionam e aparecem nos clipes da live",
-   "📤 Barra com a porcentagem do envio pro TikTok, Instagram e YouTube",
-   "Postagem mais estável: o Google Drive abre sozinho e tem botão pra reconectar o YouTube"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.37"
  }
 ]
