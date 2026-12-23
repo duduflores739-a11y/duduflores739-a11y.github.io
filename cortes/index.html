@@ -247,11 +247,17 @@
       <div class="marca"><img src="icone.png" alt=""><span id="pcNome">E2 Cortes</span></div>
       <button class="icbt" id="btMenu" aria-label="Opções"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>
     </div>
+    <div class="modo"><button class="on">✂ Cortes</button><button>🎮 Gameplay</button></div>
     <h1 id="titulo">Achar cortes</h1>
     <div class="subt" id="subt">&nbsp;</div>
   </header>
   <main id="tela"></main>
-  <nav>
+  <nav id="navGp">
+    <button data-gp="gravacao" class="on"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="m15 10.5 6-3.5v10l-6-3.5"/></svg>Gravação</button>
+    <button data-gp="editar"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Ajustar</button>
+    <button data-gp="youtube"><svg class="ic" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Publicar</button>
+  </nav>
+  <nav id="navCortes">
     <button data-aba="achar" class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12z"/></svg>Achar</button>
     <button data-aba="cortes"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>Cortes<span class="bolha esconde" id="bolhaCortes"></span></button>
     <button data-aba="postar"><svg class="ic" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Postar<span class="bolha esconde" id="bolhaPostar"></span></button>
@@ -402,6 +408,8 @@ function pinta() {
   const visto = (E && E.visto) || pc.visto;
   let st = lig ? `<span class="ponto ok"></span>PC ligado · E2 CUT aberto` : `<span class="ponto ruim"></span>PC desligado ou E2 CUT fechado${visto ? " · visto " + quando(visto) : ""}`;
   if (lig && Object.keys(pend).length) st = `<span class="ponto alerta"></span>Mandando pro PC… (${Object.keys(pend).length})`;
+  $("#pcNome").textContent = (est().nome || pc.nome || "PC") + " · E2 Cortes";
+  if (document.body.classList.contains("gp")) { if (window.GP) GP.pinta(); return; }   // 🎮 a tela é da edição de gameplay (gameplay.js)
   $("#subt").innerHTML = st;
   const cl = (a && a.clipes) || [];
   const bc = $("#bolhaCortes"), bp = $("#bolhaPostar"), prontos = cl.filter((c) => c.pronto && !String(c.postado || "").startsWith("postado")).length;
@@ -683,7 +691,7 @@ function escolheCapa(c, t) {
 const histTit = {}, pedindoTit = new Set(), titLocal = {};   // ✨ títulos anteriores de cada corte / pedindo outro agora
 function irPostar(id) {
   focoPostar = id; aba = "postar";
-  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x.dataset.aba === "postar"));
+  document.querySelectorAll("#navCortes button").forEach((x) => x.classList.toggle("on", x.dataset.aba === "postar"));
   window.scrollTo(0, 0); pinta.sig = null; pinta();
 }
 function seloDin(c) {   // 🎬 quantos momentos fortes o Dinâmico vai usar neste corte
@@ -827,6 +835,8 @@ function pintaPostar(t, a) {
   });
 }
 
+window.pintaCortesDeNovo = () => { pinta.sig = null; pinta(); };
+
 // ---------- menu
 $("#btMenu").onclick = () => {
   const f = el(`<div class="folha"><div><h3>E2 Cortes</h3><div class="peq" style="margin-bottom:14px">Os PCs ligados a este celular. O PC precisa estar ligado com o E2 CUT aberto.</div><div class="lista" id="fPcs"></div>
@@ -857,8 +867,8 @@ $("#btMenu").onclick = () => {
   f.onclick = (e) => { if (e.target === f) f.remove(); };
   document.body.append(f);
 };
-document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => {
-  aba = b.dataset.aba; document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x === b)); window.scrollTo(0, 0); pinta();
+document.querySelectorAll("#navCortes button").forEach((b) => (b.onclick = () => {
+  aba = b.dataset.aba; document.querySelectorAll("#navCortes button").forEach((x) => x.classList.toggle("on", x === b)); window.scrollTo(0, 0); pinta();
 }));
 
 // ---------- 🔔 avisos no celular: o PC manda a notificação direto (Web Push). No iPhone só funciona com o app na Tela de Início.
@@ -911,7 +921,7 @@ if (window.visualViewport) visualViewport.addEventListener("resize", () => {
   const pp = _q.get("postar");   // 🔔 veio tocando no aviso "Corte pronto": abre direto nele, na aba Postar
   if (/^\d+$/.test(pp || "")) {
     focoPostar = +pp; aba = "postar";
-    document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x.dataset.aba === "postar"));
+    document.querySelectorAll("#navCortes button").forEach((x) => x.classList.toggle("on", x.dataset.aba === "postar"));
     const q2 = new URLSearchParams(location.search); q2.delete("postar");
     history.replaceState(null, "", location.pathname + (q2.toString() ? "?" + q2 : "") + location.hash);
   }
@@ -969,5 +979,6 @@ function demo(acao, x) {
   return { ok: true };
 }
 </script>
+<script src="gameplay.js?v=2"></script>
 </body>
 </html>
