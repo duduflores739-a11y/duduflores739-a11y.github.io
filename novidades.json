@@ -1,5 +1,19 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.72",
+  "data": "2026-12-23",
+  "itens": [
+   "🚪 Cara nova e mais organizada: ⚡ Cortes num lugar e 🎬 Editar gameplay no outro, cada um só com as ferramentas dele",
+   "🔑 Página Contas: Gemini, YouTube, Twitch, TikTok, Instagram e Flow juntos, com o passo a passo de cada um. A chave do Gemini agora vale pro app inteiro",
+   "⚡ Cortes em 4 passos, com a prévia sempre do lado",
+   "⚙ Os ajustes dos cortes salvam sozinhos",
+   "📱 Thumbnail pelo celular: descreva a ideia, escolha sua foto e o PC gera",
+   "🔴 Corrigido o erro 403 que não deixava pegar trechos de algumas lives do YouTube"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.72"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.46",
   "data": "2026-12-23",
@@ -430,15 +444,5 @@
    "Postagem mais estável: o Google Drive abre sozinho e tem botão pra reconectar o YouTube"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.37"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.72",
-  "data": "2026-12-13",
-  "itens": [
-   "O tema Etiqueta do carrossel de redes também aparece com os ⚡ Alertas leves ligados",
-   "Respeita a chave Com bordas do E2 ALERTS"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.72"
  }
 ]
