@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.93",
+  "data": "2026-12-23",
+  "itens": [
+   "📺 Placa de captura já entra com o som: escolheu a placa, o canal dela aparece sozinho no mixer",
+   "🔊 Já tem a placa na cena, mas sem som? O mixer avisa e resolve com um clique",
+   "🎛 Em instalação nova, o Áudio do desktop vem desligado e os alertas têm um canal próprio. Quem já usa continua com o mixer do jeito que está"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/latest"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.73",
   "data": "2026-12-23",
@@ -431,17 +442,5 @@
    "Com o ⚡ Alertas leves ligado ele é desenhado pelo próprio STUDIO, sem navegador, inclusive no estilo Etiqueta"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.73"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.33",
-  "data": "2026-12-13",
-  "itens": [
-   "🎨 Painel da live com 5 estilos novos: Central de números, Feed único, Colunas por plataforma, Leitura grande e Compacto lateral",
-   "Escolha o estilo pelo botão 🎨 no próprio painel (no OBS ou dentro do E2 STUDIO); cada lugar guarda o seu",
-   "🏷 Estilo Etiqueta do carrossel de redes sociais agora também direto na aba Overlays",
-   "🧹 Botões Limpar do painel voltaram a funcionar"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.33"
  }
 ]
