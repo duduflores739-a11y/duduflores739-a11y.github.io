@@ -1,5 +1,18 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.74",
+  "data": "2026-12-24",
+  "itens": [
+   "✨ Cara nova: menu fixo na esquerda, abas no topo e um botão principal por tela. Todas as ferramentas continuam",
+   "🔴 Gravação é roxo, live é vermelho: em Novo corte você escolhe de onde vem o vídeo",
+   "🎞 Meus cortes num lugar só, separados pelo vídeo de origem, com busca e filtros",
+   "🎬 Da live direto pra edição: baixa só os momentos marcados",
+   "🛟 Corrigido: miniaturas dos cortes que podiam travar"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.74"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.95",
   "data": "2026-12-24",
@@ -432,17 +445,5 @@
    "➕ Mensagem fixada agora na lista Adicionar na cena atual (janela E2 ALERTS + E2 STUDIO)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.74"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.34",
-  "data": "2026-12-13",
-  "itens": [
-   "📌 Selo novo na overlay Mensagem fixada: 'Esta live é feita com E2 STUDIO + E2 ALERTS'",
-   "Ele aparece sozinho quando não tem mensagem fixada; quando você fixa uma, ela entra no lugar e o selo volta quando desfixa",
-   "Liga e desliga na aba Overlays, no cartão da Mensagem fixada (botão 👁 Ver o selo)",
-   "No E2 STUDIO 0.74 o selo também funciona no modo leve (⚡)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.34"
  }
 ]
