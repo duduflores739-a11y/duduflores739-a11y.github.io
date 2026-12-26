@@ -1,5 +1,17 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.48",
+  "data": "2026-12-26",
+  "itens": [
+   "Um tema só pra live inteira: ligue Usar o geral em todas as plataformas e todos os alertas saem com o mesmo tema, sem copiar o link de novo",
+   "Trocou o tema de um alerta? O app pergunta se é só nele ou em todos da mesma plataforma",
+   "O aviso de Hype Train da Twitch voltou a funcionar",
+   "Corrigido: a lista de alertas da Twitch pulava pro topo, o som podia tocar dobrado no E2 STUDIO e o chat do YouTube às vezes não achava a live nova"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.48"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.75",
   "data": "2026-12-26",
@@ -440,15 +452,5 @@
    "🔌 Tirou e colocou de novo o headset, o fone ou a webcam? O E2 STUDIO reconhece sozinho, sem fechar o app"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.76"
- },
- {
-  "app": "E2 ALERTS",
-  "versao": "4.36",
-  "data": "2026-12-14",
-  "itens": [
-   "Chatbot do TikTok: agora confere se a mensagem apareceu de verdade no chat da live",
-   "Se o TikTok não deixar, o painel avisa o motivo: login da conta do bot vencido ou comentário barrado"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.36"
  }
 ]
