@@ -1,5 +1,17 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.47",
+  "data": "2026-12-26",
+  "itens": [
+   "20 alertas novos que são cenas animadas de jogos, com a foto e o nome da pessoa dentro da cena e som próprio",
+   "Dá pra usar com fundo ou só a animação por cima do seu jogo",
+   "Painel da live com visual novo: chat e eventos aparecem juntos na tela",
+   "Academia Arcana refeita"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.47"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.74",
   "data": "2026-12-24",
@@ -435,15 +447,5 @@
    "No E2 STUDIO 0.75 os 4 temas também funcionam no modo leve (⚡)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.35"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.74",
-  "data": "2026-12-13",
-  "itens": [
-   "📌 Selo 'Esta live é feita com E2 STUDIO + E2 ALERTS' desenhado leve (⚡), sem navegador, quando nada está fixado",
-   "➕ Mensagem fixada agora na lista Adicionar na cena atual (janela E2 ALERTS + E2 STUDIO)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.74"
  }
 ]
