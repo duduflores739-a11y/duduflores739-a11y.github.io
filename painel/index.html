@@ -160,6 +160,7 @@
   .gira { animation: g .9s linear infinite; } @keyframes g { to { transform: rotate(360deg); } }
   .esconde { display: none !important; }
   .entra { animation: en .35s ease both; } @keyframes en { from { opacity: 0; transform: translateY(6px); } }
+  .seguranca { border-color: rgba(251,191,36,.35); }
 </style>
 </head>
 <body>
@@ -279,8 +280,8 @@ function prepara(j) {
   const comprou = new Set([...compras.map((l) => l.email), ...aprov.map((v) => v.email)]);
   const cli = {};
   const pega = (email) => (cli[email] ||= { email, nome: "", tel: "", produtos: new Set(), licencas: [], vendas: [], t: 0 });
-  compras.forEach((l) => { const c = pega(l.email); c.licencas.push(l); c.produtos.add(l.produto); if (l.nome) c.nome = l.nome; c.t = Math.max(c.t, l.t); });
-  j.vendas.forEach((v) => { const c = pega(v.email); c.vendas.push(v); if (v.nome) c.nome = c.nome || v.nome; if (v.tel) c.tel = v.tel; if (BOA.test(v.evento)) c.produtos.add(v.produto); c.t = Math.max(c.t, v.t); });
+  compras.forEach((l) => { const c = pega(l.email); c.licencas.push(l); if (l.tel) c.tel = l.tel; c.produtos.add(l.produto); if (l.nome) c.nome = l.nome; c.t = Math.max(c.t, l.t); });
+  j.vendas.forEach((v) => { const c = pega(v.email); c.vendas.push(v); if (v.nome) c.nome = c.nome || v.nome; if (v.tel && !c.tel) c.tel = v.tel; if (BOA.test(v.evento)) c.produtos.add(v.produto); c.t = Math.max(c.t, v.t); });
   Object.values(cli).forEach((c) => {
     const todasBloq = c.licencas.length && c.licencas.every((l) => l.bloqueada);
     c.status = [...c.produtos].some((p) => reemb.has(c.email + "|" + p)) ? "reembolso" : todasBloq ? "bloqueado" : c.licencas.length ? "ativo" : "pendente";
@@ -293,12 +294,12 @@ function prepara(j) {
 // ---------- telas
 const TIT = { pedidos: "Pedidos", clientes: "Clientes", testes: "Testes", vendas: "Vendas", cla: "Clã E2" };
 function desenha() {
-  const n = D.pendentes.length; const bo = $("#bolha"); bo.textContent = n; bo.classList.toggle("esconde", !n);
+  const n = D.pendentes.length + (D.seguranca || []).length; const bo = $("#bolha"); bo.textContent = n; bo.classList.toggle("esconde", !n);
   const nc = CLA ? CLA.length : 0, bc = $("#bolhaCla"); bc.textContent = nc; bc.classList.toggle("esconde", !nc);
   document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.aba === aba));
   $("#titulo").textContent = TIT[aba];
   const sub = {
-    pedidos: n ? `${n} ${n === 1 ? "pedido aguardando" : "pedidos aguardando"}` : "Tudo em dia",
+    pedidos: D.pendentes.length ? `${D.pendentes.length} ${D.pendentes.length === 1 ? "pedido aguardando" : "pedidos aguardando"}` : n ? `${n} ${n === 1 ? "aviso" : "avisos"} de segurança` : "Tudo em dia",
     clientes: `${D.clientes.filter((c) => c.status === "ativo").length} ativos · ${D.clientes.length} no total`,
     testes: `${D.testes.filter((t) => t.faltam > 0).length} testando agora`,
     vendas: "Dados da Kiwify",
@@ -315,13 +316,23 @@ const vazio = (tit, txt) => `<div class="card vazio"><div class="circ">${IC.tudo
 
 function telaPedidos() {
   let h = "";
+  // 🔐 licença usada em outro PC: só aviso, nada é bloqueado sozinho
+  const seg = D.seguranca || [];
+  if (seg.length) h += secao("Segurança", seg.length === 1 ? "1 aviso" : seg.length + " avisos") + seg.map((s) => `<div class="card seguranca" data-seg="${esc(s.id)}">
+      <div class="pessoa">${av(s.nome, s.email || s.id)}<div class="quem"><div class="nome">${esc(s.nome || s.email || "Sem nome")}</div><div class="peq">${esc(s.email)}</div></div>
+        <div class="dir"><span class="st alerta">Outro PC</span><div class="peq">${quando(s.t)}</div></div></div>
+      <div class="meta">${pill(s.produto)}</div>
+      <div class="l2" style="margin-top:8px"><span>O que houve</span><span style="word-break:normal">Tentaram usar em outro PC</span></div>
+      <div class="l2"><span>PCs que tentaram</span><span>${Number(s.pcs) || 1}</span></div>
+      <div class="acoes"><button class="bt" data-s="falar">${s.tel ? IC.zap + "Chamar no WhatsApp" : IC.mail + "Mandar e-mail"}</button></div>
+      <div class="acoes"><button class="bt perigo" data-s="bloquear">${IC.cadeado}Bloquear</button><button class="bt fantasma" data-s="ok">${IC.check}Tudo certo</button></div></div>`).join("") + (D.pendentes.length ? secao("Pedidos", D.pendentes.length) : "");
   if (!D.pendentes.length) h += vazio("Nenhum pedido aguardando", "Quando alguém pedir licença ou teste, aparece aqui.");
   D.pendentes.forEach((p) => {
     const vals = p.teste ? D.validadesTeste : D.validades, pad = p.teste ? 7 : 0;
     h += `<div class="card" data-id="${p.id}" data-dias="${pad}">
       <div class="pessoa">${av(p.nome, p.email)}<div class="quem"><div class="nome">${esc(p.nome || p.email.split("@")[0])}</div><div class="peq">${esc(p.email)}</div></div>
         <div class="dir"><span class="st ${p.teste ? "alerta" : "info"}">${p.teste ? "Teste" : "Licença"}</span><div class="peq">${quando(p.t)}</div></div></div>
-      <div class="meta">${pill(p.produto)}${p.pago ? `<span class="pill" style="color:var(--ok)">${IC.check.replace('class="ic"', 'class="ic" style="width:14px;height:14px"')}Pago na Kiwify</span>` : ""}</div>
+      <div class="meta">${pill(p.produto)}${p.tel ? `<button class="pill" data-zap="${esc(p.tel)}" data-n="${esc(p.nome)}">${IC.zap.replace('class="ic"', 'class="ic" style="width:14px;height:14px"')}WhatsApp</button>` : ""}${p.pago ? `<span class="pill" style="color:var(--ok)">${IC.check.replace('class="ic"', 'class="ic" style="width:14px;height:14px"')}Pago na Kiwify</span>` : ""}</div>
       ${!p.teste && !p.pago ? `<div class="nota">${IC.alerta}<span>Nenhum pagamento da Kiwify com esse e-mail. Confira antes de aprovar.</span></div>` : ""}
       <div class="rotulo">${p.teste ? "Duração do teste" : "Validade"}</div>
       <div class="seg">${vals.map((v) => `<button data-d="${v[0]}" class="${v[0] === pad ? "on" : ""}">${esc(v[1].replace(" dias", "d").replace("Vitalícia", "Vitalícia"))}</button>`).join("")}${p.teste ? `<button data-d="0" data-pres="1" title="Dar de presente: licença normal, vitalícia">🎁 Vitalícia</button>` : ""}</div>
@@ -479,6 +490,23 @@ document.addEventListener("click", async (e) => {
     catch (x) { aviso(x.message || "Erro", false); b.disabled = false; b.innerHTML = txt; }
     return;
   }
+  const cs = e.target.closest("[data-seg]");
+  if (b && b.dataset.s && cs) {
+    const s = D.seguranca.find((x) => x.id === cs.dataset.seg); if (!s) return;
+    if (b.dataset.s === "falar") {
+      const n = String(s.tel || "").replace(/\D/g, "");
+      if (n) location.href = "https://wa.me/" + (n.length <= 11 ? "55" + n : n) + "?text=" + encodeURIComponent(s.fala);
+      else if (s.email) location.href = "mailto:" + s.email + "?subject=" + encodeURIComponent("Sua licença do E2") + "&body=" + encodeURIComponent(s.fala);
+      else aviso("Esta licença não tem WhatsApp nem e-mail guardado.", false);
+      return;
+    }
+    const bloq = b.dataset.s === "bloquear";
+    if (bloq && !confirm("Bloquear a licença de " + (s.nome || s.email || "essa pessoa") + "?\nO app para de abrir em até 12 h, também no PC dela. Dá para desbloquear depois.")) return;
+    cs.querySelectorAll("button").forEach((x) => x.disabled = true);
+    try { const j = await chama(bloq ? "painel_bloquear" : "painel_seguranca_ok", { id: s.id }); if (!j.ok) throw new Error(j.erro); aviso(bloq ? "Licença bloqueada." : "Certo. Só aviso de novo se outro PC tentar."); await carrega(true); }
+    catch (x) { aviso(x.message || "Erro", false); cs.querySelectorAll("button").forEach((x) => x.disabled = false); }
+    return;
+  }
   const cc = e.target.closest("[data-pid]");
   if (b && b.dataset.cla !== undefined && cc) {
     const aprova = b.dataset.cla === "1", c = CLA.find((x) => x.pid === cc.dataset.pid), motivo = cc.querySelector(".motivo").value;
@@ -551,7 +579,7 @@ function demo(acao, x) {
     ok: true, hoje: new Date().toISOString().slice(0, 10), produtos: {},
     validades: [[0, "Vitalícia"], [7, "7 dias"], [30, "30 dias"], [90, "90 dias"], [365, "365 dias"]], validadesTeste: [[7, "7 dias"], [3, "3 dias"], [15, "15 dias"], [30, "30 dias"]],
     pendentes: [
-      { id: "a1", produto: "E2STUDIO", email: "joao.games@gmail.com", nome: "João Pedro", codigo: "E2-AAAAA-BBBBB-CCCCC-DDDDD", t: d - 0.3 * H, teste: true, pago: false },
+      { id: "a1", produto: "E2STUDIO", email: "joao.games@gmail.com", nome: "João Pedro", tel: "5511900000000", codigo: "E2-AAAAA-BBBBB-CCCCC-DDDDD", t: d - 0.3 * H, teste: true, pago: false },
       { id: "a2", produto: "E2COMBO", email: "maria.live@gmail.com", nome: "Maria Silva", codigo: "E2-EEEEE-FFFFF-GGGGG-HHHHH", t: d - 3 * H, teste: false, pago: true },
       { id: "a3", produto: "E2ALERTS", email: "lucas@hotmail.com", nome: "Lucas", codigo: "E2-IIIII-JJJJJ-KKKKK-LLLLL", t: d - 26 * H, teste: false, pago: false }],
     pagos: [{ produto: "E2CUTCOMBO", email: "rafa.cortes@gmail.com", t: d - 5 * H }],
@@ -569,7 +597,9 @@ function demo(acao, x) {
       { t: d - 14 * 24 * H, evento: "order_approved", produto: "E2ALERTS", email: "carla@gmail.com", nome: "Carla Souza", valor: 8000, liquido: 7200, metodo: "pix" },
       { t: d - 40 * 24 * H, evento: "order_approved", produto: "E2CUT", email: "gui@gmail.com", nome: "Guilherme", valor: 9700, liquido: 8800, metodo: "pix" },
       { t: d - 5 * H, evento: "order_approved", produto: "E2CUTCOMBO", email: "rafa.cortes@gmail.com", nome: "Rafael", valor: 17700, liquido: 16300, metodo: "pix" }],
-    recusados: []
+    recusados: [],
+    seguranca: [
+      { id: "1a2b3c4d", produto: "E2STUDIO", nome: "Marina Souza", email: "marina@exemplo.com", tel: "5511900000000", pcs: 1, vezes: 2, t: d - 0.05 * H, fala: "Oi, Marina! Aqui é o Eduardo, do E2." }]
   };
   const db = demo.db;
   if (!demo.cla) demo.cla = [
@@ -578,6 +608,7 @@ function demo(acao, x) {
     { pid: "c2c2c2c2c2c2c2c2", nome: "Mari Games", frase: "", plat: "kick", cliente: "Maria Silva", enviado: d - 26 * H, mudou: true, foto: "f2", capa: "k2",
       cores: { borda: "#f472b6", fundo: "#2a0f20" }, links: [{ tipo: "kick", url: "https://kick.com/marigames" }], jogos: [] }];
   if (acao === "painel_aprovar" || acao === "painel_recusar") { db.pendentes = db.pendentes.filter((p) => p.id !== x.id); }
+  if (acao === "painel_seguranca_ok" || acao === "painel_bloquear") db.seguranca = db.seguranca.filter((s) => s.id !== x.id);
   if (acao === "painel_presentear") { const l = db.licencas.find((y) => y.id === x.id); if (l) db.licencas.push({ ...l, id: "p" + l.id, t: d, teste: false, dias: 0, expira: "" }); }
   if (acao === "painel_cla_decidir") demo.cla = demo.cla.filter((c) => c.pid !== x.pid);
   return new Promise((r) => setTimeout(() => r(acao === "painel_dados" ? JSON.parse(JSON.stringify(db)) : acao === "painel_cla_fila" ? { ok: true, fila: JSON.parse(JSON.stringify(demo.cla)) } : { ok: true }), 250));
