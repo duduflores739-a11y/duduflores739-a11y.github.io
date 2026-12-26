@@ -1,5 +1,18 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.97",
+  "data": "2026-12-26",
+  "itens": [
+   "Corrigido: a prévia da live podia não aparecer no visual novo com o tema claro",
+   "Os temas de cena de jogo agora aparecem certo com os alertas leves ligados",
+   "Botão Visual em cima: troque a cor do app e a arrumação da tela na hora",
+   "Menu do botão direito mais limpo, só com o principal",
+   "A barra de baixo não corta mais em telas menores e mostra o uso certo da placa de vídeo"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.97"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.48",
   "data": "2026-12-26",
@@ -441,16 +454,5 @@
    "✂ Série: dividir em partes iguais (ao meio, 3 ou 4), com cada episódio clareando do preto e escurecendo no fim"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.39"
- },
- {
-  "app": "E2 STUDIO",
-  "versao": "0.76",
-  "data": "2026-12-14",
-  "itens": [
-   "🔍 Zoom gradual em qualquer fonte (ex.: webcam): uma barra que você sobe e o zoom vai crescendo, com foco arrastável. Só na tela em pé, só na deitada ou nas duas",
-   "🎬 Gravação limpa: a gravação sai sem chat e alertas e a live continua com tudo. Você escolhe fonte por fonte (botão direito › Tirar da gravação)",
-   "🔌 Tirou e colocou de novo o headset, o fone ou a webcam? O E2 STUDIO reconhece sozinho, sem fechar o app"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.76"
  }
 ]
