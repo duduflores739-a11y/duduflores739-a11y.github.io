@@ -1,5 +1,20 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.76",
+  "data": "2026-12-27",
+  "itens": [
+   "Cortes mais rápido: a prévia começa a tocar enquanto ainda está sendo feita",
+   "Corrigido o erro ao renderizar em gravação em pé e quando a imagem acaba antes do som",
+   "Se a placa de vídeo falhar, o corte sai pelo processador",
+   "Meus cortes: agora dá pra excluir um corte, um vídeo inteiro ou vários de uma vez",
+   "Trocou o jogo? Um botão refaz os títulos e as hashtags com o jogo novo",
+   "Depois de analisar ou legendar, o app devolve a memória que a IA usava",
+   "Aviso de atualização mais fácil de ver"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.76"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.99.4",
   "data": "2026-12-27",
@@ -444,15 +459,5 @@
    "Dica: em projetos que você já tinha tratado, clique em ↻ Procurar de novo e depois em 🔇 Tirar de todos"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.41"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.40",
-  "data": "2026-12-14",
-  "itens": [
-   "🎙 Voz de YouTube mais natural: se a sua voz já vem tratada pelo E2 STUDIO, o CUT percebe sozinho e faz só um acabamento leve (antes tratava de novo e a voz ficava pior)",
-   "Voz de outros programas ou do celular continua com o tratamento completo"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.40"
  }
 ]
