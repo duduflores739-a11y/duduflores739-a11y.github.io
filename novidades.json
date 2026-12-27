@@ -1,6 +1,19 @@
 [
  {
   "app": "E2 STUDIO",
+  "versao": "0.99.4",
+  "data": "2026-12-27",
+  "itens": [
+   "Live mais firme em 2K e bitrate alto: se a internet não segurar o valor escolhido, o STUDIO baixa o bitrate até onde ela dá conta. Agora vale também pra placa Intel",
+   "Se a conexão cair, a live volta mais rápido, e o STUDIO avisa qual bitrate colocar na próxima",
+   "Captura de janela: a opção \"De onde vem o som\" mostra os programas que estão tocando na hora",
+   "O mixer diz quando o programa está fechado, sem fazer som ou no mudo no Windows",
+   "O relatório de desempenho mostra a hora e o motivo de cada queda"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.99.4"
+ },
+ {
+  "app": "E2 STUDIO",
   "versao": "0.97",
   "data": "2026-12-26",
   "itens": [
@@ -441,18 +454,5 @@
    "Voz de outros programas ou do celular continua com o tratamento completo"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.40"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.39",
-  "data": "2026-12-14",
-  "itens": [
-   "🧹 Muito menos memória RAM: gravação de 1h30 caiu de ~1,8 GB pra ~0,5 GB (a prévia faz uma cópia leve sozinha; o vídeo final continua saindo do original)",
-   "🌑 Botão Começo/fim suave na timeline: um clique e o vídeo começa clareando do preto com o som subindo, e termina escurecendo com o som abaixando",
-   "🔊 Lower thirds com efeito sonoro (o Botão seguir clica e toca o sininho)",
-   "⏮ ⏭ Ir pro começo e pro fim, agora na barra da timeline",
-   "✂ Série: dividir em partes iguais (ao meio, 3 ou 4), com cada episódio clareando do preto e escurecendo no fim"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.39"
  }
 ]
