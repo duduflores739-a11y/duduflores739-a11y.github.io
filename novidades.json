@@ -1,5 +1,21 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.99.6",
+  "data": "2026-12-28",
+  "itens": [
+   "14 molduras animadas pra webcam, com o seu nome e o seu @. Clique na webcam e depois em Moldura",
+   "O sininho abre a tela do aviso de live do E2 ALERTS, com mais opções (precisa do ALERTS 4.53)",
+   "Aviso quando a mesma fonte entra duas vezes na cena",
+   "Alertas com cenas de jogo sem engasgar e mais leves",
+   "O que você muda no visual do E2 ALERTS aparece na cena na hora",
+   "Corrigido: som de jogos da loja Microsoft/Xbox que entravam mudos",
+   "Corrigido: alerta espremido na tela vertical e alerta sem a foto da pessoa",
+   "Relatório de desempenho mostra as perdas de cada destino"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.99.6"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.53",
   "data": "2026-12-28",
@@ -456,15 +472,5 @@
    "🔎 Achar esse momento no vídeo: descreva uma cena e a IA acha o quadro pra virar a thumb"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.43"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.42",
-  "data": "2026-12-14",
-  "itens": [
-   "🧷 Seu projeto não some mais: fechou o E2 CUT (ou o PC desligou), ao abrir ele volta exatamente de onde você parou, mesmo que você nunca tenha salvo",
-   "Guarda sozinho a cada 5 segundos e na hora de fechar"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.42"
  }
 ]
