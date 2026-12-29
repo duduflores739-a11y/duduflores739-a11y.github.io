@@ -1,5 +1,18 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.77",
+  "data": "2026-12-29",
+  "itens": [
+   "Legendas sem travar: trocar o estilo, o tamanho e a posição, corrigir uma frase ou mudar a cor de um título ficou bem mais rápido, principalmente em gravação longa e PC mais fraco",
+   "Editar pelo texto abre e responde mais rápido",
+   "Nos Cortes, mudar a legenda ou o gancho refaz a prévia mais depressa",
+   "O app pesa menos quando está parado",
+   "A frase corrigida aparece na hora em cima do vídeo, e o play no começo não para mais sozinho"
+  ],
+  "link": ""
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.99.9",
   "data": "2026-12-28",
@@ -468,16 +481,5 @@
    "A aba Cortes agora mostra a mesma versão do E2 CUT"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.46"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.45",
-  "data": "2026-12-14",
-  "itens": [
-   "⚡ Cortes: a webcam cheia agora é enquadrada pelo seu rosto — cabeça inteira, até o queixo, acima do jogo",
-   "Funciona mesmo se você mudar o zoom da câmera de uma gravação pra outra",
-   "Novos controles: tamanho, zoom e altura da webcam (no PC e no app do celular)"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.45"
  }
 ]
