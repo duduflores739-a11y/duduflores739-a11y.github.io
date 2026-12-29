@@ -1,5 +1,19 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.99.9",
+  "data": "2026-12-28",
+  "itens": [
+   "Agendar no YouTube: o botão Escolher do computador fica logo embaixo da imagem da thumbnail. Se passar de 2 MB, o app manda uma cópia menor",
+   "Transmissão dupla no YouTube: uma chave pra tela horizontal e outra pra vertical, com aviso se as duas estiverem iguais",
+   "Chat sobre o jogo com a foto da pessoa, o logo da plataforma e temas",
+   "O chat aparece também com o jogo em tela cheia: o STUDIO passa o jogo pra tela cheia sem borda, e avisa se ele não aceitar",
+   "Abertura nova, com som. Dá pra pular com um clique ou desligar em Ajustes › Aparência",
+   "Quem está na live também no painel de dentro do STUDIO (precisa do E2 ALERTS 4.56)"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.99.9"
+ },
+ {
   "app": "E2 ALERTS",
   "versao": "4.56",
   "data": "2026-12-28",
@@ -465,16 +479,5 @@
    "Novos controles: tamanho, zoom e altura da webcam (no PC e no app do celular)"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.45"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.44",
-  "data": "2026-12-14",
-  "itens": [
-   "📱 E2 Cortes no celular: as prévias dos cortes agora abrem na hora — o PC deixa elas prontas logo depois do ⚡ Achar",
-   "A prévia já vem no formato do corte, com a sua webcam gravada à parte e o gancho",
-   "Corrigido: o PC às vezes perdia a ligação com o celular"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.44"
  }
 ]
