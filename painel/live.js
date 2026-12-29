@@ -7,7 +7,8 @@ const LIVE = (() => {
   const svg = (d) => `<svg class="ic" viewBox="0 0 24 24">${d}</svg>`;
   const I = { rel: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>'), cal: svg('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'), voto: svg('<path d="M5 20V11M12 20V4M19 20v-6"/>'), pc: svg('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>'),
     sino: svg('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/>'), txt: svg('<path d="M5 6h14M12 6v13M9 19h6"/>'), mais: svg('<path d="M12 5v14M5 12h14"/>'), foto: svg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4 3.5 2.5L16 12l4 4"/>'), magia: svg('<path d="m4 20 11-11M14 4v3M12.500 5.500h3M19 9v3M17.500 10.500h3"/>'), raio: svg('<path d="M13 3 5 13.500h6L10 21l8-10.500h-6z"/>') };
-  let E = null, tela = "inicio", alvo = "", R = null, G = null, AG = null, V = null, busca = 0, timer = 0, papel = "", ocupado = "", ocTela = "", erroRede = false;
+  let LJ = [], tDig = 0, buscando = "", erroJ = ""; const ACHEI = {};   // busca do jogo: a lista na tela, o pedido que está no PC e o que já veio
+  let E = null, tela = "inicio", alvo = "", R = null, G = null, AG = null, V = null, busca = "", timer = 0, papel = "", ocupado = "", ocTela = "", erroRede = false;
   const IMG = {}, pedindo = new Set(), espera = {};
   const est = () => (E && E.estado) || {}, cfg = () => est().cfg || {}, md = () => cfg().modelo || {}, lives = () => (est().lives || []).filter((l) => l.st === "agendada" || l.st === "ao_vivo"), live = (id) => (est().lives || []).find((l) => l.id === id);
   const p2 = (n) => String(n).padStart(2, "0"), hm = (d) => p2(d.getHours()) + ":" + p2(d.getMinutes()), local = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}T${hm(d)}`;
@@ -21,12 +22,12 @@ const LIVE = (() => {
   async function le() {
     clearTimeout(timer);
     try { const j = await chama("live_estado"); if (j.ok) { E = j; erroRede = false; respostas(); imagens(); } else erroRede = j.erro || true; } catch (e) { if (e.message === "sessão") return; erroRede = true; }
-    if (aba === "live") { pinta(); if (!document.hidden) timer = setTimeout(le, Object.keys(espera).length || (est().capa || {}).st === "rodando" ? 2000 : 5000); }
+    if (aba === "live") { pinta(); if (!document.hidden) timer = setTimeout(le, buscando ? 500 : Object.keys(espera).length || (est().capa || {}).st === "rodando" ? 2000 : 5000); }
   }
   function respostas() {
     const r = est().res || {};
     for (const id of Object.keys(espera)) { const x = r[id]; if (!x) continue; const f = espera[id]; delete espera[id]; if (ocupado === id) ocupado = "";
-      if (!x.ok) aviso(x.erro || "Não deu certo no PC.", false); else { if (x.msg) aviso(x.msg); if (x.avisos && x.avisos.length) setTimeout(() => alert(x.avisos.join("\n\n")), 500); }
+      if (f && f.quieto) { f(x); continue; } if (!x.ok) aviso(x.erro || "Não deu certo no PC.", false); else { if (x.msg) aviso(x.msg); if (x.avisos && x.avisos.length) setTimeout(() => alert(x.avisos.join("\n\n")), 500); }
       if (f) f(x); }
   }
   const busy = () => ocupado && ocTela === tela;   // só trava os botões da tela que pediu
@@ -53,6 +54,31 @@ const LIVE = (() => {
   }
 
   // ---------- peças
+  // ---------- busca do jogo: sugere enquanto a pessoa digita. Os mais jogados (jogos.js) e os recentes na hora; o resto vem do PC
+  const sj = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ƒ/g, "f").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const nota = (j, q) => { const n = sj(j.nome), a = " " + (j.ap || "") + " "; return n === q || a.includes(" " + q + " ") ? 0 : n.startsWith(q) ? 1 : a.includes(" " + q) ? 2 : (" " + n).includes(" " + q) ? 3 : n.replace(/ /g, "").startsWith(q.replace(/ /g, "")) ? 4 : 9; };
+  function achaJ() {
+    const q = sj(busca), rec = cfg().jogos || []; if (!q) return rec; const pop = window.E2_JOGOS || [], vis = new Set(), r = [];
+    const poe = (l, corte) => l.map((j, i) => [nota(j, q), i, j]).filter((x) => x[0] < corte).sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(([, , j]) => { const k = sj(j.nome); if (!vis.has(k)) { vis.add(k); r.push(j); } });
+    poe([...pop, ...rec], 9); const usados = new Set(r.flatMap((j) => ["twitch", "kick"].filter((p) => j[p]).map((p) => p + j[p].id)));
+    const tudo = Object.keys(ACHEI).flatMap((k) => k === q ? [] : ACHEI[k]), novo = (j) => !["twitch", "kick"].some((p) => j[p] && usados.has(p + j[p].id));
+    poe((ACHEI[q] || []).filter(novo), 9); poe(tudo.filter(novo), 9); poe((ACHEI[q] || []).filter(novo), 99); return r.slice(0, 12);
+  }
+  const jogosHtml = () => {
+    LJ = achaJ(); const q = sj(busca), ln = (j, i) => `<button class="lv-lin" data-l="usajogo" data-v="${i}">${j.img && /^https:\/\//.test(j.img) ? `<img class="jogo" src="${esc(j.img)}" alt="">` : ""}<span class="m"><b>${esc(j.nome)}</b><small>${[j.twitch && "Twitch", j.kick && "Kick"].filter(Boolean).join(" e ")}</small></span></button>`;
+    const nota = !q ? "" : erroJ ? erroJ : !E.ligado ? "Com o PC desligado, aparecem só os mais jogados e os que você já usou." : q.length > 1 && !ACHEI[q] ? "Procurando mais no PC…" : LJ.length ? "" : q.length > 1 ? "Não achei nenhum jogo com esse nome." : "";
+    return (!q && LJ.length ? secao("Usados há pouco") : "") + (LJ.length ? `<div class="lista" style="margin-top:12px">${LJ.map(ln).join("")}</div>` : "") + (nota ? `<div class="lv-dica">${esc(nota)}</div>` : "");
+  };
+  function listaJ() { const c = $("#lvJogos"); if (!c) return; const h = jogosHtml(); if (c._h !== h) { c._h = h; c.innerHTML = h; } }
+  async function procura() {   // um pedido por vez no PC; se a pessoa continuou digitando, o próximo sai com o nome novo
+    const q = sj(busca); if (buscando || tela !== "jogo" || !E || !E.ligado || (q && (q.length < 2 || ACHEI[q]))) return;
+    if (!q && procura.t > Date.now() - 20000) return; procura.t = Date.now(); buscando = q || " "; const meu = buscando, fim = () => { if (buscando !== meu) return false; buscando = ""; return true; };
+    try {
+      const j = await chama("live_cmd", { cmd: { tipo: "jogo", q: q ? busca.trim() : "", t: Date.now() } }); if (!j.ok) throw new Error(j.erro);
+      const f = (x) => { if (!fim()) return; const b = est().busca; if (!x.ok) erroJ = x.erro || "Não deu para procurar no PC."; else if (q) ACHEI[q] = b && sj(b.q) === q ? b.itens : []; listaJ(); if (sj(busca) !== q) procura(); }; f.quieto = true; espera[j.id] = f;
+      setTimeout(() => { if (fim()) { delete espera[j.id]; if (q) erroJ = "O PC demorou para responder. Digite de novo."; listaJ(); } }, 25000); setTimeout(le, 300);
+    } catch (e) { if (fim() && q) { erroJ = "Sem conexão. Tente de novo."; listaJ(); } }
+  }
   const volta = (t, d = "inicio") => CLI && d === "inicio" && ["agenda", "pc", "ajustes"].includes(tela) ? "" : `<button class="lv-volta" data-l="ir" data-v="${d}">${IC.seta}${t}</button>`;
   const lin = (a, t, s, dir = "", v = "", antes = "") => `<button class="lv-lin" data-l="${a}" data-v="${esc(v)}">${antes}<span class="m"><b>${t}</b>${s ? `<small>${s}</small>` : ""}</span>${dir ? `<span class="peq">${dir}</span>` : ""}${IC.seta}</button>`;
   const sw = (a, v, t, s, on) => `<button class="lv-lin" role="switch" aria-checked="${!!on}" data-l="${a}" data-v="${v}"><span class="m"><b>${t}</b>${s ? `<small>${s}</small>` : ""}</span><i class="lv-sw"></i></button>`;
@@ -94,8 +120,7 @@ const LIVE = (() => {
         ${vai("salvar", R.id ? "Salvar mudanças" : "Deixar pronta")}<div class="lv-dica">O título e o jogo da Twitch, da Kick e do TikTok mudam 3 horas antes da live, com o E2 ALERTS aberto no PC.</div>`;
     },
     jogo() {
-      const b = est().busca, rec = cfg().jogos || [], ln = (j, o, i) => `<button class="lv-lin" data-l="usajogo" data-v="${o}${i}">${j.img && /^https:\/\//.test(j.img) ? `<img class="jogo" src="${esc(j.img)}" alt="">` : ""}<span class="m"><b>${esc(j.nome)}</b><small>${[j.twitch && "Twitch", j.kick && "Kick"].filter(Boolean).join(" e ")}</small></span></button>`;
-      return volta("Preparar live", R && R._ag !== undefined ? "agenda" : "preparar") + `<div class="busca">${IC.busca}<input id="lvJogo" placeholder="Nome do jogo" enterkeyhint="search" autocomplete="off" value="${esc(busca || "")}"></div>${vai("buscajogo", "Procurar")}` + (b && busca && b.q === busca ? (b.itens.length ? `<div class="lista" style="margin-top:12px">${b.itens.map((j, i) => ln(j, "b", i)).join("")}</div>` : `<div class="lv-dica">Não achei nenhum jogo com esse nome.</div>`) : rec.length ? secao("Usados há pouco") + `<div class="lista">${rec.map((j, i) => ln(j, "r", i)).join("")}</div>` : "");
+      return volta("Preparar live", R && R._ag !== undefined ? "agenda" : "preparar") + `<div class="busca">${IC.busca}<input id="lvJogo" placeholder="Nome do jogo" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${esc(busca || "")}"></div><div id="lvJogos">${jogosHtml()}</div>`;
     },
     capa() {
       const c = est().capa || {}, m = G.modo, seg = `<div class="seg" style="margin:0 0 14px">${[["ia", "Gerar com IA"], ["pc", "Do PC"], ["tel", "Do telefone"]].map(([k, t]) => `<button data-l="modo" data-v="${k}" class="${m === k ? "on" : ""}">${t}</button>`).join("")}</div>`, v = volta(G.live ? "Live" : "Preparar live", G.live ? "pronto:" + G.live : "preparar");
@@ -174,12 +199,12 @@ const LIVE = (() => {
     if (aba !== "live") return; const t = $("#tela"); if (!t) return;
     if (!E) { t.innerHTML = erroRede ? vazio(erroRede === true ? "Sem conexão" : CLI ? esc(erroRede) : "A aba Live ainda não está ligada no servidor", "Toque em atualizar para tentar de novo.") : '<div class="esq"></div><div class="esq"></div>'; return; }
     const q = E.sem_pc ? "parear" : tela, [a, b] = TITS[q] || TITS.inicio; $("#titulo").textContent = q === "ref" ? { eu: "Você", pers: "Personagem", cena: "Cenário" }[papel] : a; $("#subt").textContent = q === "ref" ? { eu: "A foto do seu rosto", pers: "Quem aparece junto com você", cena: "O lugar da cena" }[papel] : b;
-    const at = document.activeElement, digit = at && t.contains(at) && /INPUT|TEXTAREA|SELECT/.test(at.tagName); if (digit && !forca && marca === q) return;
+    const at = document.activeElement, digit = at && t.contains(at) && /INPUT|TEXTAREA|SELECT/.test(at.tagName); if (at && at.id === "lvJogo" && q === "jogo" && marca === q) return listaJ(); if (digit && !forca && marca === q) return;
     const h = T[q](); if (h === ultimo && marca === q) return; const nova = marca !== q; ultimo = h; marca = q; t.innerHTML = h; if (nova) { t.classList.remove("entra"); void t.offsetWidth; t.classList.add("entra"); scrollTo({ top: 0 }); }
   }
   function ir(v) { const [a, b] = v.split(":"); if (a === "ref") papel = b; else if (b !== undefined) alvo = b;
     if (a === "capa" && !G) G = novaG(""); if (a === "agenda" && !AG) AG = { itens: [{ quando: proxima(md().hora), jogo: null, titulo: "" }], agendar: true, avisar: !!cfg().comunidade }; if (a === "votar" && (!V || !V.ops)) V = { p: "", ops: ["", ""] };
-    tela = a; if (CLI) document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x.dataset.v === (["agenda", "pc", "ajustes"].includes(a) ? a : a === "jogo" && AG && AG.esc !== undefined ? "agenda" : "inicio"))); pinta(true); if (a === "capa" || a === "ref") { if (!(est().gal || []).length) manda({ tipo: "galeria" }, null, true); imagens(); } if (a === "pc" && E.ligado && !(est().pc || {}).t) manda({ tipo: "conferir" }, null, true); }
+    tela = a; if (CLI) document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x.dataset.v === (["agenda", "pc", "ajustes"].includes(a) ? a : a === "jogo" && AG && AG.esc !== undefined ? "agenda" : "inicio"))); pinta(true); if (a === "capa" || a === "ref") { if (!(est().gal || []).length) manda({ tipo: "galeria" }, null, true); imagens(); } if (a === "jogo") { erroJ = ""; procura(); } if (a === "pc" && E.ligado && !(est().pc || {}).t) manda({ tipo: "conferir" }, null, true); }
   const novaG = (l) => ({ modo: "ia", live: l, texto: "", k: "", eu: "", pers: "", cena: "", muda: "", letra: "", nova: true });
   const novoR = (x = {}) => { const m = md(); return { id: "", titulo: "", curto: "", descricao: m.descricao || "", quando: proxima(m.hora), jogo: null, capa: "", priv: m.priv || "public", lat: m.lat || "normal", tags: (m.tags || []).join(", "), plats: [...(m.plats || Object.keys(PLATS))], avisar: true, ...x }; };
   const doL = (l) => ({ id: l.id, titulo: l.titulo, curto: l.curto, descricao: l.descricao, quando: local(new Date(l.inicio)), jogo: l.jogo, capa: l.capa, priv: l.priv, lat: l.lat, tags: (l.tags || []).join(", "), plats: [...l.plats], avisar: l.avisar });
@@ -196,8 +221,7 @@ const LIVE = (() => {
     plat(p) { R.plats = R.plats.includes(p) ? R.plats.filter((x) => x !== p) : [...R.plats, p]; guardaR(); pinta(true); }, ravisar() { R.avisar = !R.avisar; guardaR(); pinta(true); },
     salvar() { if (!R.titulo.trim()) return aviso("Escreva o título da live.", false); const d = new Date(R.quando); if (!R.quando || isNaN(d)) return aviso("Escolha o dia e a hora.", false); if (d < Date.now() + 12e4) return aviso("Esse horário já passou. Escolha outro.", false);
       const { quando: q, tags, ...x } = R; manda({ tipo: "salvar", live: { ...x, inicio: d.toISOString(), tags: tags.split(",").map((s) => s.trim()).filter(Boolean) } }, (r) => { if (!r.ok) return; R = null; guardaR(); ir(r.live ? "pronto:" + r.live : "inicio"); }); },
-    buscajogo() { busca = $("#lvJogo").value.trim(); if (busca.length < 2) return aviso("Escreva o nome do jogo.", false); if (!E.ligado) return aviso("Com o PC desligado não dá para procurar. Use um dos jogos recentes.", false); manda({ tipo: "jogo", q: busca }); },
-    usajogo(v) { const j = (v[0] === "b" ? est().busca.itens : cfg().jogos)[Number(v.slice(1))]; if (AG && AG.esc !== undefined) { AG.itens[AG.esc].jogo = j; delete AG.esc; return ir("agenda"); } R.jogo = j; guardaR(); ir("preparar"); },
+    usajogo(v) { const { ap, ...j } = LJ[Number(v)]; clearTimeout(tDig); busca = ""; if (AG && AG.esc !== undefined) { AG.itens[AG.esc].jogo = j; delete AG.esc; return ir("agenda"); } R.jogo = j; guardaR(); ir("preparar"); },
     modo(m) { G.modo = m; G.k = ""; pinta(true); imagens(); }, marca(k) { G.k = k; pinta(true); }, galeria() { manda({ tipo: "galeria" }, null, true); aviso("Pedi a lista ao PC."); },
     usacapa() { if (G.live) { const id = G.live, k = G.k; return manda({ tipo: "capa_usar", live: id, k }, (r) => { if (r.ok) ir("pronto:" + id); }); } R.capa = G.k; guardaR(); ir("preparar"); },
     geracapa() { pedeCapa({ texto: G.texto }); }, mudacapa() { pedeCapa({ texto: G.muda, base: G.k, cena: "" }); }, outracapa() { G.nova = true; G.k = ""; pinta(true); }, cancelacapa() { G.nova = true; manda({ tipo: "capa_cancelar" }, null, true); },
@@ -221,7 +245,8 @@ const LIVE = (() => {
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-l]"); if (b && aba === "live" && F[b.dataset.l]) { e.stopPropagation(); F[b.dataset.l](b.dataset.v || ""); } });
   document.addEventListener("input", (e) => { const d = e.target.dataset; if (!d) return; const v = e.target.value;
     if (d.r && R) { R[d.r] = v; guardaR(); if (d.r === "curto") { const n = bytes(v), x = $("#lvBytes"); if (x) x.innerHTML = n > 32 ? "<b style='color:var(--alerta)'>Passou do limite do TikTok. Vai ser cortado.</b>" : n + " de 32. Letra com acento conta como duas."; } }
+    if (e.target.id === "lvJogo") { busca = v; erroJ = ""; listaJ(); clearTimeout(tDig); tDig = setTimeout(procura, 350); }
     if (d.g && G) G[d.g] = v; if (d.a && AG) AG.itens[d.i][d.a] = v; if (d.v2 && V) { if (d.v2 === "p") V.p = v; else V.ops[d.v2] = v; } });
-  document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "lvJogo") F.buscajogo(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "lvJogo") { e.preventDefault(); e.target.blur(); clearTimeout(tDig); procura(); } });
   return { ir, repinta: () => pinta(true), abre() { ultimo = ""; marca = ""; pinta(true); le(); }, pinta, le, pc: () => E && !E.sem_pc ? E.ligado : null };
 })();
