@@ -33,6 +33,7 @@ html, body { overscroll-behavior-x: none; }   /* deslizar para voltar é nosso, 
 nav button { min-width: 0; }
 .lv-rot { display: flex; align-items: flex-end; gap: 10px; } .lv-rot span { flex: 1; } .lv-link { border: 0; background: none; color: var(--ac2); font: inherit; font-weight: 600; font-size: 14px; padding: 12px 0 2px; min-height: 36px; }
 .lv-ide { flex-direction: column; } .lv-ide button { border-radius: 14px; padding: 11px 13px; font-size: 14.5px; } .lv-tag { display: inline-flex; align-items: center; gap: 6px; } .lv-tag svg { width: 13px; height: 13px; opacity: .6; }
+.lv-rad { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--linha2); flex: none; } [aria-checked=true] .lv-rad { border: 7px solid var(--ac); } .lv-lin[disabled] { opacity: .55; } .lv-lin small.lv-lim { color: var(--alerta); }
 /* ☀️ tema claro */
 html.claro input[type=datetime-local].lv-campo { color-scheme: light; }
 html.claro .lv-sw::after { box-shadow: 0 2px 5px rgba(0,0,0,.2); }
