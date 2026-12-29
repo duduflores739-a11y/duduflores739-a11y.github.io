@@ -1,4 +1,5 @@
 /* 📅 aba Live do Painel E2 */
+html, body { overscroll-behavior-x: none; }   /* deslizar para voltar é nosso, não do navegador */
 .lv-volta { border: 0; background: none; color: var(--ac2); font-weight: 600; font-size: 15px; padding: 6px 8px 6px 0; display: inline-flex; align-items: center; gap: 4px; }
 .lv-volta svg { width: 18px; height: 18px; transform: rotate(180deg); }
 .lv-pc { font-size: 12.5px; font-weight: 600; border: 0; background: none; padding: 8px 0; margin-right: 10px; }
