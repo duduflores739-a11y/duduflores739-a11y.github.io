@@ -1,5 +1,16 @@
 [
  {
+  "app": "E2 CUT",
+  "versao": "1.78",
+  "data": "2026-12-29",
+  "itens": [
+   "Gravação que sumiu: se um vídeo do projeto foi apagado ou mudou de pasta, o app diz qual é e marca ele na lista de mídias",
+   "Ao exportar, a mensagem diz qual gravação está faltando. Os trechos com outras gravações exportam normalmente",
+   "Colocou o arquivo de volta na mesma pasta? É só abrir o projeto de novo"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.78"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.99.10",
   "data": "2026-12-29",
@@ -473,16 +484,5 @@
    "Sem linha reta embaixo da webcam e sem cobrir o queixo"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.48"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.47",
-  "data": "2026-12-14",
-  "itens": [
-   "⚡ Cortes: no formato Webcam cheia a webcam vai inteira, de lado a lado, com a parte de baixo encaixada no jogo",
-   "Com mais zoom, sai a parte de cima — a de baixo fica sempre",
-   "Miniaturas e prévias mostram a câmera igual ao vídeo final"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.47"
  }
 ]
