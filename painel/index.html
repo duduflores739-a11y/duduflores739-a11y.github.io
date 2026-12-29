@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Painel E2">
 <meta name="theme-color" content="#08080a">
+<script>if (localStorage.getItem("painel_tema") === "claro") { document.documentElement.classList.add("claro"); document.querySelector('meta[name=theme-color]').content = "#f4f5f9"; }</script>
 <link rel="apple-touch-icon" href="icone.png">
 <link rel="icon" href="icone.png">
 <title>Painel E2</title>
@@ -161,7 +162,34 @@
   .esconde { display: none !important; }
   .entra { animation: en .35s ease both; } @keyframes en { from { opacity: 0; transform: translateY(6px); } }
   .seguranca { border-color: rgba(251,191,36,.35); }
+
+  /* ☀️ tema claro (12/29) — as mesmas cores do E2 Cortes. O escuro é o de sempre; troca no botão do topo. */
+  html.claro {
+    --bg: #f4f5f9; --s1: #ffffff; --s2: #f1f2f6; --s3: #e4e6ee; --linha: rgba(20,22,40,.08); --linha2: rgba(20,22,40,.14);
+    --txt: #171a26; --sub: #5b6072; --fraco: #6f7586; --ac: #7c3aed; --ac2: #6d28d9;
+    --ok: #15803d; --ruim: #dc2626; --alerta: #b45309; --info: #2563eb;
+  }
+  html.claro body::before { background: radial-gradient(60% 60% at 50% 0%, rgba(124,58,237,.10), transparent 70%); }
+  html.claro body::after { content: ""; position: fixed; inset: 0 0 auto; height: var(--topo); background: #171a26; z-index: 8; }   /* no iPhone o relógio é sempre branco */
+  html.claro header { background: rgba(244,245,249,.94); backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px); border-bottom: 1px solid var(--linha); }
+  html.claro nav { background: rgba(255,255,255,.92); box-shadow: 0 10px 34px rgba(20,22,40,.14); }
+  html.claro nav button.on { background: rgba(124,58,237,.1); color: var(--ac2); }
+  html.claro .bolha { box-shadow: 0 0 0 2px #fff; }
+  html.claro .card, html.claro .lista, html.claro .kpi { box-shadow: 0 4px 16px rgba(20,22,40,.05); }
+  html.claro .pill { background: var(--s2); color: var(--sub); }
+  html.claro .nota { color: #92400e; background: rgba(251,191,36,.12); border-color: rgba(217,119,6,.25); }
+  html.claro .seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(20,22,40,.12), inset 0 0 0 1px var(--linha2); }
+  html.claro .bt { color: #fff; } html.claro .bt.fantasma { color: var(--txt); } html.claro .bt.perigo { color: var(--ruim); }
+  html.claro .filtros button.on { color: #fff; }
+  html.claro .st::before { box-shadow: none; }
+  html.claro .heroi { background: linear-gradient(160deg, #ede9fe, #ffffff 60%); }
+  html.claro .grafico i.zero, html.claro .barra { background: var(--s3); }
+  html.claro #entrar .passo { color: var(--sub); }
+  html.claro #aviso { background: rgba(255,255,255,.97); box-shadow: 0 10px 30px rgba(20,22,40,.18); }
+  html.claro .clacard { --txt: #f4f4f6; --sub: #a5a5b0; --fraco: #8e8e99; --s2: #17171c; --linha: rgba(255,255,255,.1); --linha2: rgba(255,255,255,.16); color: var(--txt); }   /* o cartão usa as cores que a pessoa escolheu */
+  html.claro .clacard .bt { color: #0b0b0d; } html.claro .clacard .bt.fantasma { color: var(--txt); } html.claro .clacard .bt.perigo { color: #f87171; }
 </style>
+<link rel="stylesheet" href="live.css?2">
 </head>
 <body>
 <div id="entrar" class="esconde">
@@ -181,6 +209,7 @@
   <header>
     <div class="topo1">
       <div class="marca"><img src="icone.png" alt="">Painel E2</div>
+      <button class="icbt" id="btTema" aria-label="Trocar entre tema claro e escuro"></button>
       <button class="icbt" id="btAtualiza" aria-label="Atualizar"><svg class="ic" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
     </div>
     <h1 id="titulo">Pedidos</h1>
@@ -190,6 +219,7 @@
   <nav>
     <button data-aba="pedidos" class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M4 13h3.5l1.5 3h6l1.5-3H20"/><path d="M4 13 6.5 5.5A2 2 0 0 1 8.4 4h7.2a2 2 0 0 1 1.9 1.5L20 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>Pedidos<span class="bolha esconde" id="bolha"></span></button>
     <button data-aba="clientes"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M21.5 20c0-2.7-1.5-4.6-3.8-5.5"/></svg>Clientes</button>
+    <button data-aba="live"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M8 16a5.600 5.600 0 0 1 0-8M16 8a5.600 5.600 0 0 1 0 8M5 19a9.900 9.900 0 0 1 0-14M19 5a9.900 9.900 0 0 1 0 14"/></svg>Live</button>
     <button data-aba="testes"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6.2L4.6 18.4A1.7 1.7 0 0 0 6.1 21h11.8a1.7 1.7 0 0 0 1.5-2.6L14 9.2V3"/><path d="M7.2 15h9.6"/></svg>Testes</button>
     <button data-aba="vendas"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16V5"/></svg>Vendas</button>
     <button data-aba="cla"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>Clã<span class="bolha esconde" id="bolhaCla"></span></button>
@@ -268,7 +298,7 @@ async function carrega(silencioso) {
     const [j, c] = await Promise.all([chama("painel_dados"), chama("painel_cla_fila").catch(() => null)]);
     if (!j.ok) { aviso(j.erro || "Erro ao carregar", false); return; }
     CLA = c && c.ok ? c.fila || [] : null; CLA_ERRO = c && !c.ok ? c.erro || "" : "";
-    D = prepara(j); atualizado = Date.now(); desenha();
+    D = prepara(j); atualizado = Date.now(); if (aba === "live") LIVE.le(); else desenha();
   } catch (e) { if (e.message !== "sessão" && !silencioso) aviso("Sem conexão. Tente de novo.", false); }
   finally { b.firstElementChild.classList.remove("gira"); }
 }
@@ -297,6 +327,7 @@ function desenha() {
   const n = D.pendentes.length + (D.seguranca || []).length; const bo = $("#bolha"); bo.textContent = n; bo.classList.toggle("esconde", !n);
   const nc = CLA ? CLA.length : 0, bc = $("#bolhaCla"); bc.textContent = nc; bc.classList.toggle("esconde", !nc);
   document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.aba === aba));
+  if (aba === "live") return LIVE.abre();
   $("#titulo").textContent = TIT[aba];
   const sub = {
     pedidos: D.pendentes.length ? `${D.pendentes.length} ${D.pendentes.length === 1 ? "pedido aguardando" : "pedidos aguardando"}` : n ? `${n} ${n === 1 ? "aviso" : "avisos"} de segurança` : "Tudo em dia",
@@ -310,7 +341,14 @@ function desenha() {
   if (aba === "cla") carregaImgsCla(); t.classList.remove("entra"); void t.offsetWidth; t.classList.add("entra");
 }
 document.querySelectorAll("nav button").forEach((b) => b.onclick = () => { aba = b.dataset.aba; desenha(); scrollTo({ top: 0 }); });
-$("#btAtualiza").onclick = () => carrega();
+function pintaTema() {   // mostra o tema para onde o toque leva
+  const cl = document.documentElement.classList.contains("claro");
+  document.querySelector("meta[name=theme-color]").content = cl ? "#f4f5f9" : "#08080a";
+  $("#btTema").innerHTML = '<svg class="ic" viewBox="0 0 24 24">' + (cl ? '<path d="M20 14.5A8.5 8.5 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/>') + "</svg>";
+}
+$("#btTema").onclick = () => { localStorage.setItem("painel_tema", document.documentElement.classList.toggle("claro") ? "claro" : "escuro"); pintaTema(); };
+pintaTema();
+$("#btAtualiza").onclick = () => aba === "live" ? LIVE.le() : carrega();
 const secao = (t, extra = "") => `<div class="secao"><h2>${t}</h2><span>${extra}</span></div>`;
 const vazio = (tit, txt) => `<div class="card vazio"><div class="circ">${IC.tudo}</div><b>${tit}</b>${txt}</div>`;
 
@@ -371,11 +409,19 @@ function telaClientes() {
           <div class="l2"><span>Licença</span><span class="mono">${esc(l.id)}</span></div>
           ${l.codigo ? `<div class="l2"><span>Código do PC</span><span class="mono">${esc(l.codigo)}</span></div>` : ""}
           ${l.bloqueada ? `<div class="l2"><span>Bloqueio</span><span style="color:var(--ruim)">${esc(l.bloqueada)}</span></div>` : ""}
-          <div class="acoes" style="margin-top:6px"><button class="bt ${l.bloqueada ? "fantasma" : "perigo"}" data-lic="${esc(l.id)}" data-bloq="${l.bloqueada ? 1 : 0}">${l.bloqueada ? IC.abre + "Desbloquear" : IC.cadeado + "Bloquear licença"}</button></div></div>`).join("")}
+          <div class="acoes" style="margin-top:6px"><button class="bt ${l.bloqueada ? "fantasma" : "perigo"}" data-lic="${esc(l.id)}" data-bloq="${l.bloqueada ? 1 : 0}">${l.bloqueada ? IC.abre + "Desbloquear" : IC.cadeado + "Bloquear licença"}</button></div>${telaLiveCli(l)}</div>`).join("")}
         <div class="acoes">${c.tel ? `<button class="bt" data-zap="${esc(c.tel)}" data-n="${esc(c.nome)}">${IC.zap}WhatsApp</button>` : ""}<button class="bt ${c.tel ? "fantasma" : ""}" data-mail="${esc(c.email)}">${IC.mail}E-mail</button></div>
       </div></div>`;
   });
   return h + `</div>`;
+}
+
+// 📅 E2 Live: o cliente com o STUDIO ou o COMBO pode ganhar a live pelo telefone (quem libera é o dono, um por um)
+function telaLiveCli(l) {
+  if (!["E2STUDIO", "E2COMBO"].includes(l.produto) || l.bloqueada || !D.live) return "";
+  const x = D.live[l.id], b = (on, av, t, cls) => `<button class="bt ${cls}" data-live="${esc(l.id)}" data-on="${on}" data-av="${av}">${t}</button>`;
+  return `<div class="l2" style="margin-top:8px"><span>Live pelo telefone</span><span style="color:var(--${x ? "ok" : "sub"})">${x ? "Liberada" + (x.visto ? ", PC visto " + quando(x.visto) : "") : "Não liberada"}</span></div>
+    <div class="acoes" style="margin-top:6px">${x ? b(1, x.avisos ? 0 : 1, x.avisos ? "Pausar avisos" : "Voltar avisos", "fantasma") + b(0, 1, "Tirar", "perigo") : b(1, 1, "Liberar live pelo telefone", "")}</div>`;
 }
 
 function telaTestes() {
@@ -545,6 +591,15 @@ document.addEventListener("click", async (e) => {
     catch (x) { aviso(x.message || "Erro", false); b.disabled = false; }
     return;
   }
+  if (b && b.dataset.live) {
+    const on = b.dataset.on === "1", av = b.dataset.av === "1", novo = on && !(D.live || {})[b.dataset.live];
+    if (novo && !confirm("Liberar a live pelo telefone para esta pessoa?\nAparece no E2 STUDIO dela, em Contas.")) return;
+    if (!on && !confirm("Tirar a live pelo telefone desta pessoa?\nOs telefones dela são desligados na hora. As lives já agendadas continuam no YouTube.")) return;
+    b.disabled = true;
+    try { const j = await chama("painel_live", { id: b.dataset.live, on, avisos: av }); if (!j.ok) throw new Error(j.erro); aviso(novo ? "Liberada. Ela já pode ligar o telefone." : !on ? "Tirada." : av ? "Avisos ligados de novo." : "Avisos desta pessoa pausados."); await carrega(true); }
+    catch (x) { aviso(x.message || "Erro", false); b.disabled = false; }
+    return;
+  }
   if (b && b.dataset.zap) { const n = b.dataset.zap.replace(/\D/g, ""); location.href = "https://wa.me/" + (n.length <= 11 ? "55" + n : n) + "?text=" + encodeURIComponent("Oi" + (b.dataset.n ? ", " + b.dataset.n.split(" ")[0] : "") + "! Aqui é o Eduardo, do E2. "); return; }
   if (b && b.dataset.mail) {
     const t = b.dataset.teste, nomeApp = CURTO[t] || t;
@@ -557,8 +612,11 @@ document.addEventListener("click", async (e) => {
 });
 document.addEventListener("input", (e) => { if (e.target.id === "busca") { buscaCli = e.target.value; const pos = e.target.selectionStart; desenha(); const i = $("#busca"); i.focus(); i.setSelectionRange(pos, pos); } });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && (K || DEMO)) carrega(true); });
-setInterval(() => { if (D && !document.hidden) $("#subt").textContent = $("#subt").textContent.replace(/atualizado .*/, "atualizado " + quando(atualizado)); }, 30000);
+setInterval(() => { if (D && !document.hidden && aba !== "live") $("#subt").textContent = $("#subt").textContent.replace(/atualizado .*/, "atualizado " + quando(atualizado)); }, 30000);
 
+</script>
+<script src="live.js?1"></script>
+<script>
 // ---------- início: a chave vem do link do e-mail (#k=…) e fica guardada neste aparelho.
 // O #k= fica no endereço de propósito: no iPhone, "Adicionar à Tela de Início" guarda o endereço inteiro, e o app da tela de início tem a própria memória.
 (function inicio() {
