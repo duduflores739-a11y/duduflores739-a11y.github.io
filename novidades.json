@@ -1,5 +1,20 @@
 [
  {
+  "app": "E2 ALERTS",
+  "versao": "4.56",
+  "data": "2026-12-28",
+  "itens": [
+   "Quem está na live: no Painel, passe o mouse no ícone da plataforma pra ver as pessoas. Clique pra deixar a janelinha fixa. A Twitch mostra quem está com o chat aberto, o TikTok os mais ativos e quem foi entrando, e as outras quem interagiu há pouco",
+   "Selos ao lado do nome: primeira vez, quantas lives já veio, se presenteou ou tem inscrição. Clique no nome pra abrir a ficha",
+   "Marque a estrela de uma pessoa e receba um aviso no seu painel quando ela aparecer",
+   "Academia Arcana: Personagens, um estilo novo com uma animação e um som pra cada tipo de alerta. A de antes continua igual",
+   "Aviso de live espera as outras plataformas entrarem no ar, pra sair com todas as redes",
+   "Corrigido: comentários do TikTok que não apareciam, Story que falhava e chatbot no YouTube",
+   "Quem usa Twitch: clique uma vez em Atualizar permissões, em Contas, pra ver quem está com o chat aberto"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-alerts-releases/releases/tag/v4.56"
+ },
+ {
   "app": "E2 STUDIO",
   "versao": "0.99.6",
   "data": "2026-12-28",
@@ -461,16 +476,5 @@
    "Corrigido: o PC às vezes perdia a ligação com o celular"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.44"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.43",
-  "data": "2026-12-14",
-  "itens": [
-   "📱 Cortes pelo celular: toque em 📱 Celular no topo do E2 CUT, ligue o app E2 Cortes no celular e faça tudo de qualquer lugar: escolher a gravação, achar os cortes, ver a prévia em vídeo, exportar e postar",
-   "🎛 Tirar só a música: a IA separa a música do rádio do som do jogo (motor, tiros e passos continuam)",
-   "🔎 Achar esse momento no vídeo: descreva uma cena e a IA acha o quadro pra virar a thumb"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.43"
  }
 ]
