@@ -40,3 +40,4 @@ html.claro .lv-sw::after { box-shadow: 0 2px 5px rgba(0,0,0,.2); }
 html.claro .lv-capa.on { box-shadow: 0 0 0 3px var(--ac); }
 html.claro .lv-atalhos button, html.claro .lv-campo { box-shadow: 0 4px 16px rgba(20,22,40,.04); }
 html.claro .lv-chips button.on { color: #fff; }
+.lv-lin img.lv-sala { display: block; margin: 0 auto; width: 170px; height: auto; aspect-ratio: auto; border-radius: 12px; object-fit: contain; }
