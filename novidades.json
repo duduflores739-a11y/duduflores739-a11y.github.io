@@ -1,5 +1,19 @@
 [
  {
+  "app": "E2 STUDIO",
+  "versao": "0.99.12",
+  "data": "2026-12-30",
+  "itens": [
+   "Mixer com todos os sons, na horizontal ou na vertical: vídeos da cena, jogo e placa de captura também aparecem",
+   "Importar do OBS traz todos os sons, com o microfone e o som do PC. Já importou e faltou algum? Importe só o mixer de novo",
+   "Ferramentas do E2 ALERTS entram na proporção certa, e o botão Arrumar conserta as que ficaram esticadas",
+   "Repetir uma live antiga em Agendar no YouTube: copia título, descrição, tags e thumbnail",
+   "Criar com IA aceita até 5 contas do Google Flow, com o login dentro do STUDIO",
+   "Os ajustes da fonte agora fecham no X, com Esc ou clicando num lugar vazio"
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/tag/v0.99.12"
+ },
+ {
   "app": "E2 CUT",
   "versao": "1.78",
   "data": "2026-12-29",
@@ -474,15 +488,5 @@
    "Acabou a risca embaixo da webcam nas capinhas antigas"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.49"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.48",
-  "data": "2026-12-14",
-  "itens": [
-   "⚡ Cortes: no formato Webcam cheia o degradê entre a webcam e o jogo voltou a ser longo e suave",
-   "Sem linha reta embaixo da webcam e sem cobrir o queixo"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.48"
  }
 ]
