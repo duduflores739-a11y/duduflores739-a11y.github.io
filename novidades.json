@@ -1,6 +1,23 @@
 [
  {
   "app": "E2 STUDIO",
+  "versao": "0.99.15",
+  "data": "2026-12-30",
+  "itens": [
+   "Ferramentas por assunto: Escolha o assunto ou procure pelo nome. “Em uso” mostra só o que está ligado.",
+   "Filtros mais fáceis: A lista de um lado, a imagem no meio e os ajustes do outro. Ligou na chave, já dá para mexer.",
+   "Ajustes e ajuda mais curtos: Os ajustes foram de 12 assuntos para 7, e os passo a passo do Como fazer ficaram separados por assunto.",
+   "Vertical primeiro: A tela vertical fica grande na frente, para quem faz live de celular. E o app lembra o visual que você escolheu.",
+   "Ouça qualquer som no fone: Clique no fone de cada som do mixer. Dá para ouvir só você, sem mandar para a live.",
+   "Zoom na prévia e lixeira: Zoom: Ctrl e + aproxima, Ctrl e − afasta, Ctrl e 0 mostra tudo. Também dá com Ctrl e a rodinha do mouse. A live não muda. E a lixeira tira um destino direto na tela.",
+   "Duas lives no YouTube: Em Contas, escolha “Duas lives separadas”. Cada uma tem o seu título, e você agenda as duas na mesma tela.",
+   "O chat das duas lives: A vertical ganhou ícone próprio, em S. O chat e os alertas das duas chegam juntos. Precisa do E2 ALERTS 4.57.",
+   "Mexa direto na prévia: Botão direito abre as opções da fonte e clique duplo abre as Propriedades. Ctrl e clique escolhe várias, Shift e arrastar cerca várias, e aí você move todas juntas. Em Posição e tamanho dá para usar o mesmo lugar nas outras cenas."
+  ],
+  "link": "https://github.com/duduflores739-a11y/e2-studio-releases/releases/latest"
+ },
+ {
+  "app": "E2 STUDIO",
   "versao": "0.99.12",
   "data": "2026-12-30",
   "itens": [
@@ -478,15 +495,5 @@
    "Miniaturas e prévias se refazem sozinhas"
   ],
   "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.50"
- },
- {
-  "app": "E2 CUT",
-  "versao": "1.49",
-  "data": "2026-12-15",
-  "itens": [
-   "⚡ Cortes: as miniaturas e prévias dos clipes são refeitas sozinhas a cada atualização",
-   "Acabou a risca embaixo da webcam nas capinhas antigas"
-  ],
-  "link": "https://github.com/duduflores739-a11y/e2-cut-releases/releases/tag/v1.49"
  }
 ]
